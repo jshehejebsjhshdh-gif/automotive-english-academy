@@ -2262,18 +2262,98 @@ function toast(msg){
 function fmtDate(d){ try{ return new Date(d).toLocaleDateString(undefined,{day:'2-digit',month:'short',year:'numeric'}); }catch(e){ return d; } }
 function pct(n,d){ if(!d) return 0; return Math.round(100*n/d); }
 
+/* ===== AEA licensing core =====
+   This exact block is compiled into the app (index.html) and into the private
+   key generator (keygen.html). If you change one, change both, then run
+   test-roundtrip.mjs. */
+var SHOP = { price:199, launchPrice:149, launchSlots:20, wa:'201147919366', cash:'01147919366' };
+var PRO_LEVELS = ['B2','C1','C2'];
+var LIC_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+var LIC_SECRET = (function(){
+  var a=[0x20,0x28,0x6d,0x2b,0x77,0x37,0x6e,0x22,0x63,0x77,0x2e,0x68,0x31,0x2d,0x77,0x62,0x3c,0x69,0x3e,0x77,0x6f,0x32,0x6c,0x30];
+  var s='';
+  for(var i=0;i<a.length;i++) s+=String.fromCharCode(a[i]^0x5A);
+  return 'AEA|'+s+'|v1';
+})();
+function licFNV(s){
+  var h=0x811c9dc5, i;
+  for(i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),0x01000193)>>>0; }
+  h^=h>>>16; h=Math.imul(h,0x7feb352d)>>>0;
+  h^=h>>>15; h=Math.imul(h,0x846ca68b)>>>0;
+  h^=h>>>16;
+  return h>>>0;
+}
+function licClean(s){
+  return String(s==null?'':s).toUpperCase().replace(/[^0-9A-Z]/g,'')
+    .replace(/I/g,'1').replace(/L/g,'1').replace(/O/g,'0').replace(/U/g,'V');
+}
+function licRand(n){
+  var out='', i, buf, c=(typeof window!=='undefined'&&window.crypto)?window.crypto:null;
+  if(c&&c.getRandomValues){
+    try{
+      buf=new Uint8Array(n); c.getRandomValues(buf);
+      for(i=0;i<n;i++) out+=LIC_ALPHABET[buf[i]&31];
+      return out;
+    }catch(e){}
+  }
+  out='';
+  for(i=0;i<n;i++) out+=LIC_ALPHABET[Math.floor(Math.random()*32)];
+  return out;
+}
+function licChecksum(id){
+  var h=licFNV('aea-chk|'+id);
+  return LIC_ALPHABET[(h>>>7)&31]+LIC_ALPHABET[(h>>>19)&31];
+}
+function licDeviceCodeFromId(id){ return 'AC-'+id.slice(0,5)+'-'+id.slice(5,10)+'-'+licChecksum(id); }
+function licParseCode(raw){
+  var c=licClean(raw), cands=[], i, id, chk;
+  if(c.length===12) cands.push(c);
+  if(c.length===14 && c.slice(0,2)==='AC') cands.push(c.slice(2));
+  for(i=0;i<cands.length;i++){
+    id=cands[i].slice(0,10); chk=cands[i].slice(10,12);
+    if(licChecksum(id)===chk) return id;
+  }
+  return null;
+}
+function licKeyChars(id){
+  var out='', i;
+  for(i=0;i<12;i++) out+=LIC_ALPHABET[licFNV(LIC_SECRET+'|'+id+'|'+i)&31];
+  return out;
+}
+function licFormat(c){ return c.slice(0,4)+'-'+c.slice(4,8)+'-'+c.slice(8,12); }
+function licKeyFor(id){ return licFormat(licKeyChars(id)); }
+function licKeyMatches(key, id){
+  var k=licClean(key);
+  return k.length===12 && k===licKeyChars(id);
+}
+function licStoreGet(k){
+  try{ return localStorage.getItem(k); }catch(e){ return null; }
+}
+function licStoreSet(k, v){
+  try{ localStorage.setItem(k, v); return true; }catch(e){ return false; }
+}
+function licDeviceId(){
+  var id=licClean(licStoreGet('aea_dev')||'');
+  if(!/^[0-9A-Z]{10}$/.test(id)){
+    id=licRand(10);
+    licStoreSet('aea_dev', id);
+  }
+  return id;
+}
+function licDeviceCode(){ return licDeviceCodeFromId(licDeviceId()); }
+
 /* ---------- levels / progress ---------- */
 function levelLessons(lv){ return LESSONS.filter(function(l){return l.lvl===lv;}); }
 function levelPassed(lv){ return !!(S.levels[lv]&&S.levels[lv].pass); }
 function unlockedLevels(){
   var out=['A2'];
   for(var i=1;i<LEVELS.length;i++){ if(levelPassed(LEVELS[i-1].id)) out.push(LEVELS[i].id); else break; }
-  return out;
+  return out.filter(function(lv){ return !levelLocked(lv); });
 }
 function currentLevel(){
-  var u=unlockedLevels(); var lv=u[u.length-1];
-  for(var i=0;i<LEVELS.length;i++){ var L=LEVELS[i]; if(!levelPassed(L.id)) return L.id; }
-  return 'C2';
+  var u=unlockedLevels();
+  for(var i=0;i<LEVELS.length;i++){ var L=LEVELS[i]; if(u.indexOf(L.id)<0) continue; if(!levelPassed(L.id)) return L.id; }
+  return u[u.length-1];
 }
 function lessonsDone(){ return Object.keys(S.prog).filter(function(k){return S.prog[k]&&S.prog[k].done;}).length; }
 function wordsKnown(){ return Object.keys(S.vocabState).filter(function(k){ return (S.vocabState[k].box||0)>=1; }).length; }
@@ -2482,7 +2562,7 @@ function dueWords(){
 function newWords(n, lv){
   var lvs=unlockedLevels();
   var pool=VOCAB.filter(function(v){ return !S.vocabState[v.t] && lvs.indexOf(v.lvl)>=0; });
-  if(!pool.length) pool=VOCAB.filter(function(v){ return !S.vocabState[v.t]; });
+  if(!pool.length) pool=VOCAB.filter(function(v){ return !S.vocabState[v.t] && !levelLocked(v.lvl); });
   return pick(pool,n);
 }
 
@@ -2509,7 +2589,7 @@ function render(){
   applyTheme();
 }
 function updateNav(name){
-  var map={home:'home',learn:'learn',lesson:'learn',vocab:'vocab',word:'vocab',practice:'practice',listen:'practice',read:'practice',conv:'practice',interview:'practice',more:'more',grammar:'more',settings:'more',tutor:'more',updates:'more',tools:'more',manuals:'more',test:'more',daily:'home',review:'vocab',readlib:'practice',listlib:'practice'};
+  var map={home:'home',learn:'learn',lesson:'learn',vocab:'vocab',word:'vocab',practice:'practice',listen:'practice',read:'practice',conv:'practice',interview:'practice',more:'more',grammar:'more',settings:'more',tutor:'more',updates:'more',tools:'more',manuals:'more',test:'more',daily:'home',review:'vocab',readlib:'practice',listlib:'practice',activate:'more'};
   var on=map[name]||'home';
   $$('nav.bottom a').forEach(function(a){ a.classList.toggle('on', a.dataset.tab===on); });
 }
@@ -2742,6 +2822,12 @@ route(/^home$/, function(){
     '<div class="row between tiny muted"><span>'+done+' of '+ll.length+' lessons done</span><span>'+pct(done,ll.length)+'%</span></div>'+
     (nextLesson?'<button class="btn primary block" style="margin-top:12px" onclick="go(\'#/lesson/'+nextLesson.id+'\')">Continue: '+h(nextLesson.title)+'</button>':'<button class="btn primary block" style="margin-top:12px" onclick="go(\'#/test/'+lv+'\')">Take the '+lv+' level test</button>')+
     '</div>';
+  if(!licActive()){
+    html+='<div class="card" style="border-color:var(--acc)"><div class="row between"><div><b>Unlock B2 · C1 · C2</b>'+
+      '<div class="tiny muted">'+licCount('proLessons')+' lessons and '+licCount('proWords')+' words in the full course</div></div>'+
+      '<div class="center"><div style="font-size:1.15rem;font-weight:900;color:var(--acc)">'+SHOP.price+'</div><div class="tiny muted">EGP once</div></div></div>'+
+      '<button class="btn block" style="margin-top:10px" onclick="go(\'#/activate\')">See the full course</button></div>';
+  }
   html+='<div class="grid g3" style="margin-bottom:12px">'+
     '<div class="stat"><div class="n">'+known+'</div><div class="l">words</div></div>'+
     '<div class="stat"><div class="n">'+lessonsDone()+'</div><div class="l">lessons</div></div>'+
@@ -2805,6 +2891,9 @@ route(/^learn$/, function(){
       html+='</div>';
       html+='<button class="btn '+(done>=ll.length?'primary':'')+' block" style="margin-top:10px" onclick="go(\'#/test/'+L.id+'\')">Level '+L.id+' test'+(passed?' (retake)':'')+'</button>';
       if(passed) html+='<button class="btn ghost block" style="margin-top:6px" onclick="showCert(\''+L.id+'\')">View certificate</button>';
+    } else if(levelLocked(L.id)){
+      html+='<div class="row between" style="margin-top:4px"><span class="tiny muted">'+ll.length+' lessons · level test · certificate</span>'+
+        '<button class="btn sm primary" onclick="go(\'#/activate\')">Unlock</button></div>';
     } else {
       html+='<p class="tiny muted">Pass the '+LEVELS[LEVELS.map(function(x){return x.id;}).indexOf(L.id)-1].id+' test to unlock this level.</p>';
     }
@@ -2820,6 +2909,7 @@ route(/^lesson(\/.*)?$/, function(args){
   var id=args[0];
   var lesson=LESSONS.filter(function(l){return l.id===id;})[0];
   if(!lesson){ $('#app').innerHTML='<div class="wrap"><div class="card">Lesson not found.</div></div>'; return; }
+  if(levelLocked(lesson.lvl)){ $('#app').innerHTML=licGate(lesson.lvl+' lesson'); return; }
   var g=GRAMMAR.filter(function(x){return x.id===lesson.grammar;})[0];
   var reading=lesson.reading?READING.filter(function(r){return r.id===lesson.reading;})[0]:null;
   var listening=lesson.listening?LISTEN.filter(function(r){return r.id===lesson.listening;})[0]:null;
@@ -3059,7 +3149,8 @@ function buildLessonQuiz(p){
   return out.slice(0,6);
 }
 function vocabMCQ(v){
-  var pool=VOCAB.filter(function(x){ return x.t!==v.t && x.cat===v.cat; });
+  var pool=VOCAB.filter(function(x){ return x.t!==v.t && x.cat===v.cat && !levelLocked(x.lvl); });
+  if(pool.length<3) pool=VOCAB.filter(function(x){ return x.t!==v.t && !levelLocked(x.lvl); });
   if(pool.length<3) pool=VOCAB.filter(function(x){ return x.t!==v.t; });
   var others=pick(pool,3);
   var opts=shuffle([v].concat(others));
@@ -3119,7 +3210,7 @@ route(/^vocab$/, function(){
   html+='<p class="tiny muted">'+list.length+' words</p>';
   list.slice(0,60).forEach(function(v){
     var st=S.vocabState[v.t]||{};
-    html+='<div class="item" onclick="go(\'#/word/'+encodeURIComponent(v.t)+'\')"><div class="ic">'+(st.box?('★'.repeat(Math.min(3,st.box))||'·'):'·')+'</div>'+
+    html+='<div class="item" onclick="go(\'#/word/'+encodeURIComponent(v.t)+'\')"><div class="ic">'+(levelLocked(v.lvl)?'🔒':(st.box?('★'.repeat(Math.min(3,st.box))||'·'):'·'))+'</div>'+
       '<div class="tx"><b>'+h(v.t)+'</b><span>'+h(v.ar)+' · '+h(v.cat)+'</span></div>'+spkBtn(v.t)+'</div>';
   });
   if(list.length>60) html+='<p class="tiny muted center">Showing the first 60. Use search to narrow down.</p>';
@@ -3132,6 +3223,7 @@ route(/^word(\/.*)?$/, function(args){
   var t=decodeURIComponent(args[0]||'');
   var v=vocabByTerm(t);
   if(!v){ $('#app').innerHTML='<div class="wrap"><div class="card">Word not found.</div></div>'; return; }
+  if(levelLocked(v.lvl)){ $('#app').innerHTML=licGate(v.lvl+' word'); return; }
   var st=S.vocabState[v.t]||{};
   var html='<div class="wrap"><div class="row" style="margin-bottom:10px"><button class="iconbtn" onclick="go(\'#/vocab\')">‹</button><h1 style="margin:0;font-size:1.1rem">Word</h1></div>';
   html+=vocabCard(v,{full:true});
@@ -3433,6 +3525,7 @@ route(/^readlib$/, function(){
 route(/^read(\/.*)?$/, function(args){
   var r=READING.filter(function(x){return x.id===args[0];})[0];
   if(!r){ $('#app').innerHTML='<div class="wrap"><div class="card">Not found.</div></div>'; return; }
+  if(levelLocked(r.lvl)){ $('#app').innerHTML=licGate('Reading: '+r.title); return; }
   var html='<div class="wrap"><div class="row" style="margin-bottom:8px"><button class="iconbtn" onclick="go(\'#/readlib\')">‹</button><div style="flex:1"><div class="tiny muted">'+r.lvl+' · '+h(r.cat)+'</div><b>'+h(r.title)+'</b></div>'+spkBtn(r.text,{rate:0.92})+'</div>';
   html+='<div class="card">'+r.text.split(/\n\n+/).map(function(p){ return '<p>'+h(p)+'</p>'; }).join('')+'</div>';
   html+='<div class="card"><h3>Glossary</h3>'+r.gl.map(function(g){ return '<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>'+h(g.t)+'</span><span class="ar" style="margin:0">'+h(g.ar)+'</span>'+spkBtn(g.t)+'</div>'; }).join('')+'</div>';
@@ -3456,6 +3549,7 @@ route(/^listlib$/, function(){
 route(/^listen(\/.*)?$/, function(args){
   var l=LIST.filter(function(x){return x.id===args[0];})[0];
   if(!l){ $('#app').innerHTML='<div class="wrap"><div class="card">Not found.</div></div>'; return; }
+  if(levelLocked(l.lvl)){ $('#app').innerHTML=licGate('Listening: '+l.title); return; }
   var html='<div class="wrap"><div class="row" style="margin-bottom:8px"><button class="iconbtn" onclick="go(\'#/listlib\')">‹</button><div style="flex:1"><div class="tiny muted">'+l.lvl+' · '+h(l.cat)+'</div><b>'+h(l.title)+'</b></div></div>';
   html+='<div class="card"><div class="row wrap" style="gap:8px"><button class="btn primary" onclick="speakEl(this,\''+jsq(l.script)+'\')">Play</button>'+
     '<button class="btn" onclick="speakEl(this,\''+jsq(l.script)+'\',{rate:0.7})">Slow</button>'+
@@ -3486,6 +3580,7 @@ route(/^conv$/, function(){
 route(/^conv\/(.+)$/, function(args){
   var c=CONVERSATIONS.filter(function(x){return x.id===args[0];})[0];
   if(!c){ $('#app').innerHTML='<div class="wrap"><div class="card">Not found.</div></div>'; return; }
+  if(levelLocked(c.lvl)){ $('#app').innerHTML=licGate('Conversation: '+c.title); return; }
   CV={c:c, role:null, i:-1};
   cvRender();
 });
@@ -3552,6 +3647,7 @@ route(/^interview$/, function(){
 route(/^interview\/(.+)$/, function(args){
   var r=INTERVIEW.filter(function(x){return x.id===args[0];})[0];
   if(!r){ $('#app').innerHTML='<div class="wrap"><div class="card">Not found.</div></div>'; return; }
+  if(levelLocked(r.lvl)){ $('#app').innerHTML=licGate('Interview: '+r.title); return; }
   IV={role:r, i:0, scores:[], notes:[]};
   ivRender();
 });
@@ -3614,6 +3710,7 @@ route(/^grammar$/, function(){
 route(/^grammar\/(.+)$/, function(args){
   var g=GRAMMAR.filter(function(x){return x.id===args[0];})[0];
   if(!g){ $('#app').innerHTML='<div class="wrap"><div class="card">Not found.</div></div>'; return; }
+  if(levelLocked(g.lvl)){ $('#app').innerHTML=licGate('Grammar: '+g.title); return; }
   var html='<div class="wrap"><div class="row" style="margin-bottom:8px"><button class="iconbtn" onclick="go(\'#/grammar\')">‹</button>'+
     '<div style="flex:1"><div class="tiny muted">'+g.lvl+'</div><b>'+h(g.title)+'</b></div></div>';
   html+='<div class="card"><p>'+h(g.en)+'</p><div class="ar">'+h(g.ar)+'</div></div>';
@@ -3664,6 +3761,7 @@ route(/^test\/(.+)$/, function(args){
   var lv=args[0];
   var L=LEVELS.filter(function(x){return x.id===lv;})[0];
   if(!L){ $('#app').innerHTML='<div class="wrap"><div class="card">Unknown level.</div></div>'; return; }
+  if(levelLocked(lv)){ $('#app').innerHTML=licGate('The '+lv+' level test'); return; }
   if(unlockedLevels().indexOf(lv)<0){ $('#app').innerHTML='<div class="wrap"><div class="card"><h2>Locked</h2><p class="muted">Pass the previous level test first.</p><button class="btn" onclick="go(\'#/learn\')">Back</button></div></div>'; return; }
   var qs=buildLevelTest(lv);
   var html='<div class="wrap"><div class="row" style="margin-bottom:8px"><button class="iconbtn" onclick="go(\'#/learn\')">‹</button>'+
@@ -3872,6 +3970,7 @@ route(/^more$/, function(){
     item('#/manuals','📐','Wiring and manuals','Read diagrams, service manuals and parts catalogs')+
     item('#/updates','🛰️','Daily update','New researched terms with sources and dates')+
     item('#/tutor','🤖','Tutor','Offline answers from the curriculum')+
+    item('#/activate',(licActive()?'🔓':'🔒'),'Full course',(licActive()?'Activated on this device':'B2, C1, C2 · '+SHOP.price+' EGP'))+
     item('#/settings','⚙️','Settings','Voice, theme, data, API key')+
     '</div>';
   html+='<div class="card" style="margin-top:12px"><h3>Your data</h3>'+
@@ -3914,6 +4013,11 @@ route(/^settings$/, function(){
     '<label class="fl">Endpoint (OpenAI-compatible)</label><input type="text" id="surl" value="'+h(S.apiUrl)+'">'+
     '<label class="fl">Model</label><input type="text" id="smodel" value="'+h(S.apiModel)+'">'+
     '<p class="tiny muted" style="margin-top:8px">The key is stored only on this device. Requests go straight from your phone to the endpoint you enter.</p></div>';
+  html+='<div class="card"><h3>Full course</h3>'+
+    '<div class="kv"><span>Status</span><b>'+(licActive()?'Activated':'Free version')+'</b></div>'+
+    '<div class="kv"><span>Device code</span><b class="mono">'+h(licDeviceCode())+'</b></div>'+
+    (licActive()&&(licGet()||{}).at?'<div class="kv"><span>Activated on</span><b>'+h((licGet()||{}).at)+'</b></div>':'')+
+    '<button class="btn block" style="margin-top:10px" onclick="go(\'#/activate\')">'+(licActive()?'Show my activation':'Activate the full course')+'</button></div>';
   html+='<div class="card"><h3>Your data</h3>'+
     '<div class="row" style="gap:8px"><button class="btn block" onclick="exportData()">Export progress</button>'+
     '<button class="btn block" onclick="resetData()">Reset all</button></div>'+
@@ -3945,6 +4049,124 @@ function resetData(){
   if(!confirm('Delete all progress, saved words and results on this device?')) return;
   localStorage.removeItem('aea_v1'); loadState(); save(); toast('Reset done'); go('#/home'); render();
 }
+
+/* ===== licensing: app side (uses the core above) ===== */
+function licGet(){
+  try{
+    var o=JSON.parse(localStorage.getItem('aea_lic')||'null');
+    return (o && o.key) ? o : null;
+  }catch(e){ return null; }
+}
+function licActive(){
+  var o=licGet();
+  if(!o) return false;
+  return licKeyMatches(o.key, licDeviceId());
+}
+function licActivate(key){
+  var id=licDeviceId();
+  if(!licKeyMatches(key, id)) return false;
+  return licStoreSet('aea_lic', JSON.stringify({code:licDeviceCodeFromId(id), key:licClean(key), at:today(), v:1}));
+}
+function levelLocked(lv){ return PRO_LEVELS.indexOf(lv)>=0 && !licActive(); }
+function licCount(kind){
+  var inPro=function(lv){ return PRO_LEVELS.indexOf(lv)>=0; };
+  if(kind==='words') return VOCAB.filter(function(v){ return !inPro(v.lvl); }).length;
+  if(kind==='lessons') return LESSONS.filter(function(l){ return !inPro(l.lvl); }).length;
+  if(kind==='proWords') return VOCAB.filter(function(v){ return inPro(v.lvl); }).length;
+  if(kind==='proLessons') return LESSONS.filter(function(l){ return inPro(l.lvl); }).length;
+  return 0;
+}
+function licGate(what){
+  return '<div class="wrap">'+
+    '<div class="row" style="margin-bottom:10px"><button class="iconbtn" onclick="history.length>1?history.back():go(\'#/home\')">‹</button>'+
+    '<h1 style="margin:0;font-size:1.1rem">Full course</h1></div>'+
+    '<div class="card"><div class="row between"><span class="pill">🔒 '+h(what)+'</span><span class="chip acc">'+SHOP.price+' EGP</span></div>'+
+    '<p class="muted tiny" style="margin:10px 0 0">B2, C1 and C2 are part of the full course: '+licCount('proLessons')+' more lessons and '+licCount('proWords')+' more words, with the three level tests and the certificates. One payment, no subscription.</p>'+
+    '<button class="btn primary block" style="margin-top:12px" onclick="go(\'#/activate\')">See how to unlock it</button></div></div>';
+}
+function licCopy(){
+  var el=$('#devcode'); if(!el) return;
+  el.select(); try{ el.setSelectionRange(0,99); }catch(e){}
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  toast(ok?'Device code copied':'Press and hold the code to copy it');
+}
+function licSubmit(){
+  var el=$('#licin'), fb=$('#licfb');
+  if(!el) return;
+  var v=el.value;
+  if(licClean(v).length!==12){ if(fb) fb.innerHTML='<div class="fb bad">A key is 12 letters and digits, like XXXX-XXXX-XXXX.</div>'; return; }
+  if(licActivate(v)){
+    toast('Full course activated');
+    go('#/learn');
+  } else if(fb){
+    fb.innerHTML='<div class="fb bad">That key does not match this device. Send your device code again and use the key you get back.</div>';
+  }
+}
+
+route(/^activate$/, function(){
+  var pro=licActive(), code=licDeviceCode(), o=licGet()||{};
+  var wa='https://wa.me/'+SHOP.wa+'?text='+encodeURIComponent('Full course - Automotive English Academy. Device code: '+code);
+  var html='<div class="wrap">'+
+    '<div class="row" style="margin-bottom:10px"><button class="iconbtn" onclick="go(\'#/home\')">‹</button>'+
+    '<h1 style="margin:0;font-size:1.1rem">'+(pro?'Your full course':'Unlock the full course')+'</h1></div>';
+
+  if(pro){
+    html+='<div class="card" style="border-color:var(--ok)">'+
+      '<div class="row between"><b>Full course active</b><span class="chip ok">Activated</span></div>'+
+      '<p class="tiny muted" style="margin:8px 0 0">B2, C1 and C2 are open on this device'+(o.at?', activated '+h(o.at):'')+'. It stays open after you close the app and after you clear your progress.</p>'+
+      '<div class="kv" style="margin-top:10px"><span>Device code</span><b class="mono">'+h(code)+'</b></div>'+
+      '<button class="btn primary block" style="margin-top:12px" onclick="go(\'#/learn\')">Open the learning path</button></div>';
+  } else {
+    html+='<div class="card">'+
+      '<div class="row between"><span class="pill ok">Free</span><b>A2 + B1 open</b></div>'+
+      '<div class="row between" style="margin-top:8px"><span class="pill">🔒 Full course</span><b>B2 + C1 + C2</b></div>'+
+      '<p class="tiny muted" style="margin:10px 0 0">You have '+licCount('lessons')+' lessons and '+licCount('words')+' words free. The full course adds '+licCount('proLessons')+' lessons, '+licCount('proWords')+' words, the B2, C1 and C2 level tests and their certificates.</p></div>';
+
+    html+='<div class="card" style="border-color:var(--acc)"><div class="row between">'+
+      '<div><div style="font-size:2rem;font-weight:900;line-height:1;color:var(--acc)">'+SHOP.price+' EGP</div>'+
+      '<div class="tiny muted" style="margin-top:4px">one time · no subscription · no account</div></div>'+
+      '<div class="center"><span class="chip acc">'+SHOP.launchPrice+' EGP</span><div class="tiny muted">first '+SHOP.launchSlots+' buyers</div></div></div></div>';
+
+    html+='<div class="card"><h3>How to unlock it</h3>'+
+      '<ol class="tiny" style="margin:8px 0 0;padding-left:18px;line-height:1.9">'+
+      '<li>Copy the device code below.</li>'+
+      '<li>Send it on WhatsApp with a photo of the Vodafone Cash receipt.</li>'+
+      '<li>You get your key back.</li>'+
+      '<li>Type the key here and tap Activate.</li></ol>'+
+      '<p class="tiny muted" style="margin-top:10px">WhatsApp and Vodafone Cash <b class="mono">'+h(SHOP.cash)+'</b></p></div>';
+
+    html+='<div class="card"><h3>Your device code</h3>'+
+      '<div class="row" style="gap:8px"><input type="text" class="inp mono" id="devcode" readonly value="'+h(code)+'" style="flex:1;text-align:center;letter-spacing:1px;font-weight:700">'+
+      '<button class="btn sm" onclick="licCopy()">Copy</button></div>'+
+      '<p class="tiny muted" style="margin-top:8px">This code belongs to this phone. It does not change if you clear your progress.</p>'+
+      '<a class="btn block" style="margin-top:10px;text-align:center;display:block" href="'+wa+'" target="_blank" rel="noopener">Send it on WhatsApp</a></div>';
+
+    html+='<div class="card"><h3>Already paid? Enter your key</h3>'+
+      '<input type="text" class="inp mono" id="licin" placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-align:center;letter-spacing:2px;font-weight:700">'+
+      '<button class="btn primary block" style="margin-top:10px" onclick="licSubmit()">Activate</button><div id="licfb"></div>'+
+      '<p class="tiny muted" style="margin-top:10px">The key is checked on this phone. No internet, no account, nothing sent anywhere.</p></div>';
+
+    html+='<div class="card" dir="rtl" style="text-align:right"><h3>بالعربي</h3>'+
+      '<p class="tiny">النسخة المجانية فيها مستويين A2 وB1 كاملين: '+licCount('lessons')+' درس و'+licCount('words')+' كلمة.</p>'+
+      '<p class="tiny">النسخة الكاملة بتفتح B2 وC1 وC2: '+licCount('proLessons')+' درس زيادة، و'+licCount('proWords')+' كلمة، واختبارات المستويات الثلاثة وشهاداتها.</p>'+
+      '<p class="tiny">السعر '+SHOP.price+' جنيه مرة واحدة، وأول '+SHOP.launchSlots+' واحد بـ'+SHOP.launchPrice+' جنيه.</p>'+
+      '<p class="tiny">١. انسخ كود الجهاز اللي فوق. ٢. ابعته على واتساب مع صورة تحويل فودافون كاش على '+h(SHOP.cash)+'. ٣. هتوصلك رسالة فيها الكود. ٤. اكتبه في الخانة واضغط Activate.</p>'+
+      '<p class="tiny muted">الكود بيشتغل على الجهاز ده بس، ولو مسحت تقدمك بيفضل شغال.</p></div>';
+  }
+
+  html+='</div>';
+  $('#app').innerHTML=html;
+  var li=$('#licin');
+  if(li){
+    li.oninput=function(){
+      var c=licClean(li.value).slice(0,12);
+      var f=c.slice(0,4)+(c.length>4?'-'+c.slice(4,8):'')+(c.length>8?'-'+c.slice(8,12):'');
+      if(f!==li.value) li.value=f;
+    };
+    li.onkeydown=function(e){ if(e.key==='Enter') licSubmit(); };
+  }
+});
 
 /* ---------- boot ---------- */
 function boot(){
