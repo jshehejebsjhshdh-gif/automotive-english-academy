@@ -1,5 +1,5 @@
 /* Automotive English Academy - service worker */
-var CACHE = 'aea-v3';
+var CACHE = 'aea-v4';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 var OPTIONAL = ['./daily.json', './updates/index.json', './updates/2026-12-25.json'];
 self.addEventListener('install', function(e){
