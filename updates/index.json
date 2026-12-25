@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "app": "Automotive English Academy",
+  "title": "Daily automotive English updates",
+  "updated": "2026-12-25",
+  "days": [
+    {
+      "date": "2026-12-25",
+      "file": "updates/2026-12-25.json",
+      "items": 15,
+      "by_type": {
+        "term": 12,
+        "expression": 2,
+        "procedure": 1
+      },
+      "case": 1,
+      "reading": 1,
+      "quiz": 5,
+      "categories": [
+        "Diagnostics",
+        "Electrical",
+        "Electronics",
+        "Safety & ADAS"
+      ],
+      "sources": 5,
+      "generator": "Automotive Daily Intelligence Engine"
+    }
+  ],
+  "totals": {
+    "days": 1,
+    "items": 15,
+    "by_type": {
+      "term": 12,
+      "expression": 2,
+      "procedure": 1
+    },
+    "cases": 1,
+    "readings": 1,
+    "quiz_questions": 5,
+    "sources": 5
+  },
+  "notes": [
+    "2026-12-25: the app build shipped a seed daily.json with 10 entries dated the same day (diagnostic session control, negative response code, read data by identifier, security access, ECU Information, Active Test, connector code, splice point, ground point, and an actuation-test procedure). This file adds only entries that are in neither that seed nor the app vocabulary library.",
+    "Every entry records the page it was read from and the date; nothing is included without a source that was opened and read."
+  ]
+}

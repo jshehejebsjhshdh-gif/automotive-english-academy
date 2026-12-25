@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "generated": "2026-12-25",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-25-vci",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "vehicle communication interface (VCI)",
+      "ar": "واجهة الاتصال بالمركبة",
+      "def": "The interface device that connects the diagnostic tablet to the vehicle's data link connector and passes vehicle data between them, over a USB cable or a Bluetooth link.",
+      "arExplain": "قطعة صغيرة بتتوصل بفيشة العربية وبعدين بالتابلت، وبتنقل البيانات بينهم بالسلك أو بالبلوتوث. من غيرها التابلت مش قادر يكلم ولا كنترول في العربية.",
+      "pron": "VEE-ickle kuh-myoo-ni-KAY-shun IN-ter-face",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "Pair the VCI with the tablet before you select the vehicle from the menu.",
+      "exAr": "اربط الـ VCI بالتابلت قبل ما تختار العربية من القائمة.",
+      "rel": [
+        "data link connector",
+        "scan tool",
+        "CAN bus"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-dlc",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "data link connector (DLC)",
+      "ar": "فيشة توصيل البيانات",
+      "def": "The standardised 16-pin socket that gives the scan tool a communication link to the vehicle and, on most cars, 12-volt power through the same connection (SAE J-1962).",
+      "arExplain": "الفيشة اللي تحت الطابلوه اللي بتوصل جهاز الفحص بالعربية. فيها أطراف بيانات وأطراف تغذية، فالجهاز بياخد الاتصال والكهربا من نفس الفيشة.",
+      "pron": "DAY-tuh LINK kuh-NEK-ter",
+      "cat": "Diagnostics",
+      "lvl": "B1",
+      "ex": "The VCI supplies both communication and 12-volt power through the standardised J-1962 DLC.",
+      "exAr": "الـ VCI بياخد الاتصال والـ 12 فولت من فيشة DLC القياسية J-1962.",
+      "rel": [
+        "vehicle communication interface",
+        "on-board diagnostics",
+        "CAN bus"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-pass-no-fault",
+      "date": "2026-12-25",
+      "type": "expression",
+      "term": "Pass / No Fault",
+      "ar": "سليم / لا يوجد عطل",
+      "def": "The result line in an Auto Scan list that shows the system was scanned and no fault code was found in it.",
+      "arExplain": "سطر في نتيجة الفحص الشامل معناه إن النظام ده اتفحص خلاص ومفيش فيه أي كود عطل مخزن.",
+      "pron": "pass / noh fawlt",
+      "cat": "Diagnostics",
+      "lvl": "B1",
+      "context": "Auto Scan result list on the scan tool",
+      "ex": "Every module in the list showed Pass / No Fault except the engine control module, which had stored two codes.",
+      "exAr": "كل الوحدات في القائمة ظهرت Pass / No Fault ما عدا كنترول الموتور، اللي كان مخزن كودين.",
+      "rel": [
+        "auto scan",
+        "diagnostic trouble code",
+        "control unit"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-topology-map",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "topology map",
+      "ar": "خريطة الشبكة (التوبولوجي)",
+      "def": "The Auto Scan view that draws the vehicle's control units and the data-bus layout between them, colour-coded by result: green for no faults, orange for faults, grey for no response, blue for not scanned.",
+      "arExplain": "شاشة في جهاز الفحص بترسم كل الكنترولات وطريقة اتصالها ببعض، وكل كنترول ليه لون حسب نتيجته: أخضر سليم، برتقالي فيه أعطال، رمادي مش بيرد، أزرق لسه ما اتفحصش.",
+      "pron": "tuh-POL-uh-jee map",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "ex": "On the topology map the ABS module was grey, so the tool never received a reply from it.",
+      "exAr": "على خريطة الشبكة وحدة الـ ABS طلعت رمادية، يعني الجهاز ما جالوش أي رد منها.",
+      "rel": [
+        "auto scan",
+        "control unit",
+        "CAN bus"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-teach-in",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "teach-in",
+      "ar": "تعليم الكنترول بالقطعة الجديدة",
+      "def": "A procedure that tells a control unit which component has been fitted, so it learns that component's characteristics instead of keeping the values of the old one.",
+      "arExplain": "إجراء بتقول فيه للكنترول إن القطعة اتغيرت، فيتعلم خصائص القطعة الجديدة بدل قيم القديمة. من غيره الكنترول بيفضل شغال على بيانات قطعة مش موجودة خلاص.",
+      "pron": "TEECH-in",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The DPF teach-in is needed after the filter is replaced and after the engine control unit is renewed.",
+      "exAr": "تعليم الكنترول بالفلتر مطلوب بعد تغيير الفلتر وبعد تغيير كنترول الموتور.",
+      "rel": [
+        "diesel particulate filter",
+        "adaptation",
+        "electronic control unit"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-service-regeneration",
+      "date": "2026-12-25",
+      "type": "procedure",
+      "term": "requesting a service regeneration",
+      "ar": "طلب إعادة توليد (حرق) فلتر الجزيئات في الورشة",
+      "def": "A workshop function on the scan tool that makes the engine control unit raise exhaust temperature and burn the soot collected in the diesel particle filter, used when normal driving has not allowed regeneration.",
+      "arExplain": "وظيفة في جهاز الفحص بتخلي كنترول الموتور يرفع حرارة العادم لحد ما يحرق السخام اللي في فلتر الجزيئات، وبتستخدم لما السواقة العادية ما سمحتش بالحرق الطبيعي.",
+      "pron": "REE-kwes-ting a SER-vis ree-jen-uh-RAY-shun",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "steps": [
+        "Read out the stored faults and make sure no DPF-related fault is stored in the system.",
+        "Check that the fuel warning light is off and that the engine has the specified oil, not contaminated oil.",
+        "Record a full diagnostic log and read out the relevant measured value blocks before starting.",
+        "Start the service regeneration from the tool and follow the instructions on the screen while watching the exhaust temperature.",
+        "Keep a second person at the wheel if the vehicle has to be driven during the function."
+      ],
+      "ex": "Before the service regeneration the technician recorded a diagnostic log and checked the engine oil specification.",
+      "exAr": "قبل إعادة التوليد الفني سجّل لوج تشخيصي وتأكد من مواصفات زيت الموتور.",
+      "rel": [
+        "diesel particulate filter",
+        "regeneration",
+        "measured value block"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-sas-calibration",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "steering angle sensor (SAS) calibration",
+      "ar": "معايرة حساس زاوية الدركسيون",
+      "def": "A function that stores the current steering wheel position as the straight-ahead position in the sensor's memory, and on many cars also stores the VIN read from the instrument cluster.",
+      "arExplain": "وظيفة بتخزن وضع الدركسيون الحالي على إنه الوضع المستقيم، وفي عربيات كتير بتخزن كمان رقم الشاسيه اللي بتقراه من الطابلوه. لازم تتعمل بعد ضبط الزوايا أو تغيير الحساس.",
+      "pron": "STEER-ing ANG-gul SEN-ser kal-uh-BRAY-shun",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "SAS calibration must be carried out after a wheel alignment, a steering wheel replacement or work on the steering linkage.",
+      "exAr": "معايرة حساس زاوية الدركسيون لازم تتعمل بعد ضبط الزوايا أو تغيير الطارة أو أي شغل في وصلة الدركسيون.",
+      "rel": [
+        "wheel alignment",
+        "yaw rate sensor",
+        "electronic stability control"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-system-circuit-diagram",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "system circuit diagram",
+      "ar": "مخطط دورة النظام",
+      "def": "The section of the electrical wiring diagram that shows one circuit or system at a time, with the power source at the top of the page and the ground at the bottom.",
+      "arExplain": "الصفحة في كتالوج الكهربا اللي بتعرض دايرة واحدة بس. الكهربا بتبدأ من فوق والأرضي تحت، فتقدر تتبع التيار من الفيوز لحد الأرضي في خط واحد.",
+      "pron": "SIS-tem SER-kit DY-uh-gram",
+      "cat": "Electrical",
+      "lvl": "B2",
+      "ex": "Each system circuit diagram shows only one system, which makes the current flow easier to follow.",
+      "exAr": "كل مخطط دورة نظام بيعرض نظام واحد بس، وده بيخلي تتبع التيار أسهل.",
+      "rel": [
+        "wiring diagram",
+        "power source",
+        "ground point"
+      ],
+      "source": {
+        "name": "Lexus Technical Training course L652, Using the Electrical Wiring Diagram",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Electrical%202%20-%2012%20Using%20the%20Electrical%20Wiring%20Diagram.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-junction-block",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "junction block (J/B)",
+      "ar": "علبة التوزيع (جنكشن بلوك)",
+      "def": "A distribution block that joins circuits using layers of insulated solid metal plates, so power and ground can be spread through the harness without adding many splices.",
+      "arExplain": "علبة جوه الضفيرة بتوزع الكهربا والأرضي بألواح معدنية معزولة فوق بعض. بتقلل عدد اللحامات في الضفيرة وبتزود الاعتمادية.",
+      "pron": "JUNK-shun blok",
+      "cat": "Electrical",
+      "lvl": "B2",
+      "ex": "On the diagram the junction block is shaded grey, and the oval shows the J/B number, the connector number and the pin number.",
+      "exAr": "على المخطط علبة التوزيع متظللة رمادي، والبيضاوي بيبين رقم العلبة ورقم الفيشة ورقم الطرف.",
+      "rel": [
+        "splice point",
+        "power distribution",
+        "connector"
+      ],
+      "source": {
+        "name": "Lexus Technical Training course L652, Using the Electrical Wiring Diagram",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Electrical%202%20-%2012%20Using%20the%20Electrical%20Wiring%20Diagram.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-shielded-wire",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "shielded wire",
+      "ar": "سلك محمي (مدرّع)",
+      "def": "A low-current signal wire with an extra ground wire wrapped around its insulation to absorb electromagnetic interference; in the wiring diagram it is drawn with a dotted line around the wire.",
+      "arExplain": "سلك إشارة تياره ضعيف، حواليه سلك أرضي إضافي بيمتص التشويش الكهرومغناطيسي. على المخطط بيتنقطر خط منقط حواليه، وممنوع تخرم العزل بالمسبار.",
+      "pron": "SHEEL-did WY-er",
+      "cat": "Electrical",
+      "lvl": "C1",
+      "ex": "Never puncture the insulation of a shielded wire with the test probe, because the sensor wire will short to ground.",
+      "exAr": "ممنوع تخرم عزل سلك محمي بالمسبار، لأن سلك الحساس هيعمل قفلة مع الأرضي.",
+      "rel": [
+        "oxygen sensor",
+        "knock sensor",
+        "electromagnetic interference"
+      ],
+      "source": {
+        "name": "Lexus Technical Training course L652, Using the Electrical Wiring Diagram",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Electrical%202%20-%2012%20Using%20the%20Electrical%20Wiring%20Diagram.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-wire-color-code",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "wire color code",
+      "ar": "كود لون السلك",
+      "def": "The two letters printed next to a wire in the wiring diagram: the first letter is the base colour of the wire and the second letter is the colour of the stripe on it.",
+      "arExplain": "حرفين مكتوبين جنب السلك على المخطط. الأول لون السلك الأساسي والتاني لون الخط الرفيع اللي عليه. بتستخدمهم تتأكد إنك على السلك الصح في العربية.",
+      "pron": "WY-er KUL-er kohd",
+      "cat": "Electrical",
+      "lvl": "B1",
+      "ex": "In this harness L means blue and B means black, so the code LB is a blue wire with a black stripe.",
+      "exAr": "في الضفيرة دي حرف L معناه أزرق و B معناه أسود، فكود LB سلك أزرق عليه خط أسود.",
+      "rel": [
+        "wiring diagram",
+        "wire identification",
+        "terminal"
+      ],
+      "source": {
+        "name": "Lexus Technical Training course L652, Using the Electrical Wiring Diagram",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Electrical%202%20-%2012%20Using%20the%20Electrical%20Wiring%20Diagram.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-pulse-wheel",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "pulse wheel",
+      "ar": "عجلة النبضات (ترس الحساس)",
+      "def": "The toothed wheel that turns with the crankshaft in front of a position sensor; its teeth disturb the sensor's magnetic field, and one or more two-tooth gaps mark specific crankshaft positions.",
+      "arExplain": "ترس مسنن بيلف مع الكرنك قدام الحساس. الأسنان بتقطع المجال المغناطيسي فيطلع إشارة، وفي فتحة بمقدار سنتين بتحدد وضع معين للكرنك.",
+      "pron": "PULS weel",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "The pulse wheel on this engine has 36 teeth and one gap of two teeth, and the scope counted them from the sensor signal.",
+      "exAr": "عجلة النبضات في الموتور ده فيها 36 سن وفتحة بمقدار سنتين، والأسكوب عدّها من إشارة الحساس.",
+      "rel": [
+        "crankshaft",
+        "Hall effect sensor",
+        "oscilloscope"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-012, Crankshaft position (Hall effect, running)",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/sensors/crankshaft-position/AGT-012-crankshaft-position-hall-effect-running/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-mating-side",
+      "date": "2026-12-25",
+      "type": "expression",
+      "term": "mating side",
+      "ar": "الجهة المقابلة للفيشة (جهة التعشيق)",
+      "def": "The front face of a connector that plugs into its partner. Connector pin numbers in the wiring diagram are shown from the mating side, not from the harness side.",
+      "arExplain": "الوش اللي بيدخل في الفيشة التانية. أرقام الأطراف في كتالوج الكهربا بتتكتب من الجهة دي، مش من ناحية الضفيرة، فلو بتقيس من ورا الفيشة الأرقام هتبان معكوسة.",
+      "pron": "MAY-ting syd",
+      "cat": "Electrical",
+      "lvl": "C1",
+      "context": "connector pin numbering in the electrical wiring diagram and when back-probing a connector",
+      "ex": "The diagram numbers the pins from the mating side, so when you back-probe the connector the numbers are mirrored.",
+      "exAr": "المخطط بيرقم الأطراف من جهة التعشيق، فلما تقيس من ورا الفيشة الأرقام هتطلع معكوسة.",
+      "rel": [
+        "pin assignment",
+        "back-probing",
+        "connector view"
+      ],
+      "source": {
+        "name": "Lexus Technical Training course L652, Using the Electrical Wiring Diagram",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Electrical%202%20-%2012%20Using%20the%20Electrical%20Wiring%20Diagram.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-uds-sub-function",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "sub-function",
+      "ar": "الوظيفة الفرعية",
+      "def": "The parameter inside a UDS request that selects which variant of a service is wanted, for example which diagnostic session to enter or which reset type to perform.",
+      "arExplain": "بايت جوه الطلب في بروتوكول UDS بيحدد نوع الخدمة بالظبط، يعني أنهي جلسة تدخلها أو أنهي نوع ريست تعمله. الخدمة الواحدة ليها أكتر من وظيفة فرعية.",
+      "pron": "SUB-funk-shun",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The service 0x10 changes meaning with its sub-function: one value enters the extended session and another enters the programming session.",
+      "exAr": "الخدمة 0x10 معناها بيتغير حسب الوظيفة الفرعية: قيمة بتدخل الجلسة الموسعة وقيمة تانية بتدخل جلسة البرمجة.",
+      "rel": [
+        "diagnostic session control",
+        "service identifier",
+        "UDS"
+      ],
+      "source": {
+        "name": "ACTIA IME, Vehicle Diagnostics: UDS (ISO 14229)",
+        "url": "https://www.ime-actia.de/en/vehicle-diagnostics/uds/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-25-doip",
+      "date": "2026-12-25",
+      "type": "term",
+      "term": "Diagnostics over Internet Protocol (DoIP)",
+      "ar": "التشخيص عبر بروتوكول الإنترنت",
+      "def": "The part of the UDS standard that runs over an IP network instead of a CAN bus; ISO 14229 Part 3 covers the CAN version and Part 5 covers DoIP.",
+      "arExplain": "نسخة من بروتوكول UDS بتشتغل على شبكة IP (إيثرنت) بدل كابل CAN. الجزء 3 من المواصفة للـ CAN والجزء 5 للـ DoIP.",
+      "pron": "dy-ug-NOS-tiks OH-ver IN-ter-net PROH-tuh-kol",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "When the tester talks to the vehicle over an IP network, Part 5 of ISO 14229 applies; the CAN link is covered by Part 3.",
+      "exAr": "لما الجهاز يكلم العربية عن طريق شبكة IP، بيطبق الجزء 5 من ISO 14229، أما كابل CAN فبيغطيه الجزء 3.",
+      "rel": [
+        "UDS",
+        "gateway module",
+        "CAN bus"
+      ],
+      "source": {
+        "name": "ACTIA IME, Vehicle Diagnostics: UDS (ISO 14229)",
+        "url": "https://www.ime-actia.de/en/vehicle-diagnostics/uds/"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-25-case-hilux-edu",
+    "date": "2026-12-25",
+    "title": "The Hilux that started, stalled, and blamed its sensors",
+    "arTitle": "الهايلكس اللي كانت بتدور وتطفي وتتهم الحساسات",
+    "symptom": "A 2007 Toyota Hilux 2.5 diesel with 145,000 miles started and stalled, ran with a severe rattle and heavy smoke, and stored P0340 (no camshaft position signal) and P0335 (no crankshaft position signal).",
+    "arSymptom": "هايلكس 2007 ديزل 2.5 ماشية 145 ألف ميل: بتدور وتطفي، وفيها رجة شديدة ودخان كتير، ومخزنة كود P0340 (لا توجد إشارة حساس كامة) وكود P0335 (لا توجد إشارة حساس كرنك).",
+    "text": "The engine cranked and ran only for a moment. The two codes pointed at the camshaft and crankshaft signals, but a scope connected at the control unit showed both signals present, with noise appearing at regular intervals. The noise was traced to injector operation, not to the charging system, and it added extra pulses to the crank signal that the control unit counts. The ignition wiring had also been modified, so the starter signal stayed on with the ignition on. Once the wiring was returned to standard the two sensor codes cleared and P0200, injector circuit open or short, appeared instead, together with P0069 for MAP sensor correlation. The injector trigger signal was present but badly formed, and no usable injector feedback signal came back from the driver unit.",
+    "arText": "الموتور كان بيدور ويفضل شغال لحظة بس. الكودين كانوا بيشاوروا على إشارة الكامة والكرنك، لكن الأسكوب على الكنترول ورّى إن الإشارتين موجودين، مع تشويش بيظهر على فترات منتظمة. التشويش اتربط بتشغيل الرشاشات مش بدايرة الشحن، وكان بيضيف نبضات زيادة على إشارة الكرنك اللي الكنترول بيعدها. ضفيرة الإشعال كانت متعدلة كمان، فإشارة المارش فضلت شغالة طول ما الكونتاكت مفتوح. بعد ما الضفيرة رجعت للأصل، كودين الحساسات اتمسحوا وظهر بدالهم P0200 (دايرة الرشاش مفتوحة أو قافلة). إشارة تشغيل الرشاش كانت موجودة لكن شكلها تعبان، ومفيش إشارة تأكيد صالحة راجعة من وحدة التشغيل.",
+    "cause": "A failing injector driver unit (EDU) produced an unstable injector current and no usable injector feedback signal, and the noise it generated corrupted the crank signal counting in the control unit.",
+    "arCause": "وحدة تشغيل الرشاشات (EDU) كانت بايظة، فكانت بتسحب تيار غير مستقر ومش بترجع إشارة تأكيد صالحة للكنترول، والتشويش الناتج كان بيلخبط عدّ إشارة الكرنك.",
+    "fix": "The injector circuits were checked for continuity, resistance, and power and ground, and were sound. The EDU was replaced, the vehicle ran correctly and all codes were erased.",
+    "arFix": "دوائر الرشاشات اتفحصت من حيث الاستمرارية والمقاومة والتغذية والأرضي وكلها كانت سليمة. وحدة الـ EDU اتغيرت، والعربية اشتغلت تمام، وكل الأكواد اتمسحت.",
+    "source": {
+      "name": "Picoauto Library case study, Toyota Hilux non-starter (P0340, P0335), Steve Smith, 20 Feb 2025",
+      "url": "https://www.picoauto.com/library/case-studies/2007-toyota-hilux-2-5-tdi-p0340-p0335"
+    }
+  },
+  "reading": {
+    "id": "2026-12-25-reading-ewd",
+    "date": "2026-12-25",
+    "title": "Why an electrical wiring diagram is built one circuit at a time",
+    "arTitle": "ليه كتالوج الكهربا مبني على دايرة واحدة في كل صفحة",
+    "text": "An electrical wiring diagram is more than a book of pictures. In the Lexus training material it is described as an information resource for everything electrical on the vehicle, and its centre is the system circuit diagram. Each of those pages shows one system only. Power sits at the top of the page and ground at the bottom, so current can be followed in one direction, and every component, connector and wire carries an ID that sends the technician to a support section. The power source and ground point sections do a second job: they list the other circuits that share the same fuse or the same ground point. That is why a technician can test a fuse or a ground without touching it. If another circuit on the same fuse still works, the fuse is probably fine. The diagram also gives wire colours, splice IDs and pin numbers, so a measurement on the car can be checked against the page before any part is replaced.",
+    "arText": "كتالوج الكهربا مش مجرد كتاب صور. مادة تدريب ليكسوس بتوصفه كمرجع لكل حاجة كهربائية في العربية، وقلبه هو مخطط دورة النظام. كل صفحة بتعرض نظام واحد بس. الكهربا فوق والأرضي تحت، فالتيار بيتمشي في اتجاه واحد، وكل قطعة وكل فيشة وكل سلك ليه رقم بيوّدي الفني لقسم مساعد. قسم مصدر التغذية وقسم نقاط الأرضي ليهم شغل تاني: بيسردوا الدواير التانية اللي بتشترك في نفس الفيوز أو نفس نقطة الأرضي. عشان كده الفني يقدر يختبر فيوز أو أرضي من غير ما يلمسه: لو دايرة تانية على نفس الفيوز شغالة، يبقى الفيوز غالباً سليم. المخطط كمان بيدي ألوان الأسلاك وأرقام اللحامات وأرقام الأطراف، فالقياس في العربية يتقارن بالصفحة قبل تغيير أي قطعة.",
+    "source": {
+      "name": "Lexus Technical Training course L652, Using the Electrical Wiring Diagram",
+      "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Electrical%202%20-%2012%20Using%20the%20Electrical%20Wiring%20Diagram.pdf"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What does the DLC give the scan tool, apart from a communication link?",
+      "opts": [
+        "12-volt power",
+        "Hydraulic pressure",
+        "Refrigerant flow",
+        "Fuel pressure"
+      ],
+      "a": 0,
+      "why": "On most cars the VCI takes both communication and 12-volt power through the standardised J-1962 DLC."
+    },
+    {
+      "q": "On a topology map, what does a grey control unit mean?",
+      "opts": [
+        "It has faults stored",
+        "It has not been scanned yet",
+        "It did not respond",
+        "It passed with no fault"
+      ],
+      "a": 2,
+      "why": "Green means no faults, orange means faults, grey means no response, and blue means not scanned."
+    },
+    {
+      "q": "In a wire color code such as LB, what does the second letter show?",
+      "opts": [
+        "The wire gauge",
+        "The colour of the stripe",
+        "The circuit number",
+        "The connector pin number"
+      ],
+      "a": 1,
+      "why": "The first letter is the base colour of the wire and the second is the colour of its stripe."
+    },
+    {
+      "q": "Why must you never probe through the insulation of a shielded wire?",
+      "opts": [
+        "It changes the wire color code",
+        "The sensor wire will short to ground",
+        "The splice point will open",
+        "The junction block will overheat"
+      ],
+      "a": 1,
+      "why": "The shield is an extra ground wire wrapped around the signal wire, so a probe through the insulation shorts the signal to ground."
+    },
+    {
+      "q": "What is a teach-in?",
+      "opts": [
+        "Training the customer to use the scan tool",
+        "Telling the control unit which component was fitted so it learns its values",
+        "Clearing every fault code after a repair",
+        "Calibrating the steering angle sensor"
+      ],
+      "a": 1,
+      "why": "A teach-in tells the control unit about a replaced component; calibration and adaptation are related but different functions."
+    }
+  ]
+}

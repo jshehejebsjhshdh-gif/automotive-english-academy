@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/daily.schema.json",
+  "title": "Automotive English Academy - daily.json",
+  "description": "Daily intelligence payload consumed by the app. One file per day is enough; the app merges by id and keeps a union of all days it has seen. Every entry must carry a real source and a discovery date. The app never invents content: anything without a source is ignored.",
+  "type": "object",
+  "required": ["schema", "generated", "items"],
+  "properties": {
+    "schema": {"type": "integer", "const": 1},
+    "generated": {"type": "string", "format": "date", "description": "Publication date of this payload, YYYY-MM-DD."},
+    "generator": {"type": "string", "description": "Who or what produced the payload, for traceability."},
+    "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/item"}},
+    "case": {"$ref": "#/definitions/case"},
+    "reading": {"$ref": "#/definitions/reading"},
+    "quiz": {"type": "array", "items": {"$ref": "#/definitions/question"}}
+  },
+  "definitions": {
+    "source": {
+      "type": "object",
+      "required": ["name", "url"],
+      "properties": {
+        "name": {"type": "string", "description": "Publisher and page title, for example 'Autel MaxiSys MS906 MAX user manual'."},
+        "url": {"type": "string", "format": "uri", "description": "Exact page the fact was read from."}
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "date", "type", "term", "ar", "def", "cat", "lvl", "source", "verified"],
+      "properties": {
+        "id": {"type": "string", "description": "Stable unique id, recommended <date>-<slug>. Used for de-duplication."},
+        "date": {"type": "string", "format": "date", "description": "Date the entry was discovered and verified."},
+        "type": {"type": "string", "enum": ["term", "expression", "procedure"]},
+        "term": {"type": "string", "description": "The English term, expression or procedure name exactly as it appears in the source."},
+        "ar": {"type": "string", "description": "Accurate Arabic meaning."},
+        "def": {"type": "string", "description": "English definition, technical and specific."},
+        "arExplain": {"type": "string", "description": "Arabic explanation in plain language, one to three sentences."},
+        "pron": {"type": "string", "description": "Simple pronunciation guide for an Arabic speaker, or IPA."},
+        "cat": {"type": "string", "description": "One of the app categories: Engine, Electrical, Electronics, Diagnostics, EV & Hybrid, Transmission, Chassis & Brakes, HVAC, Safety & ADAS, Manufacturing & Quality, Materials, Workshop."},
+        "lvl": {"type": "string", "enum": ["B1", "B2", "C1", "C2"]},
+        "ex": {"type": "string", "description": "A real-world example sentence using the term in a workshop context."},
+        "exAr": {"type": "string", "description": "Arabic translation of ex."},
+        "rel": {"type": "array", "items": {"type": "string"}, "description": "Related terms already known to the learner."},
+        "steps": {"type": "array", "items": {"type": "string"}, "description": "Only for type procedure: the ordered steps."},
+        "context": {"type": "string", "description": "Only for type expression: where the expression appears, for example 'scanner function menu'."},
+        "source": {"$ref": "#/definitions/source"},
+        "verified": {"type": "boolean", "description": "True only when the writer actually opened the source and read the statement there."}
+      },
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "date", "title", "arTitle", "symptom", "text", "cause", "fix", "source"],
+      "properties": {
+        "id": {"type": "string"},
+        "date": {"type": "string", "format": "date"},
+        "title": {"type": "string"},
+        "arTitle": {"type": "string"},
+        "symptom": {"type": "string"},
+        "arSymptom": {"type": "string"},
+        "text": {"type": "string", "description": "The case in 80-150 words of English."},
+        "arText": {"type": "string"},
+        "cause": {"type": "string"},
+        "arCause": {"type": "string"},
+        "fix": {"type": "string"},
+        "arFix": {"type": "string"},
+        "source": {"$ref": "#/definitions/source"}
+      }
+    },
+    "reading": {
+      "type": "object",
+      "required": ["id", "date", "title", "text", "source"],
+      "properties": {
+        "id": {"type": "string"},
+        "date": {"type": "string", "format": "date"},
+        "title": {"type": "string"},
+        "arTitle": {"type": "string"},
+        "text": {"type": "string", "description": "120-200 words of English at B2-C1."},
+        "arText": {"type": "string"},
+        "source": {"$ref": "#/definitions/source"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["q", "opts", "a"],
+      "properties": {
+        "q": {"type": "string"},
+        "opts": {"type": "array", "minItems": 2, "maxItems": 5, "items": {"type": "string"}},
+        "a": {"type": "integer", "minimum": 0, "description": "Index of the correct option."},
+        "why": {"type": "string"}
+      }
+    }
+  }
+}
