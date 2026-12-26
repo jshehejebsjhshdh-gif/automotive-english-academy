@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "generated": "2026-12-26",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-26-smr",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "system main relay (SMR)",
+      "ar": "مرحّل الدايرة الرئيسية للجهد العالي",
+      "def": "The relays that connect and disconnect the high-voltage battery from the rest of the high-voltage circuit on command from the hybrid control unit. Three relays are used, one on the negative side and two on the positive side.",
+      "arExplain": "تلات مرحّلات بتوصل وتفصل بطارية الجهد العالي عن باقي الدايرة بأمر من كنترول الهجين: واحد على السالب واتنين على الموجب، وواحد من الاتنين دول بيدخل مقاومة الأول عشان يحمي الدايرة من تيار البداية العالي.",
+      "pron": "SIS-tem mayn REE-lay",
+      "cat": "EV & Hybrid",
+      "lvl": "C1",
+      "ex": "When the relay set is energised, the relay with the resistor closes first, so the inrush current is limited before the main positive relay takes over.",
+      "exAr": "لما مجموعة المرحّلات تتغذى، المرحّل اللي عليه المقاومة بيقفل الأول، فتيار البداية بيتحد قبل ما مرحّل الموجب الرئيسي يشتغل.",
+      "rel": [
+        "high-voltage battery",
+        "service disconnect",
+        "inverter"
+      ],
+      "source": {
+        "name": "Toyota Technical Training, Hybrid Vehicle Battery Control Systems",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Hybrid%20Diagnosis%20-%2015%20HV%20Battery%20Control%20System.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-boost-converter",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "boost converter",
+      "ar": "مضاعف الجهد (بوست كونفرتر)",
+      "def": "The converter in the inverter assembly that raises the nominal DC voltage of the high-voltage battery to a higher maximum for the motors, and drops it back down when a motor generates.",
+      "arExplain": "محوّل جوه مجموعة الإنفرتر بيرفع جهد البطارية من 201.6 فولت لحد 500 فولت عشان يشغل الموتورين، ولما حد منهم يشتغل كمولّد بينزّل الجهد تاني لـ 201.6 عشان يشحن البطارية.",
+      "pron": "bohst kun-VER-ter",
+      "cat": "EV & Hybrid",
+      "lvl": "C1",
+      "ex": "The boost converter raises the 201.6 V of the battery to a maximum of 500 V DC for MG1 and MG2.",
+      "exAr": "مضاعف الجهد بيرفع الـ 201.6 فولت بتاعة البطارية لحد 500 فولت مستمر لموتورَي MG1 و MG2.",
+      "rel": [
+        "inverter",
+        "high-voltage battery",
+        "motor generator"
+      ],
+      "source": {
+        "name": "Toyota Technical Training, Hybrid System Operation",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Hybrid%20-%2002%20Hybrid%20System%20Operation.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-resolver",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "resolver",
+      "ar": "حساس موضع العضو الدوّار (ريزولفر)",
+      "def": "A rotor position sensor whose stator holds three coils and whose rotor is oval, so the gap varies as it turns; the control unit uses its output as the motor position and speed signal.",
+      "arExplain": "حساس بيحدد وضع الروتور ولفّاته. الستاتور فيه تلات ملفات والروتور بيضاوي فالفجوة بتتغير مع الدوران، والكنترول بيستخدم الإشارة دي يعرف وضع الموتور وسرعته.",
+      "pron": "ree-ZOL-ver",
+      "cat": "EV & Hybrid",
+      "lvl": "C1",
+      "ex": "The resolver gives the hybrid control unit the magnetic pole position it needs to control MG1 and MG2.",
+      "exAr": "الريزولفر بيدي كنترول الهجين موضع الأقطاب المغناطيسية اللي محتاجه عشان يتحكم في MG1 و MG2.",
+      "rel": [
+        "motor generator",
+        "Hall effect sensor",
+        "inverter"
+      ],
+      "source": {
+        "name": "Toyota Technical Training, Hybrid System Operation",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Hybrid%20-%2002%20Hybrid%20System%20Operation.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-igbt",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "insulated gate bipolar transistor (IGBT)",
+      "ar": "ترانزستور ثنائي القطب ذو البوابة المعزولة",
+      "def": "The high-speed power switch inside the motor inverter that chops the direct current into the three-phase alternating current the motor windings need. A typical three-phase inverter uses six of them.",
+      "arExplain": "مفتاح إلكتروني سريع جوه الإنفرتر بيقطّع التيار المستمر ويحوّله تيار متردد تلات فازات للموتور. الإنفرتر التلاتة فاز فيه عادة ستة IGBT.",
+      "pron": "IG-B-T",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "Six IGBTs switch the three phases, and the control unit varies their timing with motor position so the field stays ahead of the rotor.",
+      "exAr": "ستة IGBT بيقطّعوا التلات فازات، والكنترول بيغير توقيتهم حسب وضع الموتور عشان المجال يفضل سابق الروتور.",
+      "rel": [
+        "inverter",
+        "pulse width modulation",
+        "motor generator"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-917, Motor winding current phasing",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/electric-vehicles/system-component-tests/AGT-917-motor-winding-current-phasing/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-back-emf",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "back-EMF",
+      "ar": "القوة الدافعة الكهربائية العكسية",
+      "def": "The voltage generated in a motor winding by its own movement through the magnetic field. In a three-phase motor only two phases are driven at a time, and the voltage in the third phase indicates rotor position.",
+      "arExplain": "جهد بيتولد في ملف الموتور من حركته جوه المجال المغناطيسي. في موتور تلاتة فاز فازتين بس بيشتغلوا في نفس اللحظة، والجهد اللي في الفاز التالتة بيدل على وضع الروتور.",
+      "pron": "bak ee-em-EFF",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "The control unit can read back-EMF on the undriven phase as a sensorless indication of rotor position.",
+      "exAr": "الكنترول يقدر يقرا القوة الدافعة العكسية على الفاز اللي مش مشغولة كدليل على وضع الروتور من غير حساس.",
+      "rel": [
+        "resolver",
+        "motor generator",
+        "inverter"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-917, Motor winding current phasing",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/electric-vehicles/system-component-tests/AGT-917-motor-winding-current-phasing/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-regeneration-current",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "regeneration current",
+      "ar": "تيار إعادة التوليد",
+      "def": "The current that flows from the motor, acting as a generator, back into the high-voltage battery while the vehicle decelerates.",
+      "arExplain": "التيار اللي بيرجع من الموتور وهو شغال كمولّد للبطارية وقت التباطؤ. بيتقاس بملقط تيار على كابل الجهد العالي مع إشارات دواسة البنزين والفرامل.",
+      "pron": "ree-jen-uh-RAY-shun KUR-unt",
+      "cat": "EV & Hybrid",
+      "lvl": "B2",
+      "ex": "During the road test the current clamp showed regeneration current flowing back to the battery as soon as the driver lifted off the accelerator.",
+      "exAr": "أثناء تجربة الطريق ملقط التيار ورّى تيار إعادة التوليد راجع للبطارية بمجرد ما السواق شال رجله من البنزين.",
+      "rel": [
+        "regenerative braking",
+        "state of charge",
+        "high-voltage battery"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-918, Regeneration current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/electric-vehicles/system-component-tests/AGT-918-regeneration-current/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-insulation-resistance",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "insulation resistance",
+      "ar": "مقاومة العزل",
+      "def": "The resistance between a high-voltage conductor and the vehicle chassis. Every high-voltage component is isolated from the chassis through a known high impedance, and the value is measured with an insulation tester.",
+      "arExplain": "المقاومة بين كابل الجهد العالي وشاسيه العربية. كل حاجة في منظومة الجهد العالي معزولة عن الشاسيه بمقاومة عالية معروفة، وبتتقاس بجهاز قياس العزل. لو المقاومة وقعت يبقى فيه تسريب.",
+      "pron": "in-suh-LAY-shun ree-ZIS-tuns",
+      "cat": "EV & Hybrid",
+      "lvl": "B2",
+      "ex": "A 350 V battery should show at least 175 kilohms of insulation resistance, so always check the manufacturer's specification.",
+      "exAr": "بطارية 350 فولت المفروض تقرا 175 كيلو أوم على الأقل مقاومة عزل، فدائماً ارجع لمواصفات الصانع.",
+      "rel": [
+        "isolation fault",
+        "high-voltage battery",
+        "service disconnect"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test, Insulation resistance",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/insulation-resistance"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-inf-code",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "INF code",
+      "ar": "كود المعلومات (INF)",
+      "def": "An information code that Toyota hybrid control units store next to a diagnostic trouble code; it describes the operation of the hybrid components before, during and after the moment the fault was detected.",
+      "arExplain": "كود معلومات بتخزنه وحدات التحكم الهجينة في تويوتا جنب كود العطل، وبيوصف تشغيل مكونات الهجين قبل وأثناء وبعد لحظة تسجيل العطل. بيتقرا بجهاز الصانع وبيوريك ترتيب ظهور الأعطال.",
+      "pron": "EYE-EN-EFF kohd",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The INF code showed occurrence order 1, which proved this was the first fault that lit the hybrid warning light.",
+      "exAr": "كود المعلومات ورّى إن ده أول عطل حصل، وده أثبت إنه هو اللي ولّع لمبة تحذير الهجين الأول.",
+      "rel": [
+        "diagnostic trouble code",
+        "freeze frame",
+        "hybrid control unit"
+      ],
+      "source": {
+        "name": "Picoauto Library case study, Toyota Auris hybrid battery cooling system, Steve Smith, 19 Sep 2017",
+        "url": "https://www.picoauto.com/library/case-studies/hybrid-battery-cooling-system"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-correction-code",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "correction code",
+      "ar": "كود العملية (كود الإصلاح)",
+      "def": "The code a manufacturer's service manual attaches to a repair operation; it carries the standard time for the job, including the work in the linked procedures.",
+      "arExplain": "كود بيحدده كتالوج الصيانة لكل عملية إصلاح، وجواه الوقت المعياري للشغل بما فيه العمليات المرتبطة. منه بتتحسب تكلفة الشغل في الورشة.",
+      "pron": "kuh-REK-shun kohd",
+      "cat": "Workshop",
+      "lvl": "C1",
+      "ex": "The manual warns not to stack correction codes unless it tells you to, because the code already covers the linked procedures.",
+      "exAr": "الكتالوج بيحذر إنك ما تجمعش أكواد عمليات فوق بعض إلا لو قالك، لأن الكود أصلاً شامل العمليات المرتبطة.",
+      "rel": [
+        "flat rate time",
+        "labour time",
+        "job card"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Controller - High Voltage (Remove and Replace)",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-2FF61B9F-49D0-4C11-91E5-37C454BA1FCE.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-frt",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "flat rate time (FRT)",
+      "ar": "الوقت المعياري للعملية",
+      "def": "The standard time a manufacturer allows for a repair procedure, published with its correction code so the job can be quoted and scheduled.",
+      "arExplain": "الوقت اللي الصانع بيحدده للعملية، وبيتنشر مع كود العملية عشان الشغل يتسعّر ويتخطط.",
+      "pron": "flat rayt tym",
+      "cat": "Workshop",
+      "lvl": "C1",
+      "ex": "The correction code and its flat rate time cover all of the work in the procedure, including the linked procedures.",
+      "exAr": "كود العملية والوقت المعياري بتاعه بيغطوا كل شغل الإجراء، بما فيه الإجراءات المرتبطة.",
+      "rel": [
+        "correction code",
+        "labour time",
+        "warranty claim"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Controller - High Voltage (Remove and Replace)",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-2FF61B9F-49D0-4C11-91E5-37C454BA1FCE.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-hv-disablement",
+      "date": "2026-12-26",
+      "type": "expression",
+      "term": "vehicle HV disablement procedure",
+      "ar": "إجراء تعطيل الجهد العالي في العربية",
+      "def": "The manufacturer's procedure that de-energises the high-voltage system before any work on it; OEM manuals list it as a linked procedure inside the steps of a high-voltage repair.",
+      "arExplain": "إجراء الصانع اللي بيفصل الجهد العالي قبل أي شغل عليه. كتالوجات الصانع بتحطه كخطوة مرتبطة جوه خطوات إصلاح منظومة الجهد العالي.",
+      "pron": "VEE-ickle aych-vee dis-AY-bul-ment pruh-SEE-jer",
+      "cat": "Workshop",
+      "lvl": "C1",
+      "context": "OEM service manual, high-voltage repair procedures",
+      "ex": "Before the ancillary bay cover comes off, the manual says to perform the vehicle HV disablement procedure.",
+      "exAr": "قبل ما غطاء الحوض الملحق يتشال، الكتالوج بيقول نفّذ إجراء تعطيل الجهد العالي.",
+      "rel": [
+        "service disconnect",
+        "high-voltage interlock loop",
+        "personal protective equipment"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Controller - High Voltage (Remove and Replace)",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-2FF61B9F-49D0-4C11-91E5-37C454BA1FCE.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-picture-window",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "picture window",
+      "ar": "نافذة الصورة (الرسم التفكيكي)",
+      "def": "The drawing area of an electronic parts catalogue that shows the components of one subgroup with item numbers; clicking an item number filters the parts list.",
+      "arExplain": "مكان الرسم في كتالوج قطع الغيار الإلكتروني، بيعرض قطع مجموعة واحدة بأرقام. لما تدوس على رقم القطعة، قائمة الأرقام بتتفلتر عليها.",
+      "pron": "PIK-cher WIN-doh",
+      "cat": "Workshop",
+      "lvl": "B2",
+      "ex": "All the part numbers of the subgroup appear in the parts list even when the subgroup is spread over several pictures.",
+      "exAr": "كل أرقام قطع المجموعة بتظهر في القائمة حتى لو المجموعة متفرقة على أكتر من صورة.",
+      "rel": [
+        "part number",
+        "datacard",
+        "exploded view"
+      ],
+      "source": {
+        "name": "Mercedes-Benz EPC Brief Instructions (Daimler AG, EPC 1.25)",
+        "url": "https://mwa.mercedes-benz-clubs.com/wp-content/uploads/sites/25/2014/11/EPC_Brief_Instructions.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-datacard",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "datacard",
+      "ar": "كارت بيانات العربية",
+      "def": "The vehicle's build data in a parts catalogue: the equipment and codes recorded against its identification number, which must be taken into account so the exact part is chosen.",
+      "arExplain": "بيانات بناء العربية في كتالوج القطع: التجهيزات والأكواد المسجلة على رقم الشاسيه. لازم ترجع لها عشان تختار القطعة الصح بالظبط.",
+      "pron": "DAY-tuh-kard",
+      "cat": "Workshop",
+      "lvl": "C1",
+      "ex": "Entering the full identification number makes the catalogue evaluate the datacard and simplifies parts identification.",
+      "exAr": "لما تدخل رقم الشاسيه كامل، الكتالوج بيراجع كارت البيانات وبيسهّل تحديد القطعة.",
+      "rel": [
+        "part number",
+        "variant coding",
+        "VIN"
+      ],
+      "source": {
+        "name": "Mercedes-Benz EPC Brief Instructions (Daimler AG, EPC 1.25)",
+        "url": "https://mwa.mercedes-benz-clubs.com/wp-content/uploads/sites/25/2014/11/EPC_Brief_Instructions.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-footnote",
+      "date": "2026-12-26",
+      "type": "term",
+      "term": "footnote",
+      "ar": "الحاشية (ملاحظة القطعة)",
+      "def": "In a parts catalogue, the note attached to a part number that must be read before ordering: it carries code information and identification end numbers that decide whether the part fits.",
+      "arExplain": "ملاحظة مرتبطة برقم القطعة في كتالوج القطع، لازم تتقري قبل الطلب لأن فيها أكواد وأرقام نهايات تعريف بتحدد إذا كانت القطعة تنفع للعربية ولا لأ.",
+      "pron": "FOOT-noht",
+      "cat": "Workshop",
+      "lvl": "B1",
+      "ex": "The footnote showed the ES2 code, and without it the wrong steering wheel would have been ordered.",
+      "exAr": "الحاشية ورّت كود ES2، ومن غيرها كان هيتم طلب طارة غلط.",
+      "rel": [
+        "part number",
+        "datacard",
+        "supersession"
+      ],
+      "source": {
+        "name": "Mercedes-Benz EPC Brief Instructions (Daimler AG, EPC 1.25)",
+        "url": "https://mwa.mercedes-benz-clubs.com/wp-content/uploads/sites/25/2014/11/EPC_Brief_Instructions.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-26-hv-shutdown",
+      "date": "2026-12-26",
+      "type": "procedure",
+      "term": "shutting down the high-voltage system before work",
+      "ar": "فصل منظومة الجهد العالي قبل الشغل",
+      "def": "The documented sequence that makes a hybrid or electric vehicle safe before any work on the high-voltage system, from securing the key to proving that no voltage remains at the terminals.",
+      "arExplain": "خطوات موثقة بتخلي العربية الهجينة أو الكهربائية آمنة قبل أي شغل في منظومة الجهد العالي، من تأمين المفتاح لحد إثبات إن مفيش جهد فاضل على الأطراف.",
+      "pron": "SHUT-ing down the HY vohl-tij SIS-tem",
+      "cat": "EV & Hybrid",
+      "lvl": "B2",
+      "steps": [
+        "Switch the ignition off and keep the key at least 2 metres away from the vehicle.",
+        "Disconnect the 12-volt battery negative terminal.",
+        "Put warning signs around the vehicle that high-voltage testing is in progress.",
+        "Check the approved insulating gloves for leakage and wear them.",
+        "Remove the high-voltage service plug from the battery pack and keep it away from the vehicle.",
+        "Wait 10 minutes for the high-voltage capacitors to discharge.",
+        "With the gloves on, measure every high-voltage terminal for AC and DC voltage; no voltage must be present.",
+        "Refit the inverter cover before continuing with the diagnosis."
+      ],
+      "ex": "The fan circuit could only be tested after the high-voltage system had been shut down and the terminals proved dead.",
+      "exAr": "دايرة المروحة ما اتفحصتش غير بعد ما منظومة الجهد العالي اتفصلت واتأكدنا إن الأطراف مفيش عليها جهد.",
+      "rel": [
+        "service disconnect",
+        "insulation resistance",
+        "personal protective equipment"
+      ],
+      "source": {
+        "name": "Picoauto Library case study, Toyota Auris hybrid battery cooling system, Steve Smith, 19 Sep 2017",
+        "url": "https://www.picoauto.com/library/case-studies/hybrid-battery-cooling-system"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-26-case-auris-fan",
+    "date": "2026-12-26",
+    "title": "The hybrid that ran its battery fan flat out",
+    "arTitle": "الهجين اللي كان مشغّل مروحة البطارية على الآخر",
+    "symptom": "A Toyota Auris hybrid arrived with the hybrid warning light on. The hybrid control unit had stored P0A82-123, hybrid battery cooling fan performance, and the battery cooling fan was running continuously at maximum speed.",
+    "arSymptom": "أوريس هجين جت ولمبة تحذير الهجين مولّعة. كنترول الهجين كان مخزن P0A82-123، أداء مروحة تبريد بطارية الهجين، والمروحة كانت شغالة على أعلى سرعة باستمرار.",
+    "text": "The code alone did not say why. The control unit sends a command signal to the fan, the fan returns a feedback signal to the battery control module, and that value travels back to the control unit as serial data. After the high-voltage system was shut down and the terminals proved dead, the ignition was switched on with the system still isolated and a scope was connected to the command and feedback signals. The command signal sat at 0 V instead of the expected pulse-width modulated signal. A continuity test of the command wire found a short to chassis ground at one of the mounting bolts of a surveillance camera fitted to the car. The fan had defaulted to full speed to keep the battery cool.",
+    "arText": "الكود لوحده ما قالش السبب. الكنترول بيبعت إشارة أمر للمروحة، والمروحة بترجع إشارة تأكيد لوحدة التحكم في البطارية، والقيمة دي بتوصل للكنترول كبيانات تسلسلية. بعد ما منظومة الجهد العالي اتفصلت واتأكدنا إن الأطراف مفيش عليها جهد، الكونتاكت اتفتح والمنظومة لسه مفصولة، والأسكوب اتوصل بإشارة الأمر وإشارة التأكيد. إشارة الأمر كانت ثابتة على صفر فولت بدل إشارة تعديل عرض النبضة المتوقعة. اختبار استمرارية لسلك الأمر كشف قفلة مع شاسيه العربية عند أحد مسامير تثبيت كاميرا مراقبة متركبة في العربية. المروحة كانت اشتغلت على أعلى سرعة كوضع افتراضي عشان تحافظ على تبريد البطارية.",
+    "cause": "The fan command wire was shorted to chassis ground at a camera mounting bolt, so the command never reached the fan and the fan stayed at its default maximum speed.",
+    "arCause": "سلك أمر المروحة كان عامل قفلة مع شاسيه العربية عند مسمار تثبيت كاميرا، فالأمر ما وصلش للمروحة وفضلت على أعلى سرعة كوضع افتراضي.",
+    "fix": "The short was repaired, closed-loop control of the fan came back, and it was confirmed with the component test function of the scan tool. The extra codes logged during the test were erased.",
+    "arFix": "القفلة اتصلحت، والتحكم المغلق في المروحة رجع، واتأكد بوظيفة اختبار المكونات في جهاز الفحص. الأكواد الزيادة اللي اتسجلت أثناء الاختبار اتمسحت.",
+    "source": {
+      "name": "Picoauto Library case study, Toyota Auris hybrid battery cooling system, Steve Smith, 19 Sep 2017",
+      "url": "https://www.picoauto.com/library/case-studies/hybrid-battery-cooling-system"
+    }
+  },
+  "reading": {
+    "id": "2026-12-26-reading-inverter",
+    "date": "2026-12-26",
+    "title": "From battery DC to three-phase AC, and back again",
+    "arTitle": "من تيار البطارية المستمر للتيار المتردد التلاتة فاز، والعكس",
+    "text": "A hybrid drive does not feed its motors straight from the battery. The inverter changes the high-voltage direct current of the battery into three-phase alternating current for the two motor generators, and the hybrid control unit decides when each power transistor switches. In the 2004 and later Prius the inverter assembly also holds a boost converter. The nominal 201.6 V of the battery is raised to a maximum of 500 V before it reaches the motors. The same hardware works in reverse. When a motor generator is turned by the wheels it acts as a generator, and the inverter changes its alternating current into direct current; the boost converter then drops the voltage back to 201.6 V so the battery can be charged. One assembly, two directions of energy flow, and a cooling circuit of its own, separate from the engine coolant.",
+    "arText": "المنظومة الهجينة مش بتغذي الموتورات مباشرة من البطارية. الإنفرتر بيحوّل التيار المستمر عالي الجهد من البطارية لتيار متردد تلاتة فاز للموتورين، وكنترول الهجين بيحدد امتى كل ترانزستور قدرة يفتح ويقفل. في بريوس 2004 وما بعدها مجموعة الإنفرتر فيها كمان مضاعف جهد: الـ 201.6 فولت بتوع البطارية بيترفعوا لحد 500 فولت قبل ما يوصلوا للموتورات. نفس المكونات بتشتغل في الاتجاه العكسي: لما العجل يلف الموتور بيشتغل كمولّد، والإنفرتر بيحوّل التيار المتردد بتاعه لمستمر، ومضاعف الجهد بينزّل الجهد لـ 201.6 فولت عشان البطارية تتشحن. مجموعة واحدة واتجاهين لمرور الطاقة، ودايرة تبريد خاصة بيها منفصلة عن تبريد الموتور.",
+    "source": {
+      "name": "Toyota Technical Training, Hybrid System Operation",
+      "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Hybrid%20-%2002%20Hybrid%20System%20Operation.pdf"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What does the system main relay do?",
+      "opts": [
+        "It connects and disconnects the high-voltage battery from the high-voltage circuit",
+        "It boosts the battery voltage for the motors",
+        "It charges the 12-volt battery",
+        "It measures the insulation resistance"
+      ],
+      "a": 0,
+      "why": "The SMR is commanded by the hybrid control unit and connects or disconnects the HV battery; the boost converter does the voltage step-up."
+    },
+    {
+      "q": "What does the boost converter do while the car is accelerating?",
+      "opts": [
+        "It drops the voltage to charge the battery",
+        "It raises the battery's nominal voltage to a higher maximum for the motors",
+        "It converts DC to three-phase AC",
+        "It cools the inverter"
+      ],
+      "a": 1,
+      "why": "In the 2004 and later Prius it raises 201.6 V DC to a maximum of 500 V DC; the inverter, not the converter, makes the three-phase AC."
+    },
+    {
+      "q": "How many IGBTs does a typical three-phase inverter use to control the three phases?",
+      "opts": [
+        "Three",
+        "Four",
+        "Six",
+        "Twelve"
+      ],
+      "a": 2,
+      "why": "The PicoScope guidance states a typical arrangement of six IGBTs for the three phases."
+    },
+    {
+      "q": "A 350 V high-voltage battery should show at least how much insulation resistance?",
+      "opts": [
+        "1.75 kilohms",
+        "17.5 kilohms",
+        "175 kilohms",
+        "1.75 megohms"
+      ],
+      "a": 2,
+      "why": "The rule of thumb is more than 500 ohms per nominal volt, so 350 V gives 175,000 ohms, and the manufacturer's figure still rules."
+    },
+    {
+      "q": "In a parts catalogue, what must you read when a part number carries a footnote?",
+      "opts": [
+        "The torque specification",
+        "The code information and identification end numbers",
+        "The wiring diagram",
+        "The labour time"
+      ],
+      "a": 1,
+      "why": "Footnotes carry code information such as ES1/ES2 and identification end numbers that decide whether the part fits the car."
+    }
+  ]
+}
