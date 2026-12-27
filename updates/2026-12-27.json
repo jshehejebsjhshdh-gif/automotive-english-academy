@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "generated": "2026-12-27",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-27-esa",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "electronic spark advance (ESA)",
+      "ar": "التقديم الإلكتروني للشرارة",
+      "def": "The ignition control strategy in which the engine control module sets ignition timing from sensor inputs and stored timing data, then commands the igniter with the ignition timing signal.",
+      "arExplain": "طريقة تحكم في الإشعال بيعتمد فيها كنترول الموتور على إشارات الحساسات وبيانات مخزنة عنده عشان يحدد توقيت الشرارة، وبعدين يبعت أمر للموبينة (الإجنيتر) بإشارة توقيت الإشعال.",
+      "pron": "ee-lek-TRON-ik spark ad-VANS",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "With ESA the module always holds the timing close to the ideal point, so emissions stay low and power stays up.",
+      "exAr": "مع التقديم الإلكتروني الكنترول بيخلي التوقيت قريب من النقطة المثالية دايماً، فالعادم بيقل والقدرة بتفضل عالية.",
+      "rel": [
+        "ignition timing signal",
+        "igniter",
+        "knock correction"
+      ],
+      "source": {
+        "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+        "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-igt",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "ignition timing signal (IGT)",
+      "ar": "إشارة توقيت الإشعال",
+      "def": "The voltage signal from the engine control module that turns the main transistor in the igniter on and off. When the signal drops to 0 V the igniter cuts the primary current and the spark is produced.",
+      "arExplain": "إشارة جهد من كنترول الموتور بتشغّل وتطفي الترانزستور الرئيسي في الإجنيتر. لما الإشارة تنزل لصفر فولت، الإجنيتر يقطع تيار الملف الابتدائي فتطلع الشرارة.",
+      "pron": "ig-NISH-un TY-ming SY-gnul",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "The scope showed the IGT pulse width shortening as engine speed rose, because the coil needs less time to saturate.",
+      "exAr": "الأسكوب ورّى عرض نبضة إشارة التوقيت بيقصر مع زيادة سرعة الموتور، لأن الملف بيحتاج وقت أقل عشان يشبع.",
+      "rel": [
+        "igniter",
+        "electronic spark advance",
+        "dwell period"
+      ],
+      "source": {
+        "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+        "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-igf",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "ignition confirmation signal (IGF)",
+      "ar": "إشارة تأكيد الإشعال",
+      "def": "The signal the igniter returns to the control module to confirm that the ignition system fired. On most systems the module keeps the fuel pump and injectors powered only while it sees IGF.",
+      "arExplain": "إشارة بترجع من الإجنيتر للكنترول تأكد إن الإشعال حصل فعلاً. في معظم الأنظمة الكنترول بيخلي طرمبة البنزين والرشاشات شغالة طول ما هو شايف الإشارة دي، ولو غابت العربية بتدور وتطفي.",
+      "pron": "ig-NISH-un kon-fer-MAY-shun SY-gnul",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "Without IGF the engine started briefly and then stalled, because the module cut power to the fuel pump and injectors.",
+      "exAr": "من غير إشارة التأكيد الموتور دار لحظة وبعدين طفي، لأن الكنترول قطع الكهربا عن طرمبة البنزين والرشاشات.",
+      "rel": [
+        "igniter",
+        "ignition timing signal",
+        "counter electromotive force"
+      ],
+      "source": {
+        "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+        "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-igniter",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "igniter",
+      "ar": "وحدة الإشعال (الإجنيتر)",
+      "def": "The unit that switches the primary coil current on and off on command from the control module, and in many systems also generates the ignition confirmation signal, controls dwell, and limits current.",
+      "arExplain": "الوحدة اللي بتشغّل وتقطع تيار الملف الابتدائي بأمر من الكنترول، وفي أنظمة كتير بتولّد إشارة تأكيد الإشعال وتتحكم في زمن الشحن وتحد التيار.",
+      "pron": "ig-NY-ter",
+      "cat": "Engine",
+      "lvl": "B2",
+      "ex": "The igniter is matched to its coil and control module, so the same part number must go back on.",
+      "exAr": "الإجنيتر متوافق مع الملف والكنترول بتوعه، فلازم نفس رقم القطعة هو اللي يترجع.",
+      "rel": [
+        "ignition timing signal",
+        "ignition coil",
+        "dwell period"
+      ],
+      "source": {
+        "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+        "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-cemf",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "counter electromotive force (CEMF)",
+      "ar": "القوة الدافعة الكهربائية المضادة",
+      "def": "The voltage the primary coil produces when its current is interrupted and its magnetic field collapses. Some ignition systems detect this voltage in the igniter to generate the ignition confirmation signal.",
+      "arExplain": "الجهد اللي بيتولد في الملف الابتدائي لما التيار يتقطع والمجال المغناطيسي ينهار. بعض أنظمة الإشعال بتكتشف الجهد ده في الإجنيتر وتستخدمه يطلع إشارة تأكيد الإشعال.",
+      "pron": "KOWN-ter ee-lek-troh-MOH-tiv fors",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "Early systems generated IGF from the CEMF in the primary coil instead of a dedicated signal wire.",
+      "exAr": "الأنظمة القديمة كانت بتطلع إشارة التأكيد من القوة الدافعة المضادة في الملف الابتدائي بدل سلك إشارة مخصص.",
+      "rel": [
+        "ignition confirmation signal",
+        "ignition coil",
+        "back-EMF"
+      ],
+      "source": {
+        "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+        "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-knock-correction",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "knock correction",
+      "ar": "تصحيح الصفع (الطرق)",
+      "def": "The control function that retards ignition timing in fixed steps when the knock sensor reports engine knock, and advances it again in fixed steps once the knocking stops.",
+      "arExplain": "وظيفة تحكم بتأخر توقيت الإشعال بخطوات ثابتة لما حساس الصفع يبلغ إن فيه طرق في الموتور، وبترجع تقدّم التوقيت بخطوات ثابتة بمجرد ما الطرق يوقف.",
+      "pron": "nok kuh-REK-shun",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "On the scan tool the ignition advance dropped a few degrees each time the engine knocked, then climbed back once the knock stopped.",
+      "exAr": "على جهاز الفحص التقديم قلّ كام درجة كل مرة الموتور يصفق، وبعدين رجع يعلى لما الطرق وقف.",
+      "rel": [
+        "knock sensor",
+        "electronic spark advance",
+        "ignition timing"
+      ],
+      "source": {
+        "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+        "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-dwell-period",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "dwell period",
+      "ar": "زمن شحن الملف (دويل)",
+      "def": "The period during which current flows in the ignition primary circuit, or the dwell angle when it is expressed in degrees of crankshaft rotation. It must be long enough for the coil to reach full magnetic field strength at every engine speed.",
+      "arExplain": "الفترة اللي التيار فيها ماشي في دايرة الإشعال الابتدائية، وبتتقاس بالدرجات (زاوية الدويل) بالنسبة لدوران الكرنك. لازم تكون طويلة كفاية عشان الملف يوصل لأقصى مجال مغناطيسي عند أي سرعة موتور.",
+      "pron": "DWEL PEER-ee-ud",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "The dwell period shortened as engine speed rose, and the peak primary current stayed within specification.",
+      "exAr": "زمن شحن الملف قصر مع زيادة سرعة الموتور، وأقصى تيار في الدايرة الابتدائية فضل في الحدود المسموحة.",
+      "rel": [
+        "saturation",
+        "ignition timing signal",
+        "duty cycle"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test, Coil primary voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/primary-voltage-vs-current"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-saturation",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "saturation",
+      "ar": "وصول الملف للتشبع",
+      "def": "The point at which the ignition coil's magnetic field has reached its maximum strength for the current flowing, so more dwell time adds no more energy. Saturation time depends on peak primary current, circuit resistance and coil inductance.",
+      "arExplain": "اللحظة اللي المجال المغناطيسي في الملف بيوصل فيها لأقصى قوة عنده للتيار اللي ماشي، فمزيد من زمن الشحن مش بيضيف طاقة. وقت التشبع بيعتمد على أقصى تيار ابتدائي ومقاومة الدايرة وحث الملف.",
+      "pron": "sach-uh-RAY-shun",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "Primary current levelled off once the coil reached saturation, which is how the scope shows that dwell is long enough.",
+      "exAr": "التيار الابتدائي ثبت لما الملف وصل للتشبع، وده اللي بيبين على الأسكوب إن زمن الشحن كافي.",
+      "rel": [
+        "dwell period",
+        "ignition coil",
+        "current limiting"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test, Coil primary voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/primary-voltage-vs-current"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-switched-earth",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "switched earth",
+      "ar": "الأرضي المقطوع (أرضي بيتحكم فيه)",
+      "def": "The earth side of a load that the control module switches on and off to control the current, instead of switching the supply side.",
+      "arExplain": "ناحية الأرضي في الحمل اللي الكنترول بيقطعها ويوصلها عشان يتحكم في التيار، بدل ما يتحكم في ناحية التغذية.",
+      "pron": "sWICHT urth",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "With the primary circuit off, the switched earth sits at battery voltage; with it on, the same point must be close to 0 V.",
+      "exAr": "لما الدايرة الابتدائية مقطوعة، الأرضي المقطوع بيكون على جهد البطارية؛ ولما تكون شغالة، نفس النقطة لازم تكون قريبة من صفر فولت.",
+      "rel": [
+        "primary circuit",
+        "injector",
+        "voltage drop"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test, Coil primary voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/primary-voltage-vs-current"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-primary-circuit",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "primary circuit",
+      "ar": "الدايرة الابتدائية",
+      "def": "The low-voltage side of the ignition circuit, containing the coil primary winding, the switching device and the supply; the secondary circuit produces the high voltage for the spark plug.",
+      "arExplain": "ناحية الجهد المنخفض في دايرة الإشعال، فيها ملف الملف الابتدائي والمفتاح الإلكتروني والتغذية. الدايرة الثانوية هي اللي بتطلع الجهد العالي للبوجيهات.",
+      "pron": "PRY-muh-ree SER-kit",
+      "cat": "Engine",
+      "lvl": "B2",
+      "ex": "A high resistance in the primary circuit lowers peak current, so the spark gets weaker at high load.",
+      "exAr": "المقاومة العالية في الدايرة الابتدائية بتقلل أقصى تيار، فالشرارة بتضعف عند الأحمال العالية.",
+      "rel": [
+        "ignition coil",
+        "switched earth",
+        "dwell period"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test, Coil primary voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/primary-voltage-vs-current"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-sequential-injection",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "sequential injection",
+      "ar": "البخ المتتابع (سقفية سقفية)",
+      "def": "A multi-point injection layout in which each injector fires on its own every 720 degrees of crankshaft rotation, timed to the opening of that cylinder's inlet valve.",
+      "arExplain": "نظام بخ متعدد النقاط كل رشاش فيه بيرش لوحده كل 720 درجة دوران كرنك، وبيتوقّت مع فتح صمام السحب بتاع أسطوانته.",
+      "pron": "si-KWEN-shul in-JEK-shun",
+      "cat": "Engine",
+      "lvl": "B2",
+      "ex": "On a sequential system injection duration is about 4 to 5 ms at idle, against about 2.5 ms on a simultaneous system.",
+      "exAr": "في النظام المتتابع مدة البخ حوالي 4 لـ 5 مللي ثانية على السلانسيه، مقابل حوالي 2.5 مللي في النظام المتزامن.",
+      "rel": [
+        "injection duration",
+        "injector",
+        "fuel trim"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-388, MPI injector voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/ignition/injector-(gasoline)/AGT-388-mpi-injector-voltage-and-current/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-injection-duration",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "injection duration",
+      "ar": "مدة البخ (زمن فتح الرشاش)",
+      "def": "The time the injector stays open. With rail pressure held constant by the regulator, the quantity of fuel injected depends only on this duration.",
+      "arExplain": "المدة اللي الرشاش بيفضل فيها مفتوح. وبما إن منظم ضغط القصبة بيحافظ على الضغط ثابت، كمية البنزين اللي بتترش بتعتمد على المدة دي بس.",
+      "pron": "in-JEK-shun doo-RAY-shun",
+      "cat": "Engine",
+      "lvl": "B2",
+      "ex": "The module lengthened injection duration as the engine warmed up and the fuel demand rose.",
+      "exAr": "الكنترول طوّل مدة البخ مع سخونة الموتور وزيادة طلب البنزين.",
+      "rel": [
+        "sequential injection",
+        "injector",
+        "pulse width modulation"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-388, MPI injector voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/ignition/injector-(gasoline)/AGT-388-mpi-injector-voltage-and-current/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-piezo-injector",
+      "date": "2026-12-27",
+      "type": "term",
+      "term": "piezo injector",
+      "ar": "رشاش بيزو",
+      "def": "A diesel injector that opens by applying a high voltage to a stack of piezo crystals that changes shape under voltage. Supply voltages are far higher than on solenoid injectors and can reach 250 V on some systems.",
+      "arExplain": "رشاش ديزل بيفتح بتطبيق جهد عالي على مجموعة بلورات بيزو بتتغير شكلها بالجهد. جهده أعلى بكتير من الرشاشات الملفية وبيوصل 250 فولت في بعض الأنظمة، والبلورة حساسة جداً للصدمات.",
+      "pron": "pee-AY-zoh in-JEK-ter",
+      "cat": "Engine",
+      "lvl": "C1",
+      "ex": "The injectors were supplied with 160 V, so an attenuator was used before the scope was connected.",
+      "exAr": "الرشاشات كانت بتاخد 160 فولت، فاتستخدم مخفف جهد قبل توصيل الأسكوب.",
+      "rel": [
+        "injector",
+        "injection duration",
+        "insulation resistance"
+      ],
+      "source": {
+        "name": "Picoauto Library case study, Nissan X-Trail faulty piezo injector, Ben Martins, 19 Feb 2019",
+        "url": "https://www.picoauto.com/library/case-studies/faulty-piezo-injector"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-under-load",
+      "date": "2026-12-27",
+      "type": "expression",
+      "term": "under load",
+      "ar": "تحت حمل",
+      "def": "A description of the engine working against a high demand, such as hard acceleration, a climb or towing, rather than idling. A fault that appears only under load often does not show at idle.",
+      "arExplain": "تعبير بيوصف إن الموتور شغال بمجهود عالي زي تسريع شديد أو طلعة أو سحب، مش على السلانسيه. العطل اللي بيظهر تحت الحمل بس غالباً مش بيبان على السلانسيه.",
+      "pron": "UN-der lohd",
+      "cat": "Engine",
+      "lvl": "B1",
+      "context": "customer complaint and road test",
+      "ex": "The customer said the engine wanted to cut out under load, and it did exactly that on the road test.",
+      "exAr": "العميل قال إن الموتور بيحب يطفي تحت الحمل، وده اللي حصل بالظبط في تجربة الطريق.",
+      "rel": [
+        "road test",
+        "customer complaint",
+        "misfire"
+      ],
+      "source": {
+        "name": "Picoauto Library case study, Nissan X-Trail faulty piezo injector, Ben Martins, 19 Feb 2019",
+        "url": "https://www.picoauto.com/library/case-studies/faulty-piezo-injector"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-27-scope-primary",
+      "date": "2026-12-27",
+      "type": "procedure",
+      "term": "scoping the coil primary circuit",
+      "ar": "قياس الدايرة الابتدائية للملف بالأسكوب",
+      "def": "The documented way to capture coil primary voltage and current on a scope, so dwell, saturation and peak current can be judged against the manufacturer's figures.",
+      "arExplain": "الطريقة الموثقة لتسجيل جهد وتيار الدايرة الابتدائية بالأسكوب، عشان تحكم على زمن الشحن والتشبع وأقصى تيار مقارنة بأرقام الصانع.",
+      "pron": "SKOH-ping the koyl PRY-muh-ree SER-kit",
+      "cat": "Engine",
+      "lvl": "B2",
+      "steps": [
+        "Connect a test lead with a 10:1 attenuator to Channel A.",
+        "Connect it to the coil switched earth circuit, often marked CB, T1 or minus, and to earth.",
+        "Connect the low amps clamp to Channel B, select the 20 A scale and zero the clamp, then clamp it around the coil supply or switched earth circuit.",
+        "Start the scope and run the engine at idle.",
+        "Stop the scope and examine the waveform with the buffer, zoom and measurement tools, checking peak current and dwell against the manufacturer's data."
+      ],
+      "ex": "Scoping the coil primary circuit showed peak current below specification, which pointed to a high resistance in the earth path.",
+      "exAr": "قياس الدايرة الابتدائية بالأسكوب ورّى أقصى تيار أقل من المواصفة، وده كان دليل على مقاومة عالية في مسار الأرضي.",
+      "rel": [
+        "dwell period",
+        "saturation",
+        "oscilloscope"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test, Coil primary voltage and current",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/primary-voltage-vs-current"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-27-case-xtrail",
+    "date": "2026-12-27",
+    "title": "The X-Trail that cut out under load",
+    "arTitle": "الإكس تريل اللي كانت بتطفي تحت الحمل",
+    "symptom": "A Nissan X-Trail diesel started and ran perfectly from cold but cut out under load, and the fault got worse as the engine got hotter until it would not start at all. Codes P2146 and P2149 pointed at the injector power supply circuits.",
+    "arSymptom": "إكس تريل ديزل كانت بتدور وتشتغل تمام وهي باردة، لكن بتطفي تحت الحمل، والعيب بيسوء مع سخونة الموتور لحد ما بقت ما تدورش خالص. الكودين P2146 و P2149 كانوا بيشاوروا على دواير تغذية الرشاشات.",
+    "text": "The codes named four injectors, so the technician proved the fault on the road instead of replacing parts. A scope capture at the stall showed the injector signal stop while the camshaft and crankshaft signals kept going and the module supply held, which ruled out the sensors and the supply. Resistance across the injectors was 179 to 182 kilohms on cylinders 1, 2 and 4, and 0.8 kilohms on cylinder 3. An insulation test at 250 V was passed by the other three injectors and failed by cylinder 3 at 1 V. One injector was replaced and coded, and the vehicle was fixed without a set of four.",
+    "arText": "الكودين كانوا بيشاوروا على أربع رشاشات، فالفني أثبت العيب على الطريق بدل ما يغير قطع. تسجيل بالأسكوب وقت الطفية ورّى إن إشارة الرشاش وقفت بينما إشارات الكامة والكرنك فضلت شغالة وتغذية الكنترول موجودة، وده استبعد الحساسات والتغذية. المقاومة على الرشاشات كانت 179 لـ 182 كيلو أوم في الأسطوانات 1 و2 و4، و0.8 كيلو أوم في الأسطوانة 3. اختبار العزل على 250 فولت عدّى في التلاتة التانيين وفشل في الأسطوانة 3 عند 1 فولت. رشاش واحد اتغير واتبرمج، والعربية اتصلحت من غير ما يتغير طقم رباعي.",
+    "cause": "The cylinder 3 piezo injector had lost its internal insulation, so it drew current at the wrong time and the module cut the injector supply, stalling the engine under load and finally preventing a start.",
+    "arCause": "رشاش البيزو في الأسطوانة 3 فقد العزل الداخلي بتاعه، فكان بيسحب تيار في وقت غلط والكنترول قطع تغذية الرشاشات، فالعربية كانت بتطفي تحت الحمل وفي الآخر ما بقتش تدور.",
+    "fix": "One injector was replaced and coded. The other three were left in place, so the customer avoided the cost of a full set of injectors.",
+    "arFix": "رشاش واحد اتغير واتبرمج، والتلاتة التانيين فضلوا زي ما هما، فالعميل وفّر تكلفة طقم رشاشات كامل.",
+    "source": {
+      "name": "Picoauto Library case study, Nissan X-Trail faulty piezo injector, Ben Martins, 19 Feb 2019",
+      "url": "https://www.picoauto.com/library/case-studies/faulty-piezo-injector"
+    }
+  },
+  "reading": {
+    "id": "2026-12-27-reading-ignition",
+    "date": "2026-12-27",
+    "title": "How the module makes the spark, and what it does when the engine knocks",
+    "arTitle": "إزاي الكنترول بيعمل الشرارة، وبيعمل إيه لما الموتور يصفق",
+    "text": "In an electronic spark advance system the control module decides the ignition timing from its sensor inputs and from timing data held in its memory. It then sends the ignition timing signal to the igniter. The igniter holds the primary current on for the dwell period, and when the timing signal drops to 0 V it cuts that current. The magnetic field in the coil collapses, a high voltage appears in the secondary winding, and the spark jumps at the plug. The igniter answers with the ignition confirmation signal, and on most systems the module keeps the fuel pump and injectors powered only while that answer arrives. Timing is also kept close to the knock limit, because that is where economy and power are best. When the knock sensor reports knock, the module retards the timing in fixed steps until the noise stops, then advances it again in fixed steps.",
+    "arText": "في نظام التقديم الإلكتروني كنترول الموتور بيحدد توقيت الإشعال من إشارات الحساسات ومن بيانات التوقيت المخزنة عنده. بعد كده بيبعت إشارة توقيت الإشعال للإجنيتر. الإجنيتر بيمسك التيار الابتدائي طول زمن الشحن، ولما إشارة التوقيت تنزل لصفر فولت بيقطع التيار. المجال المغناطيسي في الملف ينهار، فيطلع جهد عالي في الملف الثانوي، والشرارة بتنط في البوجيه. الإجنيتر بيرد بإشارة تأكيد الإشعال، وفي معظم الأنظمة الكنترول بيخلي طرمبة البنزين والرشاشات شغالة طول ما الرد ده واصل. التوقيت كمان بيتخلى قريب من حد الصفع، لأن ده أفضل مكان للاقتصاد والقدرة. لما حساس الصفع يبلغ بوجود طرق، الكنترول بيأخر التوقيت بخطوات ثابتة لحد ما الصوت يوقف، وبعدين يقدّمه تاني بخطوات ثابتة.",
+    "source": {
+      "name": "Toyota Course 852, Engine Control Systems I (Technical Training), Ignition Systems",
+      "url": "https://hungrypoint.com/misc/Scion%20Manuals/Technical%20Training/ignition.pdf"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What does the ignition timing signal (IGT) do?",
+      "opts": [
+        "It reports knock to the module",
+        "It switches the main transistor in the igniter on and off",
+        "It supplies the coil with 12 V",
+        "It confirms that the spark happened"
+      ],
+      "a": 1,
+      "why": "The IGT signal controls the igniter transistor; the spark comes when the signal drops to 0 V and the primary current is cut."
+    },
+    {
+      "q": "On most systems, what happens if the ignition confirmation signal (IGF) is missing?",
+      "opts": [
+        "The engine runs normally but with a code stored",
+        "The module cuts power to the fuel pump and injectors, so the engine starts then stalls",
+        "The coil burns out",
+        "The knock sensor stops working"
+      ],
+      "a": 1,
+      "why": "The module keeps the fuel pump and injectors powered only while it sees IGF, so without it the engine starts momentarily and stalls."
+    },
+    {
+      "q": "What is the dwell period?",
+      "opts": [
+        "The time the spark lasts",
+        "The time current flows in the primary circuit",
+        "The time the injector stays open",
+        "The delay before the knock sensor reacts"
+      ],
+      "a": 1,
+      "why": "Dwell is the period of primary current flow, or the dwell angle in degrees of crankshaft rotation."
+    },
+    {
+      "q": "How does knock correction work?",
+      "opts": [
+        "It advances timing in fixed steps until knock stops",
+        "It retards timing in fixed steps until knock stops, then advances again",
+        "It cuts fuel to the knocking cylinder",
+        "It opens the throttle further"
+      ],
+      "a": 1,
+      "why": "The module retards in fixed steps until the knock disappears, then begins advancing again in fixed steps."
+    },
+    {
+      "q": "On the X-Trail case, which measurement separated the faulty piezo injector from the good ones?",
+      "opts": [
+        "Injector current at idle",
+        "Insulation test at 250 V",
+        "Fuel rail pressure",
+        "Camshaft signal amplitude"
+      ],
+      "a": 1,
+      "why": "Three injectors passed the insulation test at 250 V; cylinder 3 failed at 1 V, which matched its 0.8 kilohm resistance against about 180 kilohms on the others."
+    }
+  ]
+}
