@@ -2,7 +2,7 @@
   "schema": 1,
   "app": "Automotive English Academy",
   "title": "Daily automotive English updates",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "days": [
     {
       "date": "2026-12-25",
@@ -64,24 +64,44 @@
       ],
       "sources": 4,
       "generator": "Automotive Daily Intelligence Engine"
+    },
+    {
+      "date": "2026-12-28",
+      "file": "updates/2026-12-28.json",
+      "items": 15,
+      "by_type": {
+        "term": 13,
+        "expression": 1,
+        "procedure": 1
+      },
+      "case": 1,
+      "reading": 1,
+      "quiz": 5,
+      "categories": [
+        "Electronics",
+        "Workshop"
+      ],
+      "sources": 3,
+      "generator": "Automotive Daily Intelligence Engine"
     }
   ],
   "totals": {
-    "days": 3,
-    "items": 45,
+    "days": 4,
+    "items": 60,
     "by_type": {
-      "term": 38,
-      "expression": 4,
-      "procedure": 3
+      "term": 51,
+      "expression": 5,
+      "procedure": 4
     },
-    "cases": 3,
-    "readings": 3,
-    "quiz_questions": 15
+    "cases": 4,
+    "readings": 4,
+    "quiz_questions": 20
   },
   "notes": [
     "2026-12-25: the app build shipped a seed daily.json with 10 entries dated the same day (diagnostic session control, negative response code, read data by identifier, security access, ECU Information, Active Test, connector code, splice point, ground point, and an actuation-test procedure). The 2026-12-25 file adds only entries that are in neither that seed nor the app vocabulary library.",
     "Every entry records the page it was read from and the date; nothing is included without a source that was opened and read.",
     "2026-12-26: EV and hybrid hardware, the language of OEM service documentation, and parts-catalogue terms.",
-    "2026-12-27: engine management and ignition, from the module's signals to the coil primary waveform. Each day's file is independent; the app merges by id."
+    "2026-12-27: engine management and ignition, from the module's signals to the coil primary waveform.",
+    "2026-12-28: the CAN bus as a network, from terminating resistors and arbitration to the frames a scope decodes. Each day's file is independent; the app merges by id."
   ]
 }
