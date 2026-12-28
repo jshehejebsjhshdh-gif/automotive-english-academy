@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "generated": "2026-12-28",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-28-main-bus-wire",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "main bus wire",
+      "ar": "السلك الرئيسي للناقل",
+      "def": "The section of harness that runs between the two terminating resistors of a CAN bus; the main bus in the communication system.",
+      "arExplain": "الجزء من الضفيرة اللي بيمشي بين مقاومتَي الإنهاء في ناقل CAN، وهو الناقل الرئيسي في منظومة الاتصال. أي وحدة بتتفرع منه بسلك فرعي.",
+      "pron": "mayn bus WY-er",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "A break in the main bus wire stops communication for every control unit on that bus, not only the one nearest the break.",
+      "exAr": "القطع في السلك الرئيسي بيوقف الاتصال عند كل الوحدات اللي على الناقل، مش الوحدة الأقرب للقطع بس.",
+      "rel": [
+        "branch wire",
+        "terminating resistor",
+        "CAN bus"
+      ],
+      "source": {
+        "name": "Toyota Camry XV40 service manual, System Description - Communication System (CAN)",
+        "url": "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV40%20Camry%20Aurion%20%282006-2011%29/2006-2011%20Camry%20Aurion%20ACV40%20GSV40%20Service%20Manual%20General%20%28RM02N3EQ%29/rm02n3eq/site/d/RM000000YDW01YX.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-branch-wire",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "branch wire",
+      "ar": "السلك الفرعي",
+      "def": "The short harness that leaves the CAN main bus wire and runs to one control unit or sensor.",
+      "arExplain": "سلك قصير بيتفرع من السلك الرئيسي للناقل ويروح لوحدة تحكم واحدة أو حساس واحد.",
+      "pron": "branch WY-er",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "An open circuit in a branch wire cannot be found by measuring at the diagnostic connector, because the branch is outside that path.",
+      "exAr": "القطع في السلك الفرعي مش بيتكشف بالقياس على فيشة التشخيص، لأن الفرع خارج المسار اللي بتقيس عليه.",
+      "rel": [
+        "main bus wire",
+        "CAN bus",
+        "connector"
+      ],
+      "source": {
+        "name": "Toyota Camry XV40 service manual, System Description - Communication System (CAN)",
+        "url": "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV40%20Camry%20Aurion%20%282006-2011%29/2006-2011%20Camry%20Aurion%20ACV40%20GSV40%20Service%20Manual%20General%20%28RM02N3EQ%29/rm02n3eq/site/d/RM000000YDW01YX.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-terminating-resistor",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "terminating resistor",
+      "ar": "مقاومة الإنهاء",
+      "def": "One of the two 120 ohm resistors fitted across the ends of the CAN main bus wire. Because they sit in parallel, the resistance measured between the two bus wires is about 60 ohms, and both must be present for communication to work.",
+      "arExplain": "واحدة من مقاومتين 120 أوم على طرفَي السلك الرئيسي للناقل. لأنهم متوازيين، المقاومة المقاسة بين سلكَي الناقل بتبقى حوالي 60 أوم، والاتنين لازم يكونوا موجودين عشان الاتصال يشتغل.",
+      "pron": "TER-mi-nay-ting ree-ZIS-ter",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "Measuring about 60 ohms between CAN-H and CAN-L tells you that both terminating resistors are in place.",
+      "exAr": "لو قست حوالي 60 أوم بين CAN-H و CAN-L، يبقى مقاومتَي الإنهاء الاتنين موجودين.",
+      "rel": [
+        "main bus wire",
+        "CAN bus",
+        "multimeter"
+      ],
+      "source": {
+        "name": "Toyota Camry XV40 service manual, System Description - Communication System (CAN)",
+        "url": "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV40%20Camry%20Aurion%20%282006-2011%29/2006-2011%20Camry%20Aurion%20ACV40%20GSV40%20Service%20Manual%20General%20%28RM02N3EQ%29/rm02n3eq/site/d/RM000000YDW01YX.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-hs-can",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "HS-CAN bus",
+      "ar": "ناقل CAN عالي السرعة",
+      "def": "The high-speed CAN bus used for powertrain, chassis and some body electrical communication, running at approximately 500 kbit/s on the models that name it this way.",
+      "arExplain": "ناقل CAN سريع بيستخدم في الاتصال بين وحدات الموتور والعفشة وبعض كهربا الجسم، وسرعته حوالي 500 كيلوبت في الثانية في الموديلات اللي بتسميه كده.",
+      "pron": "aych-ess kan bus",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "The engine and skid control units share wheel speed and engine data on the HS-CAN bus.",
+      "exAr": "وحدة الموتور ووحدة الفرامل بيتبادلوا بيانات سرعة العجل والموتور على ناقل CAN عالي السرعة.",
+      "rel": [
+        "CAN bus",
+        "gateway module",
+        "terminating resistor"
+      ],
+      "source": {
+        "name": "Toyota Camry XV40 service manual, System Description - Communication System (CAN)",
+        "url": "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV40%20Camry%20Aurion%20%282006-2011%29/2006-2011%20Camry%20Aurion%20ACV40%20GSV40%20Service%20Manual%20General%20%28RM02N3EQ%29/rm02n3eq/site/d/RM000000YDW01YX.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-differential-signalling",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "differential signalling",
+      "ar": "الإشارة التفاضلية",
+      "def": "Transmitting a signal as the voltage difference between two wires, CAN-H and CAN-L, rather than as a voltage against chassis earth. Interference hits both wires equally, so the difference survives it.",
+      "arExplain": "إرسال الإشارة على إنها فرق الجهد بين سلكين، CAN-H و CAN-L، مش جهد بالنسبة للأرضي. التشويش بيأثر على السلكين بنفس المقدار، فالفرق بينهم بيفضل سليم.",
+      "pron": "dif-uh-REN-shul SIG-nul-ing",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "With a differential probe the noise disappears and the frame decodes cleanly, because the noise is common to both wires.",
+      "exAr": "بمسبار تفاضلي التشويش بيختفي والرسالة بتتفك تمام، لأن التشويش مشترك على السلكين.",
+      "rel": [
+        "twisted pair",
+        "CAN bus",
+        "oscilloscope"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-dominant-recessive",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "dominant and recessive bits",
+      "ar": "البتات المسيطرة والمنسحبة",
+      "def": "The two logic states of a CAN bus. A dominant bit is logic 0 and drives CAN-H towards 5 V and CAN-L towards 0 V; a recessive bit is logic 1 and the bus rests at about 2.5 V with no active drive.",
+      "arExplain": "حالتين المنطق على ناقل CAN. البت المسيطر قيمته صفر وبيشد CAN-H ناحية 5 فولت و CAN-L ناحية صفر؛ والبت المنسحب قيمته واحد والناقل بيستقر حوالي 2.5 فولت من غير دفع فعلي.",
+      "pron": "DOM-i-nunt and ri-SES-iv bits",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "When one node sends a recessive bit and another sends a dominant one at the same moment, the dominant bit wins on the bus.",
+      "exAr": "لما وحدة تبعت بت منسحب ووحدة تانية تبعت بت مسيطر في نفس اللحظة، البت المسيطر هو اللي بيكسب على الناقل.",
+      "rel": [
+        "arbitration",
+        "CAN identifier",
+        "differential signalling"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-arbitration",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "arbitration",
+      "ar": "التحكيم (تحديد الأولوية)",
+      "def": "The process that decides which node transmits when two or more start at the same time: each watches the bus while sending, and a node that sends a recessive bit but sees a dominant one stops and waits, so the lowest identifier wins.",
+      "arExplain": "العملية اللي بتحدد مين هيكمل إرسال لما أكتر من وحدة تبدأ في نفس اللحظة: كل وحدة بتراقب الناقل وهي بتبعت، والوحدة اللي تبعت بت منسحب وتلاقي على الناقل بت مسيطر بتنسحب وتستنى، فاللي معرّفه أقل بيكسب.",
+      "pron": "ar-bi-TRAY-shun",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "Arbitration guarantees that the message with the highest priority still gets through when the bus is busy.",
+      "exAr": "التحكيم بيضمن إن الرسالة الأعلى أولوية توصل حتى لو الناقل مشغول.",
+      "rel": [
+        "CAN identifier",
+        "dominant and recessive bits",
+        "data frame"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-can-identifier",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "CAN identifier",
+      "ar": "معرّف رسالة CAN",
+      "def": "The field at the start of a CAN frame that names the message and sets its priority: the lower the identifier's value, the higher the priority. It is 11 bits in the standard format and 29 bits in the extended format.",
+      "arExplain": "الحقل في أول رسالة CAN اللي بيحدد نوع الرسالة وأولويتها: كل ما الرقم يبقى أقل، الأولوية تبقى أعلى. بيكون 11 بت في الشكل القياسي و29 بت في الشكل الممتد.",
+      "pron": "kan eye-DEN-ti-fy-er",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "Filtering the decode table by identifier showed exactly which messages disappeared when the module dropped offline.",
+      "exAr": "فلترة جدول فك الرسائل بالمعرّف ورّت بالظبط أنهي رسائل اختفت لما الوحدة فصلت.",
+      "rel": [
+        "arbitration",
+        "data frame",
+        "gateway module"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-bit-stuffing",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "bit stuffing",
+      "ar": "حشو البتات",
+      "def": "The rule that inserts one bit of opposite polarity after five consecutive bits of the same polarity, so the receiver keeps clock synchronisation. Six identical bits in a stuffed field count as an error.",
+      "arExplain": "قاعدة بتضيف بت بالعكس بعد خمس بتات متشابهة متتالية، عشان المستقبل يفضل متزامن مع المرسل. ست بتات متشابهة في الحقول اللي فيها حشو بتتحسب خطأ.",
+      "pron": "bit STUF-ing",
+      "cat": "Electronics",
+      "lvl": "C2",
+      "ex": "Bit stuffing is why a long run of zeros on the scope is never just zeros; a single opposite bit is inserted to keep the edges coming.",
+      "exAr": "عشان كده سلسلة أصفار طويلة على الأسكوب مش أصفار بس؛ بيتم إدخال بت واحد بالعكس عشان تفضل فيه حواف للمزامنة.",
+      "rel": [
+        "data frame",
+        "cyclic redundancy check",
+        "CAN bus"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-crc",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "cyclic redundancy check (CRC)",
+      "ar": "فحص التكرار الدوري",
+      "def": "The checksum field in a CAN frame, calculated from the data, that lets every receiver detect a corrupted message.",
+      "arExplain": "حقل فحص بيتحسب من بيانات الرسالة، وبيخلي أي وحدة مستقبلة تعرف إن الرسالة اتشوهت.",
+      "pron": "SY-klik ree-dun-DAN-see chek",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "A single bad CRC in the decode table is enough to show that noise is reaching the bus.",
+      "exAr": "خطأ واحد في الفحص ده جوه جدول فك الرسائل كفاية يبين إن فيه تشويش واصل للناقل.",
+      "rel": [
+        "data frame",
+        "bit stuffing",
+        "acknowledgement bit"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-ack-bit",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "acknowledgement bit",
+      "ar": "بت التأكيد",
+      "def": "The slot in a CAN frame where every receiver that found the frame valid sends a dominant bit. If the transmitter reads back a recessive bit there, it knows no one received the frame correctly.",
+      "arExplain": "مكان في الرسالة كل وحدة استقبلتها ولقيتها سليمة بتبعت فيه بت مسيطر. لو المرسل قرا بت منسحب، يبقى محدش استقبل الرسالة صح.",
+      "pron": "ak-NOL-ij-ment bit",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "With only one node left on the bus, the acknowledgement bit never comes back and the transmitter keeps retrying.",
+      "exAr": "لما تفضل وحدة واحدة بس على الناقل، بت التأكيد مش بيرجع والمرسل بيفضل يعيد المحاولة.",
+      "rel": [
+        "cyclic redundancy check",
+        "data frame",
+        "arbitration"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-can-fd",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "CAN FD",
+      "ar": "ناقل CAN بالسرعة المتغيرة",
+      "def": "CAN with Flexible Data-rate: a later version of CAN that allows longer data fields and, optionally, a faster bit rate after arbitration is decided. It is reverse compatible with classical CAN nodes.",
+      "arExplain": "نسخة أحدث من CAN بتسمح بحقول بيانات أطول، واختيارياً بسرعة بت أعلى بعد ما التحكيم يخلص. متوافقة مع وحدات CAN القديمة على نفس الناقل.",
+      "pron": "kan eff-dee",
+      "cat": "Electronics",
+      "lvl": "C1",
+      "ex": "Because CAN FD keeps arbitration identical, old and new nodes can share the same bus.",
+      "exAr": "بما إن CAN FD بيحتفظ بنفس طريقة التحكيم، الوحدات القديمة والجديدة تقدر تشترك في نفس الناقل.",
+      "rel": [
+        "CAN bus",
+        "arbitration",
+        "gateway module"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-twisted-pair",
+      "date": "2026-12-28",
+      "type": "term",
+      "term": "twisted pair",
+      "ar": "سلكان مجدولان",
+      "def": "The way the two CAN wires are run, twisted around each other, so interference affects both equally and the differential signal stays intact.",
+      "arExplain": "طريقة لف سلكَي الناقل حوالين بعض، عشان التشويش يأثر على الاتنين بالتساوي والإشارة التفاضلية تفضل سليمة.",
+      "pron": "TWIS-tid pair",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "ex": "A repair that untwists the pair for a long run can turn a working bus into an intermittent one.",
+      "exAr": "إصلاح بيفك جدل السلكين لمسافة طويلة ممكن يحوّل ناقل شغال لناقل بيفصل ويشتغل.",
+      "rel": [
+        "differential signalling",
+        "CAN bus",
+        "shielded wire"
+      ],
+      "source": {
+        "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+        "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-service-wire",
+      "date": "2026-12-28",
+      "type": "expression",
+      "term": "service wire",
+      "ar": "سلك خدمة (وصلة اختبار)",
+      "def": "A test lead made to plug into a connector without spreading its terminals. Service manuals tell you to use service wires rather than push meter probes straight into the diagnostic connector.",
+      "arExplain": "وصلة اختبار مخصوصة بتدخل في الفيشة من غير ما توسّع أطرافها. الكتالوجات بتقول استخدم أسلاك الخدمة بدل ما تدخل سنون الأفوميتر في فيشة التشخيص مباشرة.",
+      "pron": "SER-vis WY-er",
+      "cat": "Workshop",
+      "lvl": "B2",
+      "context": "service manual caution for diagnostic connector measurements",
+      "ex": "The manual's notice says not to insert the tester probes directly into the connector and to use service wires.",
+      "exAr": "تنبيه الكتالوج بيقول ما تدخلش سنون الجهاز في الفيشة مباشرة، واستخدم أسلاك الخدمة.",
+      "rel": [
+        "data link connector",
+        "pin assignment",
+        "multimeter"
+      ],
+      "source": {
+        "name": "Toyota Camry XV40 service manual, System Description - Communication System (CAN)",
+        "url": "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV40%20Camry%20Aurion%20%282006-2011%29/2006-2011%20Camry%20Aurion%20ACV40%20GSV40%20Service%20Manual%20General%20%28RM02N3EQ%29/rm02n3eq/site/d/RM000000YDW01YX.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-28-can-resistance-check",
+      "date": "2026-12-28",
+      "type": "procedure",
+      "term": "checking CAN bus resistance at the diagnostic connector",
+      "ar": "قياس مقاومة ناقل CAN عند فيشة التشخيص",
+      "def": "The quick check that shows whether both terminating resistors are present on the main bus, done with the ignition off and with the battery disconnected from the bus wiring.",
+      "arExplain": "فحص سريع بيبين إذا كانت مقاومتَي الإنهاء موجودين على الناقل الرئيسي، وبيتعمل والكونتاكت مقفول.",
+      "pron": "CHEK-ing kan bus ree-ZIS-tuns",
+      "cat": "Electronics",
+      "lvl": "B2",
+      "steps": [
+        "Switch the ignition off and leave the modules unpowered.",
+        "Use service wires in the diagnostic connector instead of pushing probes into the terminals.",
+        "Measure the resistance between CAN-H and CAN-L.",
+        "About 60 ohms means both 120 ohm terminating resistors are in circuit.",
+        "Remember that an open circuit in a branch wire outside the diagnostic connector will not show in this measurement."
+      ],
+      "ex": "The resistance check read 60 ohms, which cleared the main bus and sent the diagnosis to the branch wires.",
+      "exAr": "قياس المقاومة طلع 60 أوم، وده برّأ الناقل الرئيسي ووجّه التشخيص للأسلاك الفرعية.",
+      "rel": [
+        "terminating resistor",
+        "main bus wire",
+        "branch wire"
+      ],
+      "source": {
+        "name": "Toyota Camry XV40 service manual, System Description - Communication System (CAN)",
+        "url": "https://www.jdmfsm.info/Auto/Japan/Toyota/Camry/XV40%20Camry%20Aurion%20%282006-2011%29/2006-2011%20Camry%20Aurion%20ACV40%20GSV40%20Service%20Manual%20General%20%28RM02N3EQ%29/rm02n3eq/site/d/RM000000YDW01YX.html"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-28-case-vectra-can",
+    "date": "2026-12-28",
+    "title": "When every CAN code pointed at one module",
+    "arTitle": "لما كل أكواد الشبكة كانت بتشاور على وحدة واحدة",
+    "symptom": "A Vauxhall Vectra automatic failed to crank intermittently, with a clicking starter relay and warning lights flickering in time with the clicks. Four modules had stored U2105, loss of communication with the engine control unit.",
+    "arSymptom": "فيكترا أوتوماتيك كانت أحياناً ما تدورش، مع كلاك من كتاوت المارش ولمبات تحذير بتبرق مع الكلاك. أربع وحدات كانت مخزنة U2105، فقد الاتصال بكنترول الموتور.",
+    "text": "The codes looked like a network fault, but the starter circuit came first. With a scope on the starter relay, the engine control unit was caught pulsing the relay's earth instead of holding it, so the relay chattered and the engine never cranked. A bypass test across the relay contacts made the car start every time, which proved the relay and its supply were sound. The unit was replaced. Then cranking became long and the engine would not start. The cranking current showed the starter switching on and off about 23 times per revolution, matching its commutator segments, and that interference was corrupting the crank signal. Refitting the original starter motor cured it.",
+    "arText": "الأكواد كانت شبه عطل شبكة، لكن دايرة المارش كانت الأول. بأسكوب على كتاوت المارش، اتقبض على كنترول الموتور وهو بيقطّع أرضي الكتاوت بدل ما يمسكه، فالكتاوت فضل يكرك والموتور ما دارش. اختبار توصيل مباشر على أطراف الكتاوت خلّى العربية تدور كل مرة، وده أثبت إن الكتاوت والتغذية سليمين. الوحدة اتغيرت. بعدها الدوران بقى طويل والموتور ما بقاش يدور. تيار الدوران ورّى المارش بيفتح ويقفل حوالي 23 مرة في اللفة، بعدد شرائح الكوموتاتور، والتشويش ده كان بيلخبط إشارة الكرنك. إرجاع المارش الأصلي حل المشكلة.",
+    "cause": "The engine control unit intermittently failed to hold the starter relay earth, which took the module offline and produced the U2105 codes in every module that talks to it. After the replacement, a new starter motor's interference corrupted the crank signal.",
+    "arCause": "كنترول الموتور كان بيقطع أرضي كتاوت المارش بدل ما يمسكه، فالوحدة كانت بتفصل ويطلع كود U2105 في كل وحدة بتتكلم معاها. وبعد التغيير، تشويش المارش الجديد كان بيلخبط إشارة الكرنك.",
+    "fix": "The engine control unit was replaced and the original starter motor was refitted; the codes and the no-start were both gone.",
+    "arFix": "كنترول الموتور اتغير والمارش الأصلي رجع مكانه، والأكواد ومشكلة عدم الدوار اتحلّوا.",
+    "source": {
+      "name": "Picoauto Library case study, Vauxhall Vectra intermittent non-start",
+      "url": "https://www.picoauto.com/library/case-studies/intermittent-non-start"
+    }
+  },
+  "reading": {
+    "id": "2026-12-28-reading-can",
+    "date": "2026-12-28",
+    "title": "How one CAN message wins the bus",
+    "arTitle": "إزاي رسالة واحدة على CAN تكسب الناقل",
+    "text": "Every CAN frame starts with a dominant bit, then an identifier. The identifier is what decides priority, and it also explains how two control units can start talking at the same moment without destroying each other's message. Each node listens while it transmits. If a node sends a recessive bit and sees a dominant bit on the bus, it knows another node has a higher priority message, so it stops and waits for the next opportunity. The node with the lowest identifier value keeps going. After the identifier come the data, the cyclic redundancy check and the acknowledgement slot, where every receiver that found the frame valid sends a dominant bit. Six identical bits in a row inside a stuffed field are treated as an error, and an error frame follows. That is how a bus with dozens of nodes and no central master keeps order.",
+    "arText": "كل رسالة CAN بتبدأ ببت مسيطر وبعده معرّف. المعرّف هو اللي بيحدد الأولوية، وهو كمان اللي بيشرح إزاي وحدتين يبدأوا يبعتوا في نفس اللحظة من غير ما يدمروا رسالة بعض. كل وحدة بتسمع وهي بتبعت. لو وحدة بعتت بت منسحب ولاقت على الناقل بت مسيطر، تعرف إن فيه وحدة تانية عندها رسالة أولويتها أعلى، فتنسحب وتستنى الفرصة الجاية. والوحدة اللي معرّفها أقل قيمة هي اللي بتكمل. بعد المعرّف بييجي البيانات وفحص التكرار الدوري وخانة التأكيد، اللي كل وحدة استقبلت الرسالة سليمة بتبعت فيها بت مسيطر. ست بتات متشابهة ورا بعض جوه حقل فيه حشو بتتحسب خطأ، وبتطلع رسالة خطأ بعدها. وده إزاي ناقل فيه عشرات الوحدات ومن غير ماستر مركزي بيفضل منظم.",
+    "source": {
+      "name": "PicoScope Automotive knowledge base, CAN and CAN FD bus decoding",
+      "url": "https://www.picoauto.com/library/picoscope-automotive-training/knowledge-base/can-and-can-fd-bus-decoding"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What decides which CAN message wins when two nodes transmit at the same time?",
+      "opts": [
+        "The node with the highest address",
+        "The lower identifier value",
+        "The longest message",
+        "The node closest to the gateway"
+      ],
+      "a": 1,
+      "why": "A node that sends a recessive bit but sees a dominant one withdraws, so the lowest identifier value keeps the bus."
+    },
+    {
+      "q": "A CAN bus with both terminating resistors measures about what resistance between CAN-H and CAN-L?",
+      "opts": [
+        "120 ohms",
+        "60 ohms",
+        "24 ohms",
+        "Zero"
+      ],
+      "a": 1,
+      "why": "The two 120 ohm resistors sit in parallel across the main bus, giving about 60 ohms."
+    },
+    {
+      "q": "What does a dominant bit do on the bus?",
+      "opts": [
+        "It drives CAN-H up and CAN-L down",
+        "It leaves the bus at 2.5 V",
+        "It stops all other nodes",
+        "It resets the gateway"
+      ],
+      "a": 0,
+      "why": "A dominant bit (logic 0) drives CAN-H towards 5 V and CAN-L towards 0 V, while a recessive bit leaves the bus resting near 2.5 V."
+    },
+    {
+      "q": "What does bit stuffing protect?",
+      "opts": [
+        "The data from being copied",
+        "Clock synchronisation between nodes",
+        "The terminating resistors",
+        "The identifier from being changed"
+      ],
+      "a": 1,
+      "why": "An opposite bit is inserted after five identical bits so the receiver keeps synchronised with the transmitter."
+    },
+    {
+      "q": "In the Vectra case, what did the U2105 codes in four modules actually come from?",
+      "opts": [
+        "A broken CAN wire",
+        "A missing terminating resistor",
+        "The engine control unit dropping offline",
+        "A faulty gateway"
+      ],
+      "a": 2,
+      "why": "The module stopped holding the starter relay earth and went offline, so every module that talks to it logged loss of communication."
+    }
+  ]
+}
