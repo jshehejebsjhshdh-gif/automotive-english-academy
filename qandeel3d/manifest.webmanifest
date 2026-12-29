@@ -1,0 +1,20 @@
+{
+  "name": "قنديل ٣D — مدرسة الأسماء",
+  "short_name": "قنديل ٣D",
+  "description": "لعبة مغامرة عربية ثلاثية الأبعاد في مدرسة الأسماء. عالم تستكشفه بإيدك، وقصة كاملة بالعربي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

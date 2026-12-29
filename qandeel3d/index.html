@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>قنديل ٣D — مدرسة الأسماء</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <!-- ================= HUD ================= -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <button id="btn-pause" class="ico" aria-label="القائمة">☰</button>
+      <div id="where">
+        <span id="zone">الساحة</span>
+        <span id="clock">المغرب</span>
+      </div>
+      <div id="breath" aria-label="النَّفَس">
+        <div id="breath-fill"></div>
+        <span id="breath-txt">النَّفَس</span>
+      </div>
+    </div>
+
+    <div id="quest">
+      <span class="q-label">المهمة</span>
+      <span id="quest-text">—</span>
+    </div>
+
+    <div id="toast"></div>
+
+    <div id="stick" aria-hidden="true"><div id="stick-knob"></div></div>
+
+    <div id="right-pad">
+      <button class="rbtn spell" id="sp-shula" data-spell="shula">
+        <span class="sp-name">شُعلة</span><span class="sp-cost">١ نَفَس</span>
+      </button>
+      <button class="rbtn spell" id="sp-nafas" data-spell="nafas">
+        <span class="sp-name">نَفَس</span><span class="sp-cost">١ نَفَس</span>
+      </button>
+      <button class="rbtn" id="btn-jump"><span class="sp-name">اقفز</span></button>
+      <button class="rbtn" id="btn-run"><span class="sp-name">اجري</span></button>
+    </div>
+
+    <button id="btn-action" class="hidden">تفاعل</button>
+    <div id="aim-hint" class="hidden"></div>
+  </div>
+
+  <!-- ================= DIALOGUE ================= -->
+  <div id="dialogue" class="hidden">
+    <div id="dlg-box">
+      <div id="dlg-head">
+        <span id="dlg-name"></span>
+        <button id="dlg-replay" class="mini" aria-label="إعادة الصوت">🔊</button>
+      </div>
+      <div id="dlg-text"></div>
+      <div id="dlg-foot">
+        <span id="dlg-hint">اضغط للمتابعة</span>
+        <button id="dlg-skip" class="mini">تخطّي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TITLE ================= -->
+  <section id="scr-title" class="screen">
+    <div class="title-glow"></div>
+    <div class="title-wrap">
+      <div class="kicker">مدرسة الأسماء · الجزء الأول</div>
+      <h1>قنديل</h1>
+      <div class="sub">نسخة ثلاثية الأبعاد · عالم تستكشفه بإيدك</div>
+      <div class="rule"></div>
+      <div class="btns">
+        <button id="btn-start" class="big">ابدأ</button>
+        <button id="btn-continue" class="big ghost hidden">متابعة</button>
+        <button id="btn-title-settings" class="ghost">الإعدادات</button>
+      </div>
+      <div class="tip">اسحب بإيدك الشمال تمشي · بإيدك اليمين تحرّك الكاميرا · اضغط على أي حد يكلّمك</div>
+    </div>
+    <div class="foot">كل الأسماء والحكاية من تأليف المشروع · كل شيء يعمل بدون إنترنت</div>
+  </section>
+
+  <!-- ================= INTRO ================= -->
+  <section id="scr-intro" class="screen hidden">
+    <div class="intro-box">
+      <p class="intro-line" id="intro-l1">في زقاق النحاسين، عند المغرب، يظهر بابٌ لا يراه أحد.</p>
+      <p class="intro-line" id="intro-l2">وراءه مدرسة اسمها «قنديل»، وفي قلبها قنديلٌ نحاسي مشتعل فيه اسمُ كل شيء في المدينة.</p>
+      <p class="intro-line" id="intro-l3">من أول أمس، والقنديل خافت. والمدينة بدأت تنسى أسماءها.</p>
+      <div class="intro-cta">
+        <button id="btn-intro-go" class="big">ادخل المدرسة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAUSE ================= -->
+  <section id="scr-pause" class="screen hidden">
+    <div class="panel">
+      <h2>توقّف</h2>
+      <div class="btns">
+        <button id="btn-resume" class="big">متابعة</button>
+        <button id="btn-p-settings" class="ghost">الإعدادات</button>
+        <button id="btn-save" class="ghost">احفظ الآن</button>
+        <button id="btn-quit" class="ghost danger">ارجع للقائمة</button>
+      </div>
+      <div class="save-note" id="save-note">الحفظ تلقائي كل ما تعمل حاجة مهمة.</div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="scr-settings" class="screen hidden">
+    <div class="panel wide">
+      <h2>الإعدادات</h2>
+
+      <div class="row">
+        <label>جودة الرسم</label>
+        <div class="seg" id="seg-quality">
+          <button data-v="low">منخفضة</button>
+          <button data-v="mid">متوسطة</button>
+          <button data-v="high">عالية</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>الصوت والمؤثرات</label>
+        <div class="seg" id="seg-sound">
+          <button data-v="off">مقفول</button>
+          <button data-v="on">مفتوح</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>الأصوات (كلام الشخصيات)</label>
+        <div class="seg" id="seg-voice">
+          <button data-v="off">مقفول</button>
+          <button data-v="on">مفتوح</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>سرعة النص</label>
+        <div class="seg" id="seg-speed">
+          <button data-v="slow">بطيء</button>
+          <button data-v="normal">عادي</button>
+          <button data-v="fast">سريع</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>الخطوط الخارجية (شكل الأنمي)</label>
+        <div class="seg" id="seg-outline">
+          <button data-v="off">مقفولة</button>
+          <button data-v="on">مفتوحة</button>
+        </div>
+      </div>
+
+      <div class="voice-note" id="voice-note"></div>
+
+      <div class="btns">
+        <button id="btn-settings-back" class="big">رجوع</button>
+        <button id="btn-reset" class="ghost danger">امسح الحفظ وابدأ من الأول</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= END CARD ================= -->
+  <section id="scr-end" class="screen hidden">
+    <div class="panel">
+      <h2>نهاية الجزء الأول</h2>
+      <p class="end-prose">رجع النور للقنديل، والأسماء رجعت لأصحابها. لكن اللي قطع الفتيل عارف إنك شوفت الممر.</p>
+      <p class="end-prose dim">اللي جاي: قاعة الصدى، الأستاذة وداد، وبئر الأسماء تحت المدرسة.</p>
+      <div class="btns">
+        <button id="btn-end-continue" class="big">كمّل استكشاف</button>
+        <button id="btn-end-title" class="ghost">القائمة</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="rotate-hint" class="hidden">خلّي الموبايل بالطول أفضل</div>
+</div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/world.js"></script>
+<script src="js/build.js"></script>
+<script src="js/props.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/story.js"></script>
+<script src="js/game.js"></script>
+<script src="js/spells.js"></script>
+<script src="js/systems.js"></script>
+</body>
+</html>
