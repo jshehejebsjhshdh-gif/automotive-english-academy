@@ -1,0 +1,478 @@
+{
+  "schema": 1,
+  "generated": "2026-12-29",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-29-stall-speed",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "torque converter stall speed",
+      "ar": "سرعة الدوران عند التوقف (ستول)",
+      "def": "The engine speed reached when the impeller is driven as fast as it can go while the turbine cannot turn. That is the condition of a stall test, and the reading is compared with the specification for the transmission.",
+      "arExplain": "سرعة الموتور اللي بتوصل لها لما المضخة تلف بأقصى سرعة والتوربينة واقفة مش بتلف. دي حالة اختبار الستول، والقراية بتتقارن بمواصفة الفتيس.",
+      "pron": "TORK kun-VER-ter stawl speed",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "A stall speed inside specification confirms that the stator one-way clutch and the first and reverse holding devices are holding.",
+      "exAr": "سرعة ستول جوه المواصفة بتأكد إن كلتش الاستاتور أحادي الاتجاه وأجهزة التعشيق للغيار الأول والرجوع ماسكة.",
+      "rel": [
+        "stall test",
+        "one-way clutch",
+        "torque converter"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-lock-up-clutch",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "lock-up clutch",
+      "ar": "كلتش القفل",
+      "def": "A clutch inside the torque converter that mechanically connects the impeller to the turbine at road speed, so 100 per cent of engine power reaches the transmission instead of losing the few per cent of slip the converter always has.",
+      "arExplain": "كلتش جوه محول العزم بيربط المضخة بالتوربينة ميكانيكياً عند سرعة معينة، فكل قدرة الموتور توصل للفتيس بدل ما تضيع نسبة الانزلاق اللي موجودة دايماً في المحول.",
+      "pron": "LOK-up kluch",
+      "cat": "Transmission",
+      "lvl": "B2",
+      "ex": "When the impeller and turbine are nearly at the same speed there is still about 4 to 5 per cent slip, and the lock-up clutch removes it.",
+      "exAr": "لما المضخة والتوربينة يبقوا قريبين من نفس السرعة، لسه فيه انزلاق حوالي 4 لـ 5 في المية، وكلتش القفل بيشيله.",
+      "rel": [
+        "torque converter",
+        "lock-up control solenoid valve",
+        "fluid coupling"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-fluid-coupling",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "fluid coupling",
+      "ar": "وصلة السوائل",
+      "def": "A converter with an impeller and a turbine but no stator. It passes torque through the fluid but cannot multiply it, which is why the stator was added to the torque converter.",
+      "arExplain": "محول فيه مضخة وتوربينة بس من غير استاتور. بينقل العزم بالسائل لكن مش بيضاعفه، وعشان كده الاستاتور اتضاف لمحول العزم.",
+      "pron": "FLOO-id KUP-ling",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "Without the stator the unit behaves like a fluid coupling, so there is no torque multiplication at low speed.",
+      "exAr": "من غير الاستاتور الوحدة بتشتغل زي وصلة السوائل، فمفيش مضاعفة عزم عند السرعات القليلة.",
+      "rel": [
+        "torque converter",
+        "stator",
+        "one-way clutch"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-stator",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "stator",
+      "ar": "الاستاتور (عضو رد الفعل)",
+      "def": "The reaction member between impeller and turbine, mounted on a one-way clutch on a shaft fixed to the transmission case. Its vanes redirect the fluid leaving the turbine so torque is multiplied, and it freewheels once the turbine speed catches up.",
+      "arExplain": "العضو اللي بين المضخة والتوربينة، مركّب على كلتش أحادي الاتجاه على عمود مثبت في جسم الفتيس. ريشه بتحوّل مسار السائل الخارج من التوربينة فيتضاعف العزم، وبيفضل يلف حر لما سرعة التوربينة تقرب من المضخة.",
+      "pron": "STAY-ter",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "A stator that will not freewheel shows up as poor top end performance, because it keeps redirecting fluid when it should be spinning with it.",
+      "exAr": "الاستاتور اللي مش بيلف حر بيظهر كضعف في الأداء على السرعات العالية، لأنه بيفضل يحوّل مسار السائل بدل ما يلف معاه.",
+      "rel": [
+        "one-way clutch",
+        "fluid coupling",
+        "torque converter"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-one-way-clutch",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "one-way clutch",
+      "ar": "كلتش أحادي الاتجاه",
+      "def": "A holding device that locks in one direction of rotation and freewheels in the other. In the converter it locks the stator against reverse rotation; in the transmission it holds a member in one gear and releases it in another.",
+      "arExplain": "جهاز تعشيق بيمسك في اتجاه دوران واحد وبيلف حر في الاتجاه التاني. في المحول بيمسك الاستاتور ضد الدوران العكسي، وفي الفتيس بيمسك عضو في غيار ويسيبه في غيار تاني.",
+      "pron": "wun-way kluch",
+      "cat": "Transmission",
+      "lvl": "B2",
+      "ex": "The stall test is the quick check that the stator's one-way clutch is still holding.",
+      "exAr": "اختبار الستول هو الفحص السريع إن كلتش الاستاتور لسه ماسك.",
+      "rel": [
+        "stator",
+        "holding devices",
+        "stall test"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-line-pressure",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "line pressure",
+      "ar": "ضغط الخط",
+      "def": "The main hydraulic pressure produced by the oil pump and governed by the hydraulic control system. It acts on the torque converter clutch, the hydraulic clutches and brakes, and the accumulators.",
+      "arExplain": "الضغط الهيدروليكي الرئيسي اللي بتنتجه طرمبة الزيت وبتنظمه منظومة التحكم. بيأثر على كلتش المحول وكلتشات وفرامل الفتيس والمراكم.",
+      "pron": "layn PRESH-ur",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "Low line pressure shows up as late engagement in both drive and reverse, not in one direction only.",
+      "exAr": "ضغط الخط الواطي بيظهر كتأخير في التعشيق في الدي والرجوع مع بعض، مش في اتجاه واحد بس.",
+      "rel": [
+        "line pressure control solenoid valve",
+        "line pressure test",
+        "time lag test"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Diagnostic Procedures",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2025%20Diagnostic%20Procedures.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-sl-solenoid",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "lock-up control solenoid valve (SL)",
+      "ar": "بلف التحكم في القفل (SL)",
+      "def": "The solenoid on the transmission case or valve body that controls the line pressure acting on the torque converter lock-up system, and so decides when the lock-up clutch engages and releases.",
+      "arExplain": "البلف اللي على جسم الفتيس أو الفالف بودي وبيتحكم في ضغط الخط الواصل لمنظومة قفل المحول، فهو اللي بيحدد امتى كلتش القفل يتعشق ويتفك.",
+      "pron": "lok-up kun-TROHL SOH-luh-noid",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "The SL solenoid is normally open on these units, so a failed circuit can leave the lock-up clutch engaged.",
+      "exAr": "بلف SL في الوحدات دي مفتوح في وضعه الطبيعي، فدايرة بايظة ممكن تسيب كلتش القفل متعشق.",
+      "rel": [
+        "lock-up clutch",
+        "line pressure",
+        "solenoid"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Electronic Control System",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2024%20Electronic%20Control%20System.Pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-slt-solenoid",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "line pressure control solenoid valve (SLT)",
+      "ar": "بلف التحكم في ضغط الخط (SLT)",
+      "def": "A duty-cycle solenoid that receives a signal from the control module based on throttle position and clutch drum speed, and supplies throttle pressure to the primary regulator valve so line pressure is matched to the load.",
+      "arExplain": "بلف بياخد إشارة دورة تشغيل من الكنترول على حسب وضع البوابة وسرعة درم الكلتش، وبيبعت ضغط البوابة للبلف المنظم الرئيسي عشان ضغط الخط يناسب الحمل.",
+      "pron": "ess-el-tee SOH-luh-noid",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "The SLT solenoid lets the module raise line pressure under load and soften it at light throttle.",
+      "exAr": "بلف SLT بيخلي الكنترول يرفع ضغط الخط تحت الحمل ويلطفه مع دواسة خفيفة.",
+      "rel": [
+        "line pressure",
+        "pulse width modulation",
+        "valve body"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Electronic Control System",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2024%20Electronic%20Control%20System.Pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-sln-solenoid",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "accumulator back pressure control solenoid valve (SLN)",
+      "ar": "بلف التحكم في ضغط المركم الخلفي (SLN)",
+      "def": "A solenoid the control module uses to lower accumulator back pressure briefly during a shift, so the shift is smooth. Its duty cycle follows the shift mode, throttle opening, clutch drum speed and vehicle speed.",
+      "arExplain": "بلف بيستخدمه الكنترول عشان يقلل ضغط المركم لفترة قصيرة وقت الغيار، فالغيار يبقى ناعم. دورة تشغيله بتتبع وضع الغيار وفتحة البوابة وسرعة الدرم وسرعة العربية.",
+      "pron": "ess-el-en SOH-luh-noid",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "If accumulator back pressure stays too low at large throttle openings, the shift will slip instead of feeling firm.",
+      "exAr": "لو ضغط المركم فضل واطي مع فتح بوابة كبير، الغيار هيزحلق بدل ما يبقى ماسك.",
+      "rel": [
+        "accumulator",
+        "shift quality",
+        "valve body"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Electronic Control System",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2024%20Electronic%20Control%20System.Pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-pattern-select-switch",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "pattern select switch",
+      "ar": "مفتاح اختيار نمط القيادة",
+      "def": "The switch the driver uses to choose a shift pattern, such as normal or power. The control module reads it and picks the matching shift schedule and solenoid operation.",
+      "arExplain": "المفتاح اللي السواق بيختار بيه نمط الغيارات، زي عادي أو قوة. الكنترول بيقراه ويختار جدول الغيارات وتشغيل البلفات المناسب.",
+      "pron": "PAT-ern si-LEKT switch",
+      "cat": "Transmission",
+      "lvl": "B2",
+      "ex": "In power mode the module holds each gear longer before shifting up.",
+      "exAr": "في وضع القوة الكنترول بيمسك كل غيار مدة أطول قبل ما ينقل للأعلى.",
+      "rel": [
+        "shift pattern",
+        "throttle position sensor",
+        "electronic control unit"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Electronic Control System",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2024%20Electronic%20Control%20System.Pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-holding-devices",
+      "date": "2026-12-29",
+      "type": "term",
+      "term": "holding devices",
+      "ar": "أجهزة التعشيق",
+      "def": "The clutches, brakes and one-way clutches inside the transmission that hold or release the members of the planetary gear sets to select each gear.",
+      "arExplain": "الكلتشات والفرامل والكلتشات أحادية الاتجاه جوه الفتيس، اللي بتمسك أو تسيب أجزاء المجموعة الكوكبية عشان تختار كل غيار.",
+      "pron": "HOHL-ding di-VY-siz",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "ex": "The time lag test tells you how well the holding devices for first and reverse engage.",
+      "exAr": "اختبار زمن التأخير بيقولك أجهزة التعشيق للغيار الأول والرجوع بتتعشق قد إيه.",
+      "rel": [
+        "one-way clutch",
+        "time lag test",
+        "planetary gear set"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Diagnostic Procedures",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2025%20Diagnostic%20Procedures.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-wot",
+      "date": "2026-12-29",
+      "type": "expression",
+      "term": "wide open throttle (WOT)",
+      "ar": "دواسة البنزين على الآخر",
+      "def": "The accelerator pressed fully down. It appears in test procedures as the condition for maximum engine power and maximum line pressure, and as a driving condition in road tests.",
+      "arExplain": "الدواسة مضغوطة لآخرها. بتظهر في إجراءات الاختبار كحالة أقصى قدرة للموتور وأقصى ضغط خط، وكتحالة سواقة في تجربة الطريق.",
+      "pron": "wyd OH-pun THROT-l",
+      "cat": "Transmission",
+      "lvl": "B1",
+      "context": "test procedures and road tests",
+      "ex": "With the brakes fully applied, put the transmission in drive and accelerate to wide open throttle, then read the maximum engine speed.",
+      "exAr": "والفرامل مضغوطة بالكامل، حط الفتيس على الدي وادوس بنزين لآخره، وبعدين اقرا أقصى سرعة للموتور.",
+      "rel": [
+        "stall test",
+        "throttle position sensor",
+        "road test"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-stall-test",
+      "date": "2026-12-29",
+      "type": "procedure",
+      "term": "stall test",
+      "ar": "اختبار الستول",
+      "def": "The test that loads the converter with the turbine held still and reads the maximum engine speed, checking the stator one-way clutch, the holding devices, the oil pressure and the engine tune in one go.",
+      "arExplain": "اختبار بيحمّل المحول والتوربينة واقفة ويقرا أقصى سرعة للموتور، فبيفحص كلتش الاستاتور وأجهزة التعشيق وضغط الزيت وحالة الموتور في مرة واحدة.",
+      "pron": "stawl test",
+      "cat": "Transmission",
+      "lvl": "B2",
+      "steps": [
+        "Bring the engine and transmission to operating temperature and check the fluid level.",
+        "Chock the wheels, apply the parking brake and hold the foot brakes with the left foot.",
+        "Attach a tachometer to the engine.",
+        "Start the engine, select drive and press the accelerator to wide open throttle, then read the maximum engine speed.",
+        "Compare the reading with the specification, and repeat in reverse.",
+        "Do not hold the stall for more than five seconds, and let the fluid cool for at least a minute at idle before retesting."
+      ],
+      "ex": "A stall speed several hundred rpm below specification sent the diagnosis to the ignition timing before any part was replaced.",
+      "exAr": "سرعة ستول أقل من المواصفة بمئات اللفات وجّهت التشخيص لتوقيت الإشعال قبل ما أي قطعة تتغير.",
+      "rel": [
+        "torque converter stall speed",
+        "one-way clutch",
+        "line pressure test"
+      ],
+      "source": {
+        "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-time-lag-test",
+      "date": "2026-12-29",
+      "type": "procedure",
+      "term": "time lag test",
+      "ar": "اختبار زمن التأخير",
+      "def": "The test that times the delay between moving the selector from neutral to drive or reverse and feeling the engagement, to judge line pressure and the condition of the holding devices.",
+      "arExplain": "اختبار بيقيس الوقت بين تحريك الفتيس من الحياد للدي أو للرجوع ولحد ما تحس بالتعشيق، عشان تحكم على ضغط الخط وحالة أجهزة التعشيق.",
+      "pron": "tym lag test",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "steps": [
+        "Bring the transmission fluid to normal operating temperature and apply the parking brake.",
+        "Start the engine and check the idle speed.",
+        "With a stopwatch, take three measurements from neutral to drive and three from neutral to reverse.",
+        "Allow one minute between tests so the fluid can exhaust from the holding devices.",
+        "Compare the average times with the specification; a long lag in both directions points to low line pressure."
+      ],
+      "ex": "The average lag was longer in both directions, so the diagnosis went to line pressure rather than to one clutch.",
+      "exAr": "متوسط التأخير كان أطول في الاتجاهين، فالتشخيص اتجه لضغط الخط بدل كلتش واحد بعينه.",
+      "rel": [
+        "holding devices",
+        "line pressure",
+        "transmission fluid"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Diagnostic Procedures",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2025%20Diagnostic%20Procedures.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-29-line-pressure-test",
+      "date": "2026-12-29",
+      "type": "procedure",
+      "term": "line pressure test",
+      "ar": "اختبار ضغط الخط",
+      "def": "The hydraulic test that compares measured line pressure with the specification at idle, at stall speed and during normal operation, to find pump wear, regulator problems or a leaking clutch circuit.",
+      "arExplain": "اختبار هيدروليكي بيقارن ضغط الخط المقاس بالمواصفة على السلانسيه وعند سرعة الستول وأثناء التشغيل العادي، عشان تلاقي تآكل الطرمبة أو مشكلة في المنظم أو تسريب في دايرة كلتش.",
+      "pron": "layn PRESH-ur test",
+      "cat": "Transmission",
+      "lvl": "C1",
+      "steps": [
+        "Fit a high pressure gauge to the transmission test port given in the repair manual.",
+        "Check the fluid level and temperature, and make sure the engine is in a proper state of tune and idling within specification.",
+        "Route the hose away from hot surfaces and place the gauge where the driver can see it.",
+        "Read line pressure at idle first, then at about 2400 rpm with the throttle cable pulled, and confirm that pressure rises.",
+        "Only then carry out the stall speed reading, with all four wheels chocked.",
+        "Compare every reading with the specification before deciding on a repair."
+      ],
+      "ex": "Line pressure at idle was inside specification but did not rise when the throttle was pulled, which pointed at the regulator circuit.",
+      "exAr": "ضغط الخط على السلانسيه كان جوه المواصفة بس ما زادش لما البوابة اتشدت، وده وجّه التشخيص لدورة المنظم.",
+      "rel": [
+        "line pressure",
+        "valve body",
+        "multimeter"
+      ],
+      "source": {
+        "name": "Toyota Course 273, Automatic Transmissions, Diagnostic Procedures",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2025%20Diagnostic%20Procedures.pdf"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-29-case-cx7",
+    "date": "2026-12-29",
+    "title": "The CX7 that shifted badly twice",
+    "arTitle": "السي إكس 7 اللي نقل غياراتها غلط مرتين",
+    "symptom": "A 2007 Mazda CX7 with the six-speed Aisin TF81SC shifted erratically and turned on the check engine light. The scan showed P0979, a solenoid C fault, and the unit sometimes behaved almost normally.",
+    "arSymptom": "مازدا سي إكس 7 موديل 2007 بفتيس ست غيارات Aisin TF81SC كانت بتنقل بشكل غير منتظم ولمبة الموتور بتولّع. الفحص طلع كود P0979 عن بلف C، والعربية أحياناً كانت بتشتغل شبه طبيعي.",
+    "text": "The external wiring and the case connector were clean, so the valve body came out. Some valves were worn in their bores and solenoid C did not fire well, so the whole valve body was replaced rather than repaired. The car drove well at first, then the erratic shifting and the code came back. Everything else had been ruled out by inspection, test or replacement, which left the transmission control module. On this unit the module is bolted on top of the case, exactly where a manual lever position sensor normally sits, and it looks like one from above. A new module was fitted with the usual programming and relearn, and the car then drove correctly.",
+    "arText": "الضفيرة الخارجية وفيشة الجسم كانت نظيفة، فالفالف بودي اتشال. بعض البلفات كانت متآكلة في تجاويفها والبلف C مش بيفتح كويس، فالفالف بودي كله اتغير بدل ما يتصلح. العربية مشيت كويس في الأول، وبعدين النقل غير المنتظم والكود رجعوا. كل حاجة تانية اتستبعدت بالفحص أو الاختبار أو التغيير، ففضل كنترول الفتيس. في الوحدة دي الكنترول متركب فوق جسم الفتيس بالظبط في المكان اللي عادةً بيبقى فيه حساس وضع عصا الفتيس، وشكله من فوق زي الحساس. كنترول جديد اتركب بالبرمجة والتعليم المعتاد، والعربية بعدها نقلت صح.",
+    "cause": "A worn valve body and a faulty transmission control module both produced the same symptom. The valve body was the visible fault; the module, hidden in the sensor's place on top of the case, kept the erratic shifting and the P0979 after the valve body was replaced.",
+    "arCause": "الفالف بودي المتآكل وكنترول الفتيس البايظ الاتنين كانوا بيعملوا نفس العرض. الفالف بودي كان العيب الظاهر، والكنترول اللي مستخبي في مكان الحساس فوق جسم الفتيس فضل مسبب النقل غير المنتظم وكود P0979 بعد تغيير الفالف بودي.",
+    "fix": "The valve body was replaced first, then a new transmission control module was fitted with the customary programming and relearn procedures, and the vehicle drove correctly.",
+    "arFix": "الفالف بودي اتغير الأول، وبعدين كنترول فتيس جديد اتركب مع إجراءات البرمجة والتعليم المعتادة، والعربية نقلت صح.",
+    "source": {
+      "name": "Transmission Digest, Mazda CX7 shift issues with DTC (Technically Speaking, Mike Riley, 1 Jul 2015)",
+      "url": "https://www.transmissiondigest.com/mazda-cx7-shift-issues-with-dtc-component-appearance-may-be-deceiving/"
+    }
+  },
+  "reading": {
+    "id": "2026-12-29-reading-converter",
+    "date": "2026-12-29",
+    "title": "Why the converter multiplies torque, and why it then locks",
+    "arTitle": "ليه المحول بيضاعف العزم، وليه بعدها بيقفل",
+    "text": "The engine turns the impeller, the impeller throws fluid at the turbine, and the turbine turns the transmission input. On its own that is only a fluid coupling. The stator is what changes it. Sitting between the two on a one-way clutch, it catches the fluid coming off the turbine and sends it back into the impeller in the direction of rotation, so the impeller does more work on the fluid and the turbine sees more torque than the engine makes. As the turbine speeds up towards the impeller, the angle of the fluid changes, the stator begins to freewheel, and multiplication fades. From there the two members run at nearly the same speed with about 4 to 5 per cent slip. The lock-up clutch closes that gap by clamping the turbine to the converter case at road speed, so no power is lost in the fluid.",
+    "arText": "الموتور بيلف المضخة، والمضخة بترمي السائل على التوربينة، والتوربينة بتلف دخل الفتيس. لوحدها دي مجرد وصلة سوائل. الاستاتور هو اللي بيغير الحكاية: قاعد بينهم على كلتش أحادي الاتجاه، بيمسك السائل الخارج من التوربينة ويرجعه للمضخة في اتجاه الدوران، فالمضخة تشتغل أكتر على السائل والتوربينة تشوف عزم أكبر من عزم الموتور. مع زيادة سرعة التوربينة ناحية المضخة بتتغير زاوية السائل، والاستاتور يبدأ يلف حر، والمضاعفة تقل. بعد كده العضوين بيلفوا بنفس السرعة تقريباً مع انزلاق حوالي 4 لـ 5 في المية. كلتش القفل بيقفل الفرق ده بإنه يشد التوربينة لجسم المحول عند سرعة معينة، فمافيش قدرة بتضيع في السائل.",
+    "source": {
+      "name": "Toyota Course 262, Automatic Transmissions, Torque Converter",
+      "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Automatic%20Transmissions%20-%2002%20Torque%20Converter.pdf"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What does the stator do in a torque converter?",
+      "opts": [
+        "It drives the transmission input shaft",
+        "It redirects fluid leaving the turbine so torque is multiplied",
+        "It locks the converter at road speed",
+        "It measures turbine speed"
+      ],
+      "a": 1,
+      "why": "The stator sends fluid back towards the impeller in the direction of rotation, which multiplies torque until the turbine catches up and it freewheels."
+    },
+    {
+      "q": "What is stall speed?",
+      "opts": [
+        "The speed at which the lock-up clutch engages",
+        "The engine speed reached with the turbine held still and the throttle wide open",
+        "The speed of the oil pump at idle",
+        "The speed at which the transmission shifts"
+      ],
+      "a": 1,
+      "why": "A stall test holds the turbine still and reads the maximum engine speed, comparing it with the specification."
+    },
+    {
+      "q": "Why is a stall test limited to five seconds?",
+      "opts": [
+        "The gauge overheats",
+        "Extreme heat is generated as the fluid is sheared in the converter",
+        "The module logs a code",
+        "The brakes fade"
+      ],
+      "a": 1,
+      "why": "The manual allows no more than five seconds, then at least a minute at idle for the fluid to cool before retesting."
+    },
+    {
+      "q": "A long time lag in both drive and reverse points to what?",
+      "opts": [
+        "One worn clutch",
+        "Low line pressure",
+        "A faulty lock-up clutch",
+        "A worn stator"
+      ],
+      "a": 1,
+      "why": "A delay in both directions suggests a system-wide pressure problem rather than one holding device."
+    },
+    {
+      "q": "On the CX7, why did the erratic shifting continue after the valve body was replaced?",
+      "opts": [
+        "The fluid was wrong",
+        "The transmission control module was also faulty",
+        "The wiring was corroded",
+        "The wrong valve body was fitted"
+      ],
+      "a": 1,
+      "why": "The module was bolted on top of the case where a lever position sensor normally sits, and replacing it with the correct programming ended the fault."
+    }
+  ]
+}
