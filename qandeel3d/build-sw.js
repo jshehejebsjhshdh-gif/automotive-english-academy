@@ -20,12 +20,20 @@ const V = '${v}';
 const ASSETS = ${JSON.stringify(files, null, 2)};
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // بنكاش كل ملف لوحده — لو ملف واحد ناقص، التثبيت مايفشلش
+  e.waitUntil(
+    caches.open(V)
+      .then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
+  // بيمسح كاشات اللعبة دي بس — أي كاش لسايت/لعبة تانية على نفس الدومين بيفضل زي ما هو
   e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== V).map(k => caches.delete(k)))
+    Promise.all(keys
+      .filter(k => k.indexOf('qandeel3d-') === 0 && k !== V)
+      .map(k => caches.delete(k)))
   ).then(() => self.clients.claim()));
 });
 
