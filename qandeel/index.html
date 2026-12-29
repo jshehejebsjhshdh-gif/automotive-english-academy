@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070a12">
+<meta name="description" content="قنديل: لعبة سحر عربية في مدرسة الأسماء. قصة كاملة، قتال بالأدوار، وتعاويذ من نسج الكلمات.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="قنديل">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="icon" href="art/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>قنديل — مدرسة الأسماء</title>
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b1120; --panel:rgba(13,19,33,.86); --panel2:rgba(20,28,46,.9);
+  --gold:#e6b567; --gold2:#f8e0b2; --gold3:#b9832f; --brass:#8a5f22;
+  --ink:#f3ead8; --ink2:#d9cdb6; --dim:#a2947c; --dim2:#7d7466;
+  --teal:#5fd6c8; --teal2:#2b8f88; --violet:#9a86ff; --red:#e26550; --green:#74d091; --blue:#7fb4ff;
+  --line:rgba(230,181,103,.22); --line2:rgba(230,181,103,.12);
+  --r:18px; --r2:14px;
+  --serif:"Noto Naskh Arabic","Amiri","Scheherazade New","Traditional Arabic","Times New Roman",serif;
+  --ui:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,"Tahoma",sans-serif;
+  --shadow:0 18px 44px rgba(0,0,0,.55);
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--serif); font-size:16px; line-height:1.85;
+  overflow:hidden; -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+button,input{font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+
+/* ===== background art layer ===== */
+#bgWrap{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg)}
+#bgWrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);
+  transition:opacity 1.1s ease, transform 9s linear; filter:saturate(.92) contrast(1.03)}
+#bgWrap img.on{opacity:.55;transform:scale(1.14)}
+#bgWrap::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 70% at 50% 8%, rgba(10,14,26,.15) 0%, rgba(7,10,18,.72) 55%, rgba(5,7,13,.96) 100%),
+             linear-gradient(180deg, rgba(6,9,16,.55), rgba(6,9,16,.25) 30%, rgba(6,9,16,.92) 82%, #06090f 100%)}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vignette{position:fixed;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 120px 30px rgba(0,0,0,.75)}
+#sky{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.7}
+
+/* ===== app shell ===== */
+#app{position:relative;z-index:3;height:100vh;height:100dvh;max-width:540px;margin:0 auto;
+  display:flex;flex-direction:column;overflow:hidden}
+#screens{position:relative;flex:1;min-height:0;overflow:hidden}
+
+/* ===== top bar ===== */
+#topbar{display:none;flex-direction:column;gap:7px;padding:calc(6px + var(--safe-t)) 14px 9px;
+  background:linear-gradient(180deg,rgba(7,10,18,.94),rgba(7,10,18,.55) 70%,transparent);
+  border-bottom:1px solid rgba(230,181,103,.08);z-index:5}
+#topbar.show{display:flex}
+.tb-row{display:flex;align-items:center;gap:8px}
+.tb-name{font-family:var(--ui);font-size:12.5px;letter-spacing:.2px;color:var(--ink2);font-weight:600;
+  display:flex;align-items:center;gap:6px;min-width:0}
+.tb-name b{color:var(--gold2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px}
+.lvl{font-family:var(--ui);font-size:10.5px;padding:1px 7px;border-radius:99px;background:rgba(230,181,103,.14);
+  border:1px solid var(--line);color:var(--gold2);white-space:nowrap}
+.tb-spacer{flex:1}
+.tb-gold{display:flex;align-items:center;gap:4px;font-family:var(--ui);font-size:12px;color:var(--gold2);font-weight:700}
+.tb-gold svg{width:14px;height:14px}
+.icon-btn{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.035);color:var(--ink2);padding:0;cursor:pointer;transition:.18s}
+.icon-btn:active{transform:scale(.92);background:rgba(230,181,103,.14)}
+.icon-btn svg{width:16px;height:16px}
+.bars{display:flex;gap:8px}
+.bar{position:relative;flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;
+  border:1px solid rgba(255,255,255,.06)}
+.bar>i{position:absolute;inset-block:0;inset-inline-start:0;width:0%;border-radius:99px;
+  transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.bar.hp>i{background:linear-gradient(90deg,#b8342f,#e26550 60%,#f0917f);box-shadow:0 0 12px rgba(226,101,80,.5)}
+.bar.br>i{background:linear-gradient(90deg,#1f6f8f,#3fb6c4 60%,#7fe4d8);box-shadow:0 0 12px rgba(95,214,200,.45)}
+.bar.xp{height:4px;background:rgba(255,255,255,.05)}
+.bar.xp>i{background:linear-gradient(90deg,#7a5b1c,#e6b567,#f8e0b2)}
+.bar-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--ui);font-size:8.5px;font-weight:700;color:rgba(255,255,255,.92);letter-spacing:.3px;
+  text-shadow:0 1px 2px rgba(0,0,0,.8)}
+
+/* ===== screens ===== */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  padding:14px 14px calc(16px + var(--safe-b));
+  opacity:0;transform:translateY(10px) scale(.995);pointer-events:none;
+  transition:opacity .34s ease, transform .34s cubic-bezier(.2,.8,.2,1);
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{opacity:1;transform:none;pointer-events:auto}
+.screen.flush{padding:0}
+
+/* ===== type ===== */
+h1,h2,h3,p{margin:0}
+.gold-text{background:linear-gradient(180deg,#fbf0d4 0%,#f0cd8b 38%,#d9a24f 62%,#a4712a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 10px rgba(230,181,103,.28))}
+.kicker{font-family:var(--ui);font-size:10.5px;letter-spacing:1.6px;color:var(--gold);opacity:.85;
+  text-transform:uppercase}
+.tiny{font-family:var(--ui);font-size:11px;color:var(--dim2);line-height:1.7}
+
+/* ===== title screen ===== */
+#scr-title{padding:0;justify-content:flex-end;overflow:hidden}
+.title-art{position:absolute;inset:0;overflow:hidden}
+.title-art img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:kenburns 26s ease-in-out infinite alternate}
+.title-art::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,7,13,.72) 0%,rgba(5,7,13,.1) 28%,rgba(5,7,13,.55) 62%,#06090f 92%)}
+@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.13) translateY(-1.5%)}}
+.title-body{position:relative;z-index:2;padding:0 24px calc(26px + var(--safe-b));text-align:center;width:100%}
+.title-mark{font-family:var(--serif);font-size:clamp(58px,19vw,86px);line-height:.95;font-weight:700;
+  letter-spacing:-1px;margin-bottom:2px}
+.title-sub{font-family:var(--ui);font-size:12.5px;color:var(--gold2);opacity:.9;letter-spacing:3px;margin-bottom:6px}
+.title-line{display:flex;align-items:center;gap:10px;justify-content:center;margin:14px 0 18px;opacity:.6}
+.title-line i{height:1px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.title-line i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.title-line span{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.title-actions{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.credit{font-family:var(--ui);font-size:10.5px;color:var(--dim2);letter-spacing:.4px}
+
+/* ===== buttons ===== */
+.btn{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:14px 16px;border-radius:var(--r2);
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.4;text-align:start;cursor:pointer;
+  transition:transform .14s ease, box-shadow .22s, border-color .22s, background .22s;
+  -webkit-user-select:none;user-select:none;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 70%);
+  opacity:0;transition:opacity .3s}
+.btn:active{transform:scale(.978)}
+.btn:active::after{opacity:1}
+.btn .b-ico{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;border-radius:9px;
+  background:rgba(230,181,103,.12);border:1px solid var(--line2);color:var(--gold2);font-size:13px}
+.btn .b-txt{flex:1;min-width:0}
+.btn .b-sub{display:block;font-family:var(--ui);font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.5}
+.btn .b-cost{font-family:var(--ui);font-size:11px;color:var(--gold2);white-space:nowrap;display:flex;align-items:center;gap:4px}
+.btn.primary{background:linear-gradient(180deg,#f2cf90,#d9a24f 46%,#a4712a);color:#1a1105;border-color:#f6e0b4;
+  font-weight:700;box-shadow:0 10px 26px rgba(190,130,45,.3),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.primary .b-ico{background:rgba(26,17,5,.12);border-color:rgba(26,17,5,.2);color:#3a2606}
+.btn.primary .b-sub{color:rgba(26,17,5,.7)}
+.btn.ghost{background:rgba(255,255,255,.02);border-color:var(--line2)}
+.btn.danger{border-color:rgba(226,101,80,.35);color:#f3c3b8}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.42;pointer-events:none}
+.btn.sm{padding:9px 12px;font-size:14px;border-radius:11px;width:auto}
+.btn.half{width:calc(50% - 5px)}
+
+/* ===== cards / panels ===== */
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:15px;backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.05)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% -20%,rgba(230,181,103,.12),transparent 60%)}
+.sect-title{display:flex;align-items:center;gap:9px;margin:4px 0 11px;font-family:var(--ui);font-size:12px;
+  letter-spacing:1.2px;color:var(--gold);font-weight:700}
+.sect-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* ===== creation ===== */
+.field{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.045);font-family:var(--serif);font-size:17px;color:var(--ink);outline:none;
+  transition:.2s;text-align:center}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,181,103,.14);background:rgba(255,255,255,.07)}
+.opt{position:relative;display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border-radius:13px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.028);cursor:pointer;transition:.2s}
+.opt.sel{border-color:var(--gold);background:rgba(230,181,103,.12);box-shadow:0 0 0 1px rgba(230,181,103,.3),0 8px 22px rgba(0,0,0,.35)}
+.opt .o-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(230,181,103,.12);border:1px solid var(--line2);font-size:15px;color:var(--gold2)}
+.opt .o-t{font-size:15.5px;line-height:1.5}
+.opt .o-d{font-family:var(--ui);font-size:11px;color:var(--dim);line-height:1.6;margin-top:3px}
+.opt .o-b{font-family:var(--ui);font-size:10.5px;color:var(--teal);margin-top:4px}
+
+/* ===== hub ===== */
+.hub-head{margin-bottom:12px}
+.hub-head h2{font-size:24px;line-height:1.3}
+.hub-head p{font-family:var(--ui);font-size:11.5px;color:var(--dim);margin-top:3px}
+.loc{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;
+  border:1px solid var(--line2);background:linear-gradient(180deg,rgba(20,28,46,.8),rgba(13,19,33,.8));
+  cursor:pointer;transition:.2s;overflow:hidden}
+.loc:active{transform:scale(.985)}
+.loc .l-art{width:52px;height:52px;border-radius:11px;overflow:hidden;flex:0 0 auto;border:1px solid var(--line2);position:relative}
+.loc .l-art img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.loc .l-t{font-size:16px;line-height:1.4}
+.loc .l-d{font-family:var(--ui);font-size:10.5px;color:var(--dim);margin-top:2px}
+.loc.locked{opacity:.45;filter:grayscale(.7)}
+.loc.next{border-color:rgba(230,181,103,.55);background:linear-gradient(180deg,rgba(230,181,103,.16),rgba(120,80,20,.1));
+  box-shadow:0 8px 24px rgba(190,130,45,.18)}
+.loc.next::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 24px rgba(230,181,103,.18);animation:pulseIn 2.6s ease-in-out infinite}
+@keyframes pulseIn{0%,100%{opacity:.35}50%{opacity:1}}
+.badge{position:absolute;top:8px;inset-inline-start:8px;font-family:var(--ui);font-size:9.5px;padding:2px 7px;
+  border-radius:99px;background:rgba(230,181,103,.9);color:#1a1105;font-weight:700}
+.dot-new{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+
+/* ===== story ===== */
+#scr-story{padding:0}
+.story-hero{position:relative;height:31vh;min-height:170px;max-height:250px;flex:0 0 auto;overflow:hidden}
+.story-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.story-hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,9,16,.15) 0%,rgba(6,9,16,.35) 55%,#080b14 100%)}
+.story-hero .h-tag{position:absolute;top:calc(10px + var(--safe-t));inset-inline-start:14px;z-index:2;
+  font-family:var(--ui);font-size:10px;letter-spacing:1.4px;color:var(--gold2);background:rgba(6,9,16,.6);
+  border:1px solid var(--line);padding:4px 9px;border-radius:99px;backdrop-filter:blur(6px)}
+.story-body{position:relative;flex:1;padding:0 16px calc(18px + var(--safe-b));margin-top:-26px;z-index:2}
+.story-title{font-size:25px;line-height:1.35;margin:0 0 4px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.story-chap{font-family:var(--ui);font-size:10.5px;letter-spacing:1.6px;color:var(--gold);opacity:.85;margin-bottom:6px}
+.prose{font-size:16.5px;line-height:2.0;color:var(--ink2);letter-spacing:.1px}
+.prose p{margin:0 0 13px;animation:fadeUp .5s ease both}
+.prose p:nth-child(2){animation-delay:.06s}
+.prose p:nth-child(3){animation-delay:.12s}
+.prose p:nth-child(4){animation-delay:.18s}
+.prose p:nth-child(5){animation-delay:.24s}
+.prose p:nth-child(6){animation-delay:.3s}
+.prose p:nth-child(n+7){animation-delay:.36s}
+.prose em{font-style:normal;color:var(--gold2)}
+.prose .q{color:#f0dcb4}
+@keyframes fadeUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.choices{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.choices .btn{animation:fadeUp .45s ease both}
+.choices .btn:nth-child(2){animation-delay:.07s}
+.choices .btn:nth-child(3){animation-delay:.14s}
+.choices .btn:nth-child(4){animation-delay:.21s}
+.choices .btn:nth-child(5){animation-delay:.28s}
+.divider{display:flex;align-items:center;gap:9px;margin:16px 0 4px;opacity:.5}
+.divider i{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}
+.divider i:last-child{background:linear-gradient(270deg,transparent,var(--line))}
+.divider span{width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+
+/* ===== combat ===== */
+#scr-combat{padding:0;background:linear-gradient(180deg,rgba(40,10,14,.35),rgba(6,9,16,.9) 40%,#06090f)}
+.cb-wrap{display:flex;flex-direction:column;height:100%;padding:calc(8px + var(--safe-t)) 12px calc(10px + var(--safe-b));gap:8px}
+.cb-top{display:flex;align-items:center;justify-content:space-between;font-family:var(--ui);font-size:10.5px;color:var(--dim)}
+.cb-top b{color:var(--gold2)}
+.foe{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.foe img{max-height:100%;max-width:86%;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.75));
+  animation:float 5.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.foe::before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,101,80,.22),transparent 65%);filter:blur(14px)}
+.foe-name{position:absolute;top:0;inset-inline:0;text-align:center;font-family:var(--ui);font-size:11px;
+  letter-spacing:1px;color:#f0c9c0}
+.foe-hp{width:100%;margin-top:2px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;min-height:0}
+.chip{font-family:var(--ui);font-size:9.5px;padding:2px 7px;border-radius:99px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.06);color:var(--ink2);display:flex;align-items:center;gap:4px}
+.chip.bad{border-color:rgba(226,101,80,.4);color:#f3b7aa;background:rgba(226,101,80,.12)}
+.chip.good{border-color:rgba(116,208,145,.4);color:#bfe9cc;background:rgba(116,208,145,.1)}
+.chip.info{border-color:rgba(95,214,200,.4);color:#b6ece5;background:rgba(95,214,200,.1)}
+.cb-log{flex:0 0 auto;max-height:66px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  gap:1px;padding:6px 10px;border-radius:11px;background:rgba(8,12,20,.72);border:1px solid rgba(255,255,255,.05)}
+.cb-log div{font-family:var(--ui);font-size:11px;color:var(--dim);line-height:1.55;
+  animation:fadeUp .3s ease both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-log div:last-child{color:var(--ink)}
+.cb-log div.hit{color:#f0a496}
+.cb-log div.heal{color:#a8e6bd}
+.cb-log div.magic{color:#a9e6e0}
+.cb-acts{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.cb-tabs{display:flex;gap:6px}
+.cb-tab{flex:1;padding:8px 4px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  font-family:var(--ui);font-size:11.5px;color:var(--dim);cursor:pointer;transition:.18s}
+.cb-tab.on{background:rgba(230,181,103,.16);border-color:var(--line);color:var(--gold2);font-weight:700}
+.cb-list{display:flex;flex-direction:column;gap:6px;max-height:184px;overflow-y:auto;scrollbar-width:none}
+.cb-list::-webkit-scrollbar{display:none}
+.act{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:11px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));cursor:pointer;transition:.16s;text-align:start;width:100%}
+.act:active{transform:scale(.98);background:rgba(230,181,103,.12)}
+.act:disabled{opacity:.4}
+.act .a-i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;font-size:14px;
+  background:rgba(230,181,103,.13);border:1px solid var(--line2);color:var(--gold2)}
+.act .a-t{flex:1;min-width:0}
+.act .a-n{font-size:14.5px;line-height:1.3}
+.act .a-d{font-family:var(--ui);font-size:10px;color:var(--dim);line-height:1.5;margin-top:1px}
+.act .a-c{font-family:var(--ui);font-size:11px;color:var(--teal);white-space:nowrap}
+.act .a-c.no{color:var(--red)}
+
+/* floating numbers */
+.float{position:absolute;font-family:var(--ui);font-weight:800;font-size:26px;pointer-events:none;
+  animation:floatUp 1.15s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.9);z-index:9}
+@keyframes floatUp{0%{opacity:0;transform:translateY(6px) scale(.7)}
+  22%{opacity:1;transform:translateY(-6px) scale(1.12)}
+  100%{opacity:0;transform:translateY(-58px) scale(.92)}}
+.shake{animation:shake .36s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+.flash{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;transition:opacity .12s}
+.flash.on{opacity:1}
+
+/* ===== shop / lists ===== */
+.item{display:flex;align-items:center;gap:11px;padding:11px;border-radius:13px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.item .i-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%,rgba(230,181,103,.28),rgba(230,181,103,.06));
+  border:1px solid var(--line2);font-size:17px}
+.item .i-t{flex:1;min-width:0}
+.item .i-n{font-size:15px;line-height:1.35}
+.item .i-d{font-family:var(--ui);font-size:10.5px;color:var(--dim);line-height:1.55;margin-top:2px}
+.item .i-p{font-family:var(--ui);font-size:12px;color:var(--gold2);font-weight:700;white-space:nowrap}
+.qty{font-family:var(--ui);font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.1);color:var(--ink2)}
+.empty{text-align:center;padding:26px 10px;color:var(--dim2);font-family:var(--ui);font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:9px;border-radius:11px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+  font-family:var(--ui);font-size:12px;color:var(--dim);cursor:pointer}
+.tab.on{background:rgba(230,181,103,.15);border-color:var(--line);color:var(--gold2);font-weight:700}
+
+/* quests */
+.quest{display:flex;gap:11px;padding:12px;border-radius:13px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.quest .q-dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:0 0 auto;background:var(--gold);
+  box-shadow:0 0 10px rgba(230,181,103,.7)}
+.quest.done .q-dot{background:var(--green);box-shadow:0 0 10px rgba(116,208,145,.6)}
+.quest.done{opacity:.62}
+.quest .q-t{font-size:15px;line-height:1.4}
+.quest .q-d{font-family:var(--ui);font-size:11px;color:var(--dim);line-height:1.65;margin-top:3px}
+
+/* character sheet */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.stat .s-l{font-family:var(--ui);font-size:10px;color:var(--dim);letter-spacing:.6px}
+.stat .s-v{font-size:19px;color:var(--gold2);font-weight:700;line-height:1.3}
+.spell-row{display:flex;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.03);margin-bottom:7px}
+.spell-row .s-i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%,rgba(95,214,200,.3),rgba(95,214,200,.06));border:1px solid rgba(95,214,200,.25);font-size:15px}
+.spell-row .s-n{font-size:14.5px}
+.spell-row .s-d{font-family:var(--ui);font-size:10.5px;color:var(--dim);line-height:1.55}
+.spell-row .s-c{font-family:var(--ui);font-size:11px;color:var(--teal)}
+
+/* ===== overlays ===== */
+#toast{position:fixed;left:50%;bottom:calc(18px + var(--safe-b));transform:translate(-50%,20px);z-index:60;
+  display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none;width:calc(100% - 40px);max-width:400px}
+.toast{background:rgba(12,18,30,.96);border:1px solid var(--line);border-radius:12px;padding:9px 15px;
+  font-family:var(--ui);font-size:12px;color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.6);
+  animation:toastIn .34s cubic-bezier(.2,.9,.2,1) both;display:flex;align-items:center;gap:8px;max-width:100%}
+.toast.gold{border-color:rgba(230,181,103,.5);color:var(--gold2)}
+.toast.teal{border-color:rgba(95,214,200,.45);color:#b9ece6}
+.toast.red{border-color:rgba(226,101,80,.45);color:#f4bdb2}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(-8px)}}
+
+#modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:22px;
+  background:rgba(4,6,11,.78);backdrop-filter:blur(8px)}
+#modal.on{display:flex}
+.modal-card{width:100%;max-width:380px;background:linear-gradient(180deg,#121a2b,#0c1220);
+  border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.7);
+  animation:pop .34s cubic-bezier(.2,.9,.2,1) both;max-height:82vh;overflow-y:auto}
+@keyframes pop{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:none}}
+.modal-card h3{font-size:20px;margin-bottom:8px;text-align:center}
+.modal-card p{font-family:var(--ui);font-size:12px;color:var(--dim);line-height:1.8;text-align:center;margin-bottom:14px}
+
+/* level up */
+.lvlup{text-align:center;padding:6px 0}
+.lvlup .big{font-family:var(--serif);font-size:44px;line-height:1;margin:6px 0 2px}
+.lvlup .row-stat{display:flex;justify-content:space-between;font-family:var(--ui);font-size:12px;
+  padding:7px 2px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.lvlup .row-stat b{color:var(--teal)}
+
+/* ending */
+#scr-end{justify-content:center;text-align:center;padding:26px 22px}
+.end-art{width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.end-art img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.end-title{font-size:30px;line-height:1.3;margin-bottom:6px}
+.end-sub{font-family:var(--ui);font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:14px}
+.end-text{font-size:16px;line-height:2;color:var(--ink2);text-align:start;margin-bottom:18px}
+
+/* misc */
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:14px 0}
+.pill{font-family:var(--ui);font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid var(--line2);
+  color:var(--dim);background:rgba(255,255,255,.04)}
+.pill.gold{color:var(--gold2);border-color:rgba(230,181,103,.4);background:rgba(230,181,103,.12)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fade-in{animation:fadeUp .4s ease both}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+@media (min-height:760px){.story-hero{height:34vh}}
+</style>
+</head>
+<body>
+<div id="bgWrap"><img id="bgA" alt="" aria-hidden="true"><img id="bgB" alt="" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<div id="app">
+  <header id="topbar">
+    <div class="tb-row">
+      <div class="tb-name"><b id="hudName">يوسف</b><span class="lvl" id="hudLvl">١</span><span id="todChip">المغرب · يوم ١</span></div>
+      <div class="tb-spacer"></div>
+      <div class="tb-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.4 10.2h4.2M9.4 13.8h4.2"/></svg><span id="hudGold">٠</span></div>
+      <button class="icon-btn" id="btnSound" aria-label="الصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" id="icoSound"><path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/><path d="M16 8.5a4.5 4.5 0 010 7"/></svg></button>
+      <button class="icon-btn" id="btnMenu" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="bars">
+      <div class="bar hp"><i id="hudHp"></i><span class="bar-txt" id="hudHpTxt"></span></div>
+      <div class="bar br"><i id="hudBr"></i><span class="bar-txt" id="hudBrTxt"></span></div>
+    </div>
+    <div class="bar xp"><i id="hudXp"></i></div>
+  </header>
+
+  <main id="screens">
+
+    <!-- ============ TITLE ============ -->
+    <section class="screen" id="scr-title">
+      <div class="title-art"><img src="art/cover.jpg" alt="زقاق القنديل" fetchpriority="high"></div>
+      <div class="title-body">
+        <div class="title-mark gold-text">قنديل</div>
+        <div class="title-sub">مدرسة الأسماء</div>
+        <div class="title-line"><i></i><span></span><i></i></div>
+        <div class="title-actions">
+          <button class="btn primary" id="btnNew">
+            <span class="b-ico">✦</span>
+            <span class="b-txt">ابدأ الحكاية<span class="b-sub">لعبة سحر عربية كاملة، من أول يوم دراسي لآخر معركة</span></span>
+          </button>
+          <button class="btn ghost" id="btnContinue" hidden>
+            <span class="b-ico">↺</span>
+            <span class="b-txt">أكمل من حيث توقفت<span class="b-sub" id="continueSub"></span></span>
+          </button>
+          <button class="btn ghost" id="btnInstallTitle" hidden>
+            <span class="b-ico">⤓</span>
+            <span class="b-txt">ثبّت «قنديل» على شاشتك<span class="b-sub">تفتح بملء الشاشة، وتشتغل بدون إنترنت</span></span>
+          </button>
+        </div>
+        <div class="credit">تُحفظ تلقائيًا على جهازك · تعمل بدون إنترنت · بدون إعلانات</div>
+      </div>
+    </section>
+
+    <!-- ============ CREATE ============ -->
+    <section class="screen" id="scr-create">
+      <div class="kicker" style="margin-bottom:6px">قبل أن يفتح الباب</div>
+      <h2 class="gold-text" style="font-size:27px;line-height:1.3;margin-bottom:6px">مَن أنت؟</h2>
+      <p class="prose" style="font-size:15px;color:var(--dim);margin-bottom:16px">الاسم الذي تكتبه هنا سيُنادى في ساحة المدرسة، وسيُسأل عنه البابُ نفسه.</p>
+
+      <div class="sect-title">اسمك</div>
+      <input class="field" id="inpName" maxlength="18" placeholder="اكتب اسمك" value="يوسف" autocomplete="off" spellcheck="false">
+
+      <div class="sect-title" style="margin-top:18px">من أين أتيت؟</div>
+      <div class="stack" id="originList"></div>
+
+      <div style="height:16px"></div>
+      <button class="btn primary" id="btnCreate" style="margin-top:6px">
+        <span class="b-ico">✉</span>
+        <span class="b-txt">اقرأ الرسالة<span class="b-sub">سطرٌ واحد يفصلك عن زقاق القنديل</span></span>
+      </button>
+      <p class="tiny" style="text-align:center;margin-top:12px">اختيارك يمنحك ميزة صغيرة، ويغيّر بعض ما يقوله الناس لك.</p>
+    </section>
+
+    <!-- ============ HUB ============ -->
+    <section class="screen" id="scr-hub">
+      <div class="hub-head">
+        <div class="kicker" id="hubKicker">الفصل الأول</div>
+        <h2 class="gold-text" id="hubTitle">ساحة قنديل</h2>
+        <p id="hubSub">المغرب. القنديل الأم يضيء فوق رأسك.</p>
+      </div>
+      <div class="stack" id="hubList"></div>
+      <div style="height:8px"></div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="screen" id="scr-story">
+      <div class="story-hero">
+        <img id="storyImg" alt="">
+        <div class="h-tag" id="storyTag">الفصل الأول</div>
+        <img id="storyFace" class="story-face" alt="" hidden>
+        <img id="storyPet" class="story-pet" alt="" hidden>
+      </div>
+      <div class="story-body">
+        <div class="story-chap" id="storyChap"></div>
+        <h2 class="story-title gold-text" id="storyTitle"></h2>
+        <div class="prose" id="storyText"></div>
+        <div class="choices" id="storyChoices"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMBAT ============ -->
+    <section class="screen" id="scr-combat">
+      <div class="cb-wrap">
+        <div class="cb-top"><span>الدور <b id="cbTurn">١</b></span><span id="cbFoeState"></span></div>
+        <div class="foe" id="cbFoeStage">
+          <img id="cbFoeImg" alt="">
+        </div>
+        <div class="foe-meta">
+          <div class="between"><span class="foe-n" id="cbFoeName"></span><span class="pill" id="cbFoeTag">عدو</span></div>
+          <div class="bar hp"><i id="cbFoeHp"></i><span class="bar-txt" id="cbFoeHpTxt"></span></div>
+          <div class="chips" id="cbFoeChips"></div>
+        </div>
+        <div class="cb-log" id="cbLog"></div>
+        <div class="chips" id="cbMeChips"></div>
+        <div class="cb-me" id="cbMe">
+          <div class="between" style="margin-bottom:4px">
+            <span style="font-family:var(--ui);font-size:11px;color:var(--ink2)" id="cbMeName">أنت</span>
+            <span style="font-family:var(--ui);font-size:10px;color:var(--dim)" id="cbMeNum"></span>
+          </div>
+          <div class="bars">
+            <div class="bar hp"><i id="cbHp"></i><span class="bar-txt" id="cbHpTxt"></span></div>
+            <div class="bar br"><i id="cbBr"></i><span class="bar-txt" id="cbBrTxt"></span></div>
+          </div>
+        </div>
+        <div class="cb-acts">
+          <div class="cb-tabs">
+            <button class="cb-tab on" data-tab="spells">التعاويذ</button>
+            <button class="cb-tab" data-tab="items">الحقيبة</button>
+            <button class="cb-tab" data-tab="other">تصرفات</button>
+          </div>
+          <div class="cb-list" id="cbList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOP ============ -->
+    <section class="screen" id="scr-shop">
+      <div class="between" style="margin-bottom:10px">
+        <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div style="text-align:center;flex:1">
+          <div class="kicker">دكان أم هانم</div>
+          <h2 class="gold-text" style="font-size:22px">الخزانة الصغيرة</h2>
+        </div>
+        <div class="tb-gold" style="font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.4 10.2h4.2M9.4 13.8h4.2"/></svg><span id="shopGold">٠</span></div>
+      </div>
+      <p class="tiny" style="text-align:center;margin-bottom:14px">«مش كل حاجة بتُشترى بالفلوس يا ابني، بس الفلوس بتسهّل كتير.»</p>
+      <div class="stack" id="shopList"></div>
+    </section>
+
+    <!-- ============ BAG ============ -->
+    <section class="screen" id="scr-bag">
+      <div class="between" style="margin-bottom:12px">
+        <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div style="text-align:center;flex:1"><div class="kicker">ما تحمله</div><h2 class="gold-text" style="font-size:22px">الحقيبة</h2></div>
+        <div style="width:30px"></div>
+      </div>
+      <div class="tabs" id="bagTabs">
+        <button class="tab on" data-bag="items">الأدوات</button>
+        <button class="tab" data-bag="spells">التعاويذ</button>
+      </div>
+      <div id="bagList"></div>
+    </section>
+
+    <!-- ============ QUESTS ============ -->
+    <section class="screen" id="scr-quests">
+      <div class="between" style="margin-bottom:12px">
+        <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div style="text-align:center;flex:1"><div class="kicker">دفتر المهام</div><h2 class="gold-text" style="font-size:22px">ما يجب أن يُفعل</h2></div>
+        <div style="width:30px"></div>
+      </div>
+      <div id="questList"></div>
+    </section>
+
+    <!-- ============ SHEET ============ -->
+    <section class="screen" id="scr-sheet">
+      <div class="between" style="margin-bottom:12px">
+        <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div style="text-align:center;flex:1"><div class="kicker">سِجِلّك في المدرسة</div><h2 class="gold-text" style="font-size:22px">مَن صرت</h2></div>
+        <div style="width:30px"></div>
+      </div>
+      <div id="sheetBody"></div>
+    </section>
+
+    <!-- ============ TRAIN ============ -->
+    <section class="screen" id="scr-train">
+      <div class="between" style="margin-bottom:12px">
+        <button class="icon-btn" data-back="hub" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></button>
+        <div style="text-align:center;flex:1"><div class="kicker">ساحة التدريب</div><h2 class="gold-text" style="font-size:22px">التمرين</h2></div>
+        <div style="width:30px"></div>
+      </div>
+      <p class="tiny" style="text-align:center;margin-bottom:14px">«التعويذة اللي بتنجح مرة واحدة، ما بتنجحش.» · كل تدريب يمنحك خبرة قليلة، والشفاء بين الجولات مجاني.</p>
+      <div class="stack" id="trainList"></div>
+    </section>
+
+    <!-- ============ ENDING ============ -->
+    <section class="screen" id="scr-end">
+      <div class="end-art"><img id="endImg" src="art/bg-dawn.jpg" alt=""></div>
+      <div class="end-sub" id="endSub">النهاية</div>
+      <h2 class="end-title gold-text" id="endTitle"></h2>
+      <div class="end-text" id="endText"></div>
+      <div class="stack">
+        <button class="btn ghost" id="btnEndSheet"><span class="b-ico">◈</span><span class="b-txt">سِجِلّ الرحلة</span></button>
+        <button class="btn" id="btnEndAgain"><span class="b-ico">↺</span><span class="b-txt">ابدأ من جديد</span></button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast"></div>
+<div id="modal"><div class="modal-card" id="modalCard"></div></div>
+
+<div id="installBar" hidden>
+  <img src="art/icon-192.png" alt="" id="ibIcon">
+  <div class="ib-t"><b>ثبّت «قنديل»</b><span>تفتح بملء الشاشة، وتشتغل بدون إنترنت</span></div>
+  <button class="btn primary sm" id="btnInstall">تثبيت</button>
+  <button class="icon-btn" id="btnInstallX" aria-label="إغلاق">✕</button>
+</div>
+
+<style>
+.cb-me{flex:0 0 auto;padding:6px 2px 2px}
+#installBar{position:fixed;inset-inline:12px;bottom:calc(12px + var(--safe-b));z-index:65;display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:16px;background:linear-gradient(180deg,rgba(24,33,52,.97),rgba(13,19,33,.97));
+  border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.6);animation:toastIn .45s cubic-bezier(.2,.9,.2,1) both}
+#installBar[hidden]{display:none}
+#ibIcon{width:38px;height:38px;border-radius:10px;flex:0 0 auto}
+.ib-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.ib-t b{font-family:var(--ui);font-size:12.5px;color:var(--gold2)}
+.ib-t span{font-family:var(--ui);font-size:10px;color:var(--dim);line-height:1.4}
+#installBar .btn.sm{width:auto;padding:8px 14px}
+@media (max-width:340px){.ib-t span{display:none}}
+</style>
+<script>window.EXPR_AVAILABLE=["hanem-angry","hanem-happy","hanem-scared","hanem-worried","hero-angry","hero-happy","hero-scared","hero-worried","hosam-angry","hosam-happy","hosam-scared","hosam-worried","lasami-angry","lasami-happy","lasami-scared","lasami-worried","nour-angry","nour-happy","nour-scared","nour-worried","seif-angry","seif-happy","seif-scared","seif-worried"];</script>
+<script>
+/* ============================================================
+   قنديل — بيانات العالم
+   ============================================================ */
+const ART = {
+  cover: "art/cover.jpg",
+  bg: {
+    alley: "art/bg-alley.jpg", hall: "art/bg-hall.jpg", klass: "art/bg-class.jpg",
+    workshop: "art/bg-workshop.jpg", market: "art/bg-market.jpg", cellar: "art/bg-cellar.jpg",
+    well: "art/bg-well.jpg", chamber: "art/bg-chamber.jpg", courtyard: "art/bg-courtyard.jpg",
+    dawn: "art/bg-dawn.jpg"
+  },
+  p: {
+    hero: "art/p-hero.jpg", nour: "art/p-nour.jpg", seif: "art/p-seif.jpg", hosam: "art/p-hosam.jpg",
+    hanem: "art/p-hanem.jpg", hamed: "art/p-hamed.jpg", widad: "art/p-widad.jpg", abdo: "art/p-abdo.jpg",
+    farrag: "art/p-farrag.jpg", salma: "art/p-salma.jpg", lasami: "art/p-lasami.jpg",
+    hilal: "art/p-hilal.jpg", souheir: "art/p-souheir.jpg", dawood: "art/p-dawood.jpg"
+  },
+  e: {
+    hush: "art/e-hush.jpg", shadow: "art/e-shadow.jpg", clay: "art/e-clay.jpg",
+    warden: "art/e-warden.jpg", dummy: "art/e-dummy.jpg", lasami: "art/p-lasami.jpg", hosam: "art/p-hosam.jpg"
+  }
+};
+
+/* ---------------- التعاويذ ---------------- */
+const SPELLS = {
+  jamra: { n: "جَمرة", ico: "✹", cost: 3, dmg: 8, el: "fire",
+    d: "تكتب حرف النار في الهواء، فيسقط كجمرة على العدو." },
+  nafas: { n: "نَفَس عميق", ico: "≈", cost: 0, br: 9, el: "breath",
+    d: "تسكت لحظة وتتنفّس، فيمتلئ نفَسك من جديد." },
+  hijab: { n: "حِجاب", ico: "◈", cost: 4, shield: 12, el: "shield",
+    d: "تلفّ نفسك باسمٍ مستور، فيمتصّ الحجاب أول ضربة." },
+  fatil: { n: "فَتيل", ico: "❁", cost: 5, heal: 18, el: "heal",
+    d: "تسمّي جرحك باسمه فيخبو، ويعود الفتيل مشتعلًا." },
+  qofl: { n: "قُفل", ico: "⊗", cost: 5, dmg: 4, silence: 2, el: "silence",
+    d: "تقفل فم العدو بكلمة واحدة، فلا يسمّي شيئًا جولتين." },
+  sada: { n: "صَدى", ico: "≋", cost: 6, dmg: 6, hits: 2, el: "echo",
+    d: "تكرّر اسم العدو مرتين، فيضربه صوته هو." },
+  naqsh: { n: "نقش النحاس", ico: "✧", cost: 4, buffAtk: 4, buffTurns: 3, el: "buff",
+    d: "تنقش اسم قوّتك على معدن روحك، فيزيد هجومك ثلاث جولات." },
+  rih: { n: "اسم الريح", ico: "⌁", cost: 7, dmg: 15, el: "wind",
+    d: "تنادي الريح باسمها القديم، فتجيء مرة واحدة كالسيف." },
+  kasr: { n: "كسر الصمت", ico: "✦", cost: 6, dmg: 11, cleanse: true, el: "light",
+    d: "كلمة عالية تكسر الصمت حولك وتضرب العدو في الوقت نفسه." },
+  jidr: { n: "جِدار", ico: "▤", cost: 5, shield: 20, el: "shield",
+    d: "تقيم جدارًا من اسم الحجر بينك وبين الضربة القادمة." },
+  kalam: { n: "كلمة أخيرة", ico: "☀", cost: 13, dmg: 30, el: "light",
+    d: "آخر ما تعلّمته: أن تسمّي شيئًا مرة واحدة، ولا تكرّر." },
+  samit: { n: "تسمية الصمت", ico: "◐", cost: 0, special: "nameSilence", el: "silence",
+    d: "تعطي الصمت اسمًا. ما يُسمّى لا يعود قادرًا على محو غيره." }
+};
+
+/* ---------------- الأدوات ---------------- */
+const ITEMS = {
+  sharab: { n: "شراب النَّفَس", ico: "◍", price: 14, d: "يعيد ١٢ نفَسًا في القتال.", use: { br: 12 } },
+  marham: { n: "مرهم الجرح", ico: "✚", price: 18, d: "يشفي ٢٢ صحة.", use: { hp: 22 } },
+  milh: { n: "ملح صامت", ico: "◇", price: 12, d: "يزيل الصمت عنك، ويعيد ٤ نفَس.", use: { cleanse: true, br: 4 } },
+  halwa: { n: "حلوى أم هانم", ico: "❁", price: 7, d: "٨ صحة و٨ نفَس. طعم البيت.", use: { hp: 8, br: 8 } },
+  qalam: { n: "قلم نحاسي", ico: "✎", price: 60, d: "يُحمل دائمًا: +٢ هجوم.", equip: { atk: 2 } },
+  abaya: { n: "عباءة صوف", ico: "▤", price: 52, d: "تُلبس دائمًا: +٢ دفاع.", equip: { def: 2 } },
+  fanous: { n: "فانوس جيب", ico: "⌾", price: 35, d: "يضيء ما لا يُرى. يفتح خيارات مخفيّة.", key: true },
+  khayt: { n: "خيط فضي", ico: "∿", price: 75, d: "إذا سقطت في القتال، يعيدك مرّة واحدة بنصف صحتك.", revive: true },
+  /* أدوات المهام */
+  zayt: { n: "زيت القنديل", ico: "◐", price: 0, d: "زيت قديم من قنديل الجرس، له رائحة غريبة.", quest: true },
+  nahas: { n: "قطعة نحاس", ico: "▣", price: 0, d: "قطعة نحاس مشغولة من سوق النحاسين.", quest: true },
+  sikkit: { n: "المفتاح الصغير", ico: "⚿", price: 0, d: "مفتاح نحاسي بارد لا يدفأ أبدًا.", quest: true },
+  shazaya: { n: "شظية اسم", ico: "❖", price: 0, d: "قطعة من اسم مكسور. تلمع حين تقترب من البئر.", quest: true }
+};
+
+/* ---------------- الأعداء ---------------- */
+const ENEMIES = {
+  dummy: { n: "دمية التدريب", img: "dummy", hp: 34, atk: 5, def: 0, xp: 12, gold: 0, tier: 0,
+    intro: "الدمية الخشبية تتحرّك بهدوء، كأنها تنتظر.",
+    moves: [{ w: 3, k: "hit", lo: 3, hi: 6, t: "تضربك الدمية بعصاها الخشبية." },
+            { w: 1, k: "guard", t: "تتحصّن الدمية خلف ذراعها." }] },
+
+  hush: { n: "صامت صغير", img: "hush", hp: 38, atk: 8, def: 1, xp: 22, gold: 11, tier: 1,
+    intro: "شيء بحجم طفل، مصنوع من رماد، بلا وجه. يفتح ذراعيه كأنه يعانقك.",
+    moves: [{ w: 3, k: "hit", lo: 5, hi: 9, t: "يهمس في وجهك، فيثقل لسانك ويؤلم رأسك." },
+            { w: 2, k: "drain", lo: 3, hi: 6, br: 4, t: "يمتصّ نفَسك من صدرك." },
+            { w: 1, k: "silence", t: "يلفّ حروفك بالصمت، فلا تجد كلمتك." }] },
+
+  clay: { n: "حارس الطين", img: "clay", hp: 66, atk: 11, def: 5, xp: 38, gold: 24, tier: 2,
+    intro: "تمثال من طين النيل، شقوقه تضيء بأخضر باهت. يتحرّك ببطء، لكنه لا يتوقّف.",
+    moves: [{ w: 3, k: "hit", lo: 8, hi: 13, t: "يهوي بذراعه الطينية كأنها عمود." },
+            { w: 2, k: "guard", t: "يتصلّب الطين حول جسده." },
+            { w: 1, k: "heavy", lo: 14, hi: 18, t: "يرفع صخرة من الأرض ويرميها عليك." }] },
+
+  shadow: { n: "ظلّ المنسيّ", img: "shadow", hp: 54, atk: 12, def: 2, xp: 36, gold: 20, tier: 2,
+    intro: "قامة طويلة من سخام وحروف ممسوحة، تمشي ولا تلمس الأرض.",
+    moves: [{ w: 3, k: "hit", lo: 7, hi: 12, t: "يمرّ منك كأنه ريح باردة، ويأخذ منك شيئًا." },
+            { w: 2, k: "silence", t: "يمحو حرفًا من كلمتك، فيسقط الصوت من فمك." },
+            { w: 2, k: "weaken", t: "يلفّ ذراعك بخيط من سخام، فتضعف ضربتك." }] },
+
+  echo: { n: "الصدى", img: "shadow", hp: 74, atk: 13, def: 3, xp: 46, gold: 28, tier: 3,
+    intro: "شكل يشبهك تمامًا، لكن عينيه فحميتان. يرفع يده بنفس حركتك.",
+    moves: [{ w: 3, k: "copy", lo: 8, hi: 14, t: "يردّ عليك تعويذتك نفسها، بصوتك." },
+            { w: 2, k: "hit", lo: 7, hi: 11, t: "يضربك بيدٍ تعرف شكلها." },
+            { w: 1, k: "drain", lo: 4, hi: 7, br: 5, t: "يسحب نفَسك ليصنع به صوتًا." }] },
+
+  hosam: { n: "حُسام بن شاكر", img: "hosam", hp: 80, atk: 13, def: 4, xp: 50, gold: 0, tier: 3, duel: true,
+    intro: "يقف حُسام بظهر مستقيم، ويرفع يده كأنه يسلّم عليك، لا كأنه يقاتلك.",
+    moves: [{ w: 3, k: "hit", lo: 8, hi: 13, t: "يرسم حرفًا في الهواء، فيصلك كالسوط." },
+            { w: 2, k: "guard", t: "يعقد ذراعيه ويقرأ حجابه." },
+            { w: 2, k: "buff", t: "ينقش اسم قوّته على كفّه." }] },
+
+  warden: { n: "حاجب البئر", img: "warden", hp: 145, atk: 16, def: 6, xp: 95, gold: 80, tier: 4, boss: true,
+    intro: "قامة من حجر تحرس البئر منذ مئات السنين. وجهه قناع نحاسي بأوجه صغيرة كثيرة، وذراعه مفتاح حديدي بحجم باب.",
+    moves: [{ w: 3, k: "hit", lo: 9, hi: 14, t: "يهوي بالمفتاح الحديدي، فترتجّ الأرض." },
+            { w: 2, k: "heavy", lo: 14, hi: 19, t: "يضرب الأرض، فتنفتح شقوق تحت قدميك." },
+            { w: 2, k: "silence", t: "ينطق بكلمة واحدة قديمة، فيسقط الصوت من حولك." },
+            { w: 1, k: "guard", t: "يرفع ذراعه الحجرية كدرع." }] },
+
+  lasami: { n: "اللاسامي", img: "lasami", hp: 200, atk: 19, def: 6, xp: 220, gold: 0, tier: 5, final: true,
+    intro: "يقف عند حافة البئر، ورداؤه يتفتّت إلى رماد وحروف ممسوحة. لا فم له، لكن صوته يخرج من كل مكان.",
+    moves: [{ w: 3, k: "hit", lo: 10, hi: 15, t: "يمدّ يده، فيمرّ الهواء منك كأنك لم تكن." },
+            { w: 2, k: "erase", lo: 8, hi: 12, t: "يمحو حرفًا من اسمك، وتنسى لحظةً من أنت." },
+            { w: 2, k: "silence", t: "يبتلع كل صوت في القاعة." },
+            { w: 1, k: "drain", lo: 6, hi: 10, br: 6, t: "يشرب نفَسك كما يشرب الرمل الماء." }] }
+};
+
+/* ---------------- الأصول ---------------- */
+const ORIGINS = [
+  { id: "fayoum", n: "الفيوم", ico: "☘", d: "من بين الحقول والقناطر. معك رائحة طين وبرسيم، ويدان تعرفان العمل.",
+    b: "+٨ صحة قصوى", apply: g => { g.maxHp += 8; g.hp = g.maxHp; } },
+  { id: "cairo", n: "القاهرة", ico: "⌂", d: "من زحمة المدينة. تعرف كل زقاق، وكل بائع يعرفك.",
+    b: "+٢٥ دينارًا", apply: g => { g.gold += 25; } },
+  { id: "alex", n: "الإسكندرية", ico: "≈", d: "من البحر. صوتك أعلى من صوتك، ونفَسك أطول من نفَسك.",
+    b: "+٦ نفَس أقصى", apply: g => { g.maxBr += 6; g.br = g.maxBr; } },
+  { id: "aswan", n: "أسوان", ico: "☀", d: "من الجنوب، من النهر والحجر. صبور، ويدك ثقيلة.",
+    b: "+١ هجوم", apply: g => { g.atk += 1; } }
+];
+
+/* ---------------- الأروقة ---------------- */
+const HALLS = [
+  { id: "naqsh", n: "رواق النقش", ico: "✧", spell: "sada",
+    d: "يكتبون الاسم في الهواء أو على المعدن. أهل الدقّة، لا أهل الصوت العالي.",
+    b: "+١ هجوم، وتتعلّم «صدى» الآن",
+    apply: g => { g.atk += 1; } },
+  { id: "nafas", n: "رواق النَّفَس", ico: "≈", spell: "jidr",
+    d: "الصوت والتنفّس. هنا يتعلّمون أن الكلمة تُقال من البطن، لا من الحلق.",
+    b: "+٧ نفَس أقصى، وتتعلّم «جدار»",
+    apply: g => { g.maxBr += 7; g.br = g.maxBr; } },
+  { id: "sanaa", n: "رواق الصنعة", ico: "⚒", spell: "naqsh",
+    d: "يصنعون الفوانيس والأقفال والأبواب التي لا تُفتح. السحر عندهم شيء يُلمَس.",
+    b: "+١٠ صحة، +١ دفاع، وتتعلّم «نقش النحاس»",
+    apply: g => { g.maxHp += 10; g.hp = g.maxHp; g.def += 1; } }
+];
+
+/* ---------------- الشخصيات ---------------- */
+const CHARACTERS = [
+  { id: "nour", n: "نور عبد الله", t: "صاحبتك · رواق النقش", img: "nour",
+    d: "بنت من الإسكندرية، أسرع يد في النقش وأسرع لسان في الجدل. تخاف أن تكون عادية أكثر مما تخاف من أي شيء آخر." },
+  { id: "seif", n: "سيف النوبي", t: "صاحبك · رواق الصنعة", img: "seif",
+    d: "من أسوان. يقرأ ببطء ويتكلّم أقل، ويصنع بيده ما لا تصنعه المدرسة كلها. يحمل بوصلة جدّه ولا يعرف لماذا." },
+  { id: "hosam", n: "حُسام بن شاكر", t: "منافسك · رواق النقش", img: "hosam",
+    d: "من عائلة تسمّت منذ ثلاثة أجيال. يعرف قوانين المدرسة أكثر مما يعرف الناس، ويحمل اسم أبيه كأنه درع." },
+  { id: "hilal", n: "هلال", t: "زميلك في السنة الأولى", img: "hilal",
+    d: "ولد سمين ضحوك، جيبه مليء بالحلوى ودفتره مليء بالأسئلة الغبية التي تفتح أبوابًا." },
+  { id: "hamed", n: "الأستاذ حامد الششتاوي", t: "مدرّس التسمية الأولى", img: "hamed",
+    d: "رجل نحيل بصوت هادئ، يشرح كأنه يتحدّث مع نفسه. يصفّر في مِصفاته حين يغضب، ولا يغضب كثيرًا." },
+  { id: "widad", n: "الأستاذة وداد", t: "مدرّسة النَّفَس", img: "widad",
+    d: "كانت مطربة قبل أن تدخل المدرسة، وما زالت تغنّي حين تظنّ أن أحدًا لا يسمع. تسمع الكذب في نبرة الصوت." },
+  { id: "abdo", n: "عبده الصايغ", t: "حارس الورشة", img: "abdo",
+    d: "لا يتكلّم إلا بالضرورة. يقول إن الفانوس الصامت أفضل من فانوس يشرح نفسه." },
+  { id: "hanem", n: "أم هانم", t: "صاحبة الدكان والمطبخ", img: "hanem",
+    d: "تعرف كل شيء عن كل أحد، وتبيع الحلوى بالدين لمن تستحق. سمعت ما لم يسمعه المدرّسون." },
+  { id: "farrag", n: "فرّاج البوّاب", t: "بوّاب المدرسة", img: "farrag",
+    d: "عجوز يحمل مفتاحًا لا يُعطي أحدًا. عينه اليمنى بيضاء، واليسرى ترى ما لا تراه العيون." },
+  { id: "salma", n: "سلمى", t: "ناظرة السنة الخامسة", img: "salma",
+    d: "صارمة إلى حدّ الألم، تعرف القوانين كلها. تحمل شيئًا في صدرها لا تقوله لأحد." },
+  { id: "souheir", n: "المديرة سُهير", t: "مديرة قنديل", img: "souheir",
+    d: "عمياء منذ أربعين سنة، وترى الأسماء كما نرى الوجوه. تحكم المدرسة بيد ثابتة وذاكرة مثقوبة بالندم." },
+  { id: "dawood", n: "الشيخ داوود", t: "حارس الأرشيف", img: "dawood",
+    d: "أقدم من المدرسة نفسها تقريبًا. يحرس سجلّات لا يُسمح بقراءتها، ويقرأ الشفاه حين يظنّ أنك لا تتكلّم." },
+  { id: "lasami", n: "اللاسامي", t: "؟", img: "lasami",
+    d: "لا أحد يعرف اسمه، ولا هو نفسه. كان طالبًا هنا قبل ثلاثين سنة، ثم صار شيئًا يفتح الأبواب من غير مفتاح." },
+  { id: "hero", n: "أنت", t: "السنة الأولى", img: "hero",
+    d: "جئت من زقاق عادي إلى مدرسة تحت الأرض، وحملت مفتاحًا لم تعرف لماذا أعطوك إياه." }
+];
+
+/* ---------------- المهام ---------------- */
+const QUESTS = {
+  q_letter: { t: "الرسالة النحاسية", d: "افتح الورقة، واذهب إلى زقاق القنديل عند المغرب." },
+  q_first: { t: "الدرس الأول", d: "احضر درس التسمية الأولى عند الأستاذ حامد، وجرّب تعويذة واحدة." },
+  q_hall: { t: "اختيار الرواق", d: "المدرسة ثلاثة أروقة، ولك واحد. اختر الذي يشبهك." },
+  q_bell: { t: "الجرس الصامت", d: "جرس المدرسة فقد صوته ليل أمس. أم هانم رأت شيئًا، وهي لا تتكلّم مجانًا." },
+  q_door: { t: "الباب في السرداب", d: "في السرداب بابٌ لا يفتح. فرّاج يعرف عنه أكثر مما يقول." },
+  q_market: { t: "قطعة نحاس", d: "عبده يحتاج قطعة نحاس من سوق النحاسين، وهو لا يخرج من ورشته." },
+  q_duel: { t: "مبارزة حُسام", d: "حُسام يتحدّاك أمام الجميع. لا يمكنك أن ترفض مرتين." },
+  q_nour: { t: "اسم نور", d: "نور نسيت اسم أخيها. الظلّ الذي أخذ الاسم ما زال في السرداب." },
+  q_well: { t: "بئر الأسماء", d: "خلف الباب الذي لا يفتح، بئرٌ ينزل إلى ما تحت المدرسة كلها." },
+  q_truth: { t: "الحقيقة المدفونة", d: "المدرسة تخفي حادثة قديمة. الشيخ داوود يعرف، وسُهير تعرف أكثر." },
+  q_final: { t: "اللاسامي", d: "أوقفت المدرسة نفسها. انزل، واعرف من الذي لا اسم له، ثم قرّر." }
+};
+
+/* ---------------- الدكان ---------------- */
+const SHOP = ["sharab", "marham", "milh", "halwa", "qalam", "abaya", "fanous", "khayt"];
+
+/* ---------------- التدريب ---------------- */
+const TRAIN = [
+  { e: "dummy", n: "دمية التدريب", d: "بلا خطر. تعلّم بها ترتيب تعاويذك.", need: null, reward: "خبرة قليلة" },
+  { e: "hush", n: "صامت محبوس", d: "صامت صغير أمسكه فرّاج في القبو، للتدريب.", need: "met_farrag", reward: "خبرة ودنانير" },
+  { e: "clay", n: "حارس طين مكسور", d: "بقايا حارس قديم، ما زال يقف.", need: "act2", reward: "خبرة أكثر" },
+  { e: "echo", n: "صدى في المرآة", d: "صدى محبوس في مرآة الورشة. يقاتل بطريقتك.", need: "act3", reward: "خبرة كثيرة" }
+];
+</script>
+<script>
+/* ============================================================
+   قنديل — القصة: الفصل الأول والثاني (أ)
+   ============================================================ */
+const STORY = {};
+
+STORY.a1_01 = {
+  act: 1, chap: "الفصل الأول · المفتاح", title: "مفتاح في حقيبة", art: "alley",
+  text: "في آخر ليلة من الصيف، فتحتَ حقيبتك لتضع فيها كتابًا، فوجدتَ شيئًا لم تضعه أنت.\nمفتاحٌ نحاسي في حجم إصبعك، ثقيلٌ أكثر مما ينبغي، محفورٌ على رأسه حرفٌ واحد. نظرتَ إليه مرّة ثانية، فوجدتَ الحرف قد تغيّر.\nتحته ورقة مطويّة، حافتها محروقة قليلًا، وفيها سطرٌ واحد بخطٍّ لم ترَ مثله:\n«إن قرأتَ هذا، فالباب يعرف اسمك. تعال عند المغرب، ولا تتأخّر بعده.»\nلا توقيع، ولا عنوان. في أسفل الورقة رسمٌ صغير لقنديل، وتحته بخطٍّ أصغر: «قنديل لا تُعلن عن نفسها، ولا تنسى من جاءها.»",
+  choices: [
+    { t: "اقرأ الورقة بصوت عالٍ", sub: "الكلمات التي تُقال تختلف عن الكلمات التي تُقرأ", to: "a1_01b", fx: g => { addXp(8); flag("read_aloud"); } },
+    { t: "أخفِ المفتاح واذهب للنوم", sub: "غدًا تفكّر. أو بعد غد.", to: "a1_01b", fx: g => { flag("hid_key"); } },
+    { t: "اسأل أهل البيت عن الرسالة", sub: "ربما أحدٌ يعرف", to: "a1_01c" }
+  ]
+};
+
+STORY.a1_01b = {
+  act: 1, chap: "الفصل الأول · المفتاح", title: "المفتاح يدفأ", art: "alley",
+  text: "وضعتَ المفتاح تحت وسادتك ونمت.\nفي منتصف الليل استيقظتَ على دفءٍ صغير في راحة يدك، كأن أحدًا أمسكها. المفتاح كان يلمع في العتمة بضوء نحاسي خفيف، والحرف المحفور عليه كان ينبض ببطء، كنَفَس.\nجلستَ على السرير، وسمعتَ من الشارع صوتًا واحدًا: خطواتٌ تقترب ثم تتوقّف عند باب البيت، ثم تعود. ثلاث مرّات.\nفي المرة الرابعة، لم تعد.\nنظرتَ إلى الساعة: السادسة والنصف مساءً من الغد. أنت لا تتذكّر أنك نمت كل هذا الوقت.\nالمفتاح في يدك، والورقة على المكتب، والشمس تنزل ببطء على الزقاق.",
+  choices: [
+    { t: "اذهب إلى الزقاق الآن", sub: "المغرب على الأبواب", to: "a1_02", fx: g => { quest("q_letter"); } }
+  ]
+};
+
+STORY.a1_01c = {
+  act: 1, chap: "الفصل الأول · المفتاح", title: "لا أحد يعرف", art: "alley",
+  text: "أريتَ الورقة لأمك. قلّبتها بين يديها مرّتين، ثم أعادتها إليك وقالت إنها ورقة قديمة، وإن فيها رائحة مكانٍ لم تدخله من قبل.\n«مين كتبهالك؟» سألت.\n«مش عارف.»\nنظرت إليك طويلًا، وقالت شيئًا لم تفهمه وقتها: «لو حدّ قالك إن اسمك مش مكتوب عندهم، ما تصدّقوش.»\nثم قامت إلى المطبخ، ولم تسأل مرّة أخرى.\nفي السادسة والنصف، وجدتَ المفتاح في جيبك يدفأ، كأنه يذكّرك بموعد. خرجتَ، والزقاق في آخر الشارع كان يبدو أطول من المعتاد.",
+  choices: [
+    { t: "اذهب إلى الزقاق", sub: "قبل أن يغيب الضوء", to: "a1_02", fx: g => { quest("q_letter"); flag("mother_warning"); addXp(6); } }
+  ]
+};
+
+STORY.a1_02 = {
+  act: 1, chap: "الفصل الأول · الباب", title: "زقاق القنديل", art: "alley",
+  text: "زقاقٌ تعرفه من طفولتك: جدارٌ متشقّق، ومصباحٌ لا يعمل، وبابٌ مغلق لعائلة رحلت منذ سنوات.\nالليلة، في آخره، هناك بابٌ آخر.\nخشبٌ داكن، عالٍ كأنه بُني لقامةٍ أطول من قامتك، وفي وسطه مطرقة نحاسية على شكل يدٍ صغيرة، أطراف أصابعها مضمومة إلى بعضها.\nحين اقتربتَ، سمعتَ صوتًا لا يأتي من مكان معيّن، صوتًا كأنه يُقال في أذنك وحدك، لا في الهواء:\n«مَن يطرق؟»\nخلفك، الزقاق اختفى. لا شارع، لا بيوت، لا ضوء. فقط الباب، وأنت.",
+  choices: [
+    { t: "أقول اسمي كاملًا، كما هو في البيت", sub: "الصدق مع الأبواب أرخص من الكذب", to: "a1_02b", fx: g => { flag("door_true"); addXp(10); } },
+    { t: "أقول: أنا الذي وصلَه المفتاح", sub: "الباب يحبّ الجواب الذي لا يُتوقّع", to: "a1_02c", fx: g => { flag("door_clever"); addXp(10); } },
+    { t: "أطرق ولا أقول شيئًا", sub: "الصمت أيضًا جواب", to: "a1_02d", fx: g => { flag("door_silent"); addXp(14); } }
+  ]
+};
+
+STORY.a1_02b = {
+  act: 1, chap: "الفصل الأول · الباب", title: "الاسم كاملًا", art: "alley",
+  text: "قلتَ اسمك كاملًا، بلا زيادة.\nسكت الباب لحظة، ثم تكلّم بصوتٍ أهدأ:\n«اسمٌ نظيف. لم يُقل هنا من قبل، ولم يُكتب هنا من قبل. عجيب.»\nثم أضاف، وكأنه يفكّر بصوت عالٍ: «كل من في هذه المدرسة اسمه مكتوب في سجلّها. اسمك ليس فيه. ولا أعرف كيف عرفت الطريق.»\nصمت، ثم ضحك ضحكة خشبية قصيرة: «ادخل. لكن لا تُخبر أحدًا أنني قلت لك هذا، وإلا اضطُررت أن أنكر، وأنا أكره الإنكار.»\nانفتح الباب على ضوءٍ أصفر دافئ، وريحٍ فيها عطر برتقال وحديد ساخن.",
+  choices: [{ t: "ادخل", to: "a1_03", fx: g => { addXp(10); } }]
+};
+
+STORY.a1_02c = {
+  act: 1, chap: "الفصل الأول · الباب", title: "الجواب الذي لا يُتوقّع", art: "alley",
+  text: "قلتَ: «أنا الذي وصلَه المفتاح.»\nسكت الباب، ثم قال: «هذا ليس اسمًا.»\n«أعرف.»\n«إذن أنت تفهم كيف تعمل الأشياء هنا قبل أن تدخل. هذا يقلّل من متعتي، لكنه يوفّر وقتنا.»\nتحرّكت المطرقة وحدها، ونزلت مرّتين على الخشب، ثم توقّفت.\n«المفتاح في جيبك لن يفتح هذا الباب أبدًا، إن كنت تتساءل. هو يفتح شيئًا آخر، في مكان آخر، حين يحين. أما هذا الباب فيفتحه شيء واحد: أن يعرفك. وقد عرفك الآن.»\nانفتح الباب، وخرجت منه رائحة برتقال وحديد ساخن، وصوت مئات الأصوات تهمس في وقت واحد.",
+  choices: [{ t: "ادخل", to: "a1_03", fx: g => { addXp(12); } }]
+};
+
+STORY.a1_02d = {
+  act: 1, chap: "الفصل الأول · الباب", title: "الصمت جواب", art: "alley",
+  text: "رفعتَ يدك وطرقتَ. مرّة واحدة.\nالباب انتظر. أنت أيضًا.\nطالت الوقفة حتى صار الصمت شيئًا تسمعه، ثم قال الباب بصوتٍ فيه شيء من الاحترام:\n«أربعون سنة، ولم يطرق أحدٌ ولم يجب. أكثرهم يشرحون، وبعضهم يعتذر، وواحدٌ حاول أن يفتحني بالمفتاح الذي في يده، فكسر إصبعه.»\n«الصامت يدخل، لكنه يدخل وحدَه. لا أحد سيشرح لك شيئًا في الداخل، لأنك لم تطلب. وستحتاج أن تطلب، في وقتٍ ما.»\nانفتح الباب ببطء، وفي الداخل ضوءٌ أصفر وطلبةٌ واقفون، ونظراتٌ تُقاسِمك ما لا تعرفه.",
+  choices: [{ t: "ادخل", to: "a1_03", fx: g => { addXp(16); flag("silent_entry"); } }]
+};
+
+STORY.a1_03 = {
+  act: 1, chap: "الفصل الأول · الساحة", title: "ساحة قنديل", art: "courtyard",
+  text: "في الداخل ساحةٌ لا يمكن أن تكون في القاهرة.\nثلاثة أروقة من الحجر ترتفع حولها، وفي وسطها قنديلٌ نحاسي كبير معلّق في الهواء بلا سلسلة، بقدر ما يستطيع رجل أن يعانقه بذراعيه، ولهبُه أبيض لا أصفر. الطلبة يمشون تحته ولا يرفعون رؤوسهم، كأنهم اعتادوا.\nورجلٌ عجوز نحيل يقف عند الباب، بيده فانوس صغير، وفي وسطه مفتاح حديدي بحجم ذراعك.\n«فرّاج» قال، بلا أن يسألك. «البوّاب. وأنت اللي جه من غير رسالة، صح؟»\nثم نظر إلى جيبك، لا إلى عينيك. «معاك حاجة مش بتاعتك.»\nلم يمدّ يده ليأخذها.",
+  choices: [
+    { t: "أُريه المفتاح النحاسي", to: "a1_03b", fx: g => { flag("showed_key"); addXp(8); } },
+    { t: "«مش بتاعتك إنت.»", to: "a1_03c", fx: g => { addXp(10); flag("stood_farrag"); } },
+    { t: "اسأل عن القنديل الذي في الهواء", to: "a1_03d", fx: g => { addXp(10); } }
+  ]
+};
+
+STORY.a1_03b = {
+  act: 1, chap: "الفصل الأول · الساحة", title: "عين بيضاء وعين ترى", art: "courtyard",
+  text: "فتحتَ كفّك. المفتاح النحاسي لمع في ضوء القنديل.\nفرّاج لم يلمسه. اقترب بعينه اليسرى فقط، والعين البيضاء بقيت ثابتة، ثم قال:\n«ده مش مفتاح باب. ده مفتاح اسم.»\n«إيه معنى مفتاح اسم؟»\n«معناه إن في اسم مقفول في مكان، ومفتاحه في إيدك. وأنا عشت سبعين سنة في المكان ده، وعمري ما شفت مفتاح اسم بره.»\nثم رفع رأسه لأول مرة ونظر إليك كأنه يراك: «خد بالك. اللي يدّيك حاجة زي دي، مش بيديهالك ببلاش.»\nومشى، ثم وقف وقال من غير أن يستدير: «قبل ما تنام، هات الفانوس ده، ولفّه على القنديل الأم. لو لقيت ظلّك مش معاك، تعالى كلّمني.»",
+  choices: [{ t: "شكرًا... أعتقد", to: "a1_04", fx: g => { addItem("zayt", 1); quest("q_first"); flag("met_farrag"); } }]
+};
+
+STORY.a1_03c = {
+  act: 1, chap: "الفصل الأول · الساحة", title: "«مش بتاعتك»", art: "courtyard",
+  text: "قلتَها بهدوء، ولم تُخرج يدك من جيبك.\nفرّاج رفع حاجبه، ثم ضحك ضحكة قصيرة جافّة كأنها كحّة.\n«شاطر. اللي بيسلّم حاجته على الباب، بيرجع بيتّه من غيرها.»\nثم أضاف، وصوته انخفض: «بس خلّي بالك، الشاطر في المدرسة دي بيتعب أكتر من الغبي. الغبي بيتعلّم، والشاطر بيسأل، والسؤال هنا مش مجاني.»\nأشار بفانوسه إلى الأروقة: «الدرس الأول بعد نص ساعة، في قاعة الغرب. لو اتأخّرت، الأستاذ حامد هيكتب اسمك على السبورة، وده مش وحش. الوحش إنه يكتبه بالطريقة اللي بيكتب بيها.»",
+  choices: [{ t: "اذهب إلى القاعة", to: "a1_04", fx: g => { quest("q_first"); flag("met_farrag"); addXp(10); } }]
+};
+
+STORY.a1_03d = {
+  act: 1, chap: "الفصل الأول · الساحة", title: "القنديل الأم", art: "hall",
+  text: "«القنديل ده إيه؟» سألت.\nفرّاج نظر إليه كأنه ينظر إلى شيء يعرفه أكثر مما يعرفه هو.\n«ده القنديل الأم. فيه مشتعل اسم كل حاجة في البلد دي: اسم الحي، اسم الشجرة اللي في آخر الشارع، اسم أمك، اسمك إنت. طول ما هو شغّال، الحاجات دي بتفضل هي هي.»\n«ولو انطفى؟»\nلم يجب فورًا. «قبل ما تسأل سؤال زي ده، اسأل نفسك: مين اللي عايز يطفيه؟»\nثم أشار إلى الأروقة: «الأروقة تلاتة: النقش، والنفَس، والصنعة. كل واحد بيعمل السحر بطريقته. تلاتة بيتخانقوا على إيه؟ على مين أسرع. والسحر مش سباق.»",
+  choices: [{ t: "اذهب إلى الدرس الأول", to: "a1_04", fx: g => { quest("q_first"); flag("met_farrag"); addXp(10); } }]
+};
+
+STORY.a1_04 = {
+  act: 1, chap: "الفصل الأول · الدرس الأول", title: "التسمية الأولى", art: "klass",
+  text: "قاعة الغرب لها سقفٌ عالٍ ونوافذٌ بشبكات حجرية، وعلى الجدار سبورةٌ من حجر أسود، مكتوبٌ عليها أسماءٌ كثيرة بخطوطٍ مختلفة، بعضها مضاء وبعضها مطفأ.\nالأستاذ حامد الششتاوي نحيل، واقف بظهرٍ مستقيم، وفي يده مِصفاة نحاسية صغيرة.\n«السحر ليس شيئًا تفعله» قال، بصوت هادئ كأنه يتحدّث إلى نفسه. «السحر أن تعرف الاسم الصحيح، ثم تقوله في الوقت الصحيح. لا شيء أكثر. من يقول لكم إنها قوة، يبيع لكم وهمًا. ومن يقول إنها معرفة، يبيع لكم نصف الحقيقة.»\nرفع المصفاة ونفخ فيها نغمة واحدة. انطفأت أسماء كثيرة على السبورة في وقت واحد.\n«الاسم يُقال مرّة. من يكرّره، يستهلكه. ومن يستهلك اسمه، يفقد حقّه فيه.»\nثم نظر إليك أنت، لا إلى أحد غيرك: «إنت. الجديد. اكتب حرف النار.»",
+  choices: [
+    { t: "أكتبه كما أراه في ذهني، ببطء", to: "a1_04b", fx: g => { addXp(10); flag("slow_careful"); } },
+    { t: "أكتبه بسرعة، قبل أن أفكّر", to: "a1_04b", fx: g => { addXp(10); flag("fast_bold"); } },
+    { t: "«مش عارف أكتبه.»", sub: "الصدق أيضًا جواب في هذه القاعة", to: "a1_04b", fx: g => { addXp(14); flag("honest_blank"); } }
+  ]
+};
+
+STORY.a1_04b = {
+  act: 1, chap: "الفصل الأول · الدرس الأول", title: "حرف النار", art: "klass",
+  text: "أخذت الطباشير، وكتبتَ على حافة السبورة حرفًا صغيرًا.\nالحرف لم يلمع، ولم يحترق، ولم يحدث شيء. القاعة سكتت سكوتًا طويلًا، ثم ضحك أحدهم في آخر الصف.\nحامد لم يضحك. مشى حتى وقف بجانبك، ونظر إلى الحرف، ثم قال:\n«الحرف ده مكتوب بإيد واحد خايف. الخوف مش عيب، لكنه بيكسر الخط.»\nوأمسك يدك من الرسغ، لا من الأصابع، وأعاد كتابة الحرف ببطء، خطوةً خطوة. في المرة الرابعة، اشتعل الحرف شعلةً صغيرة زرقاء، ثم انطفأ.\n«جمرة» قال. «أول تعويذة يتعلّمها كل طالب هنا، لأنها أرخص تعويذة وأصدقها. مش هتقتل حد، وهتولّع في إيدك لو استعجلت. اتعلّمها النهاردة، وهاتستخدمها بكرة.»\nثم رفع صوته للقاعة: «بكرة، كل واحد فيكم هيقف قصاد الدمية، ويقول جمرة واحدة. اللي يحترق، هيتعالج. اللي يحرق الدمية، هياخد درجة.»",
+  choices: [{ t: "تعلّم «جمرة»", to: "a1_05", fx: g => { learn("jamra"); addXp(20); } }]
+};
+
+STORY.a1_05 = {
+  act: 1, chap: "الفصل الأول · الرواق", title: "ثلاثة أروقة", art: "courtyard",
+  text: "بعد الدرس، وقفت في الساحة وحولك ثلاثون طالبًا يتوزّعون بسرعةٍ كأنهم يعرفون الطريق من قبل.\nالفتاة التي كانت في آخر الصف — شعرها الأسود مضفور على كتفها، وفي أذنها قلم فضي — جاءت ووقفت أمامك:\n«إنت اللي كتب الحرف بإيد مرتعشة؟» قالتها بلا خبث، كأنها تسأل عن الطقس. «أنا نور. عبد الله. من إسكندرية. نصيحة: متختارش الرواق اللي الناس شايفينه أحسن، اختار اللي انت شايفه أحسن.»\nوخلفها ولدٌ ضخم الجثة، هادئ، يحمل في يده قطعة نحاس يقلّبها كأنها شيء ثمين: «سيف» قال فقط، ثم ابتسم ابتسامة واسعة وبطيئة.\nثلاثة أبواب مفتوحة، وفوق كل باب كلمة.",
+  choices: [
+    { t: "رواق النقش", sub: "+١ هجوم · تتعلم «صدى» · الكتابة على الهواء والمعدن", to: "a1_05b", fx: g => { joinHall("naqsh"); } },
+    { t: "رواق النَّفَس", sub: "+٧ نفَس · تتعلم «جدار» · الصوت والتنفّس", to: "a1_05b", fx: g => { joinHall("nafas"); } },
+    { t: "رواق الصنعة", sub: "+١٠ صحة، +١ دفاع · تتعلم «نقش النحاس» · الفوانيس والأقفال", to: "a1_05b", fx: g => { joinHall("sanaa"); } }
+  ]
+};
+
+STORY.a1_05b = {
+  act: 1, chap: "الفصل الأول · الرواق", title: "أهلك الجدد", art: "courtyard",
+  text: "دخلتَ من الباب الذي اخترته، وخرجتَ منه بعد ساعة وأنت تعرف شيئًا واحدًا مؤكّدًا: أنك لا تعرف شيئًا.\nفي العشاء، جلس نور على يمينك وسيف على يسارك، وأمامك صحنٌ فيه أرزٌ ولحمٌ ورائحة زعفران قوية.\n«الامتحان الحقيقي مش بكرة» قال سيف بصوت منخفض، وهو يأكل ببطء شديد كأنه يفكّر في كل لقمة. «الامتحان الحقيقي في آخر السنة، لما يقولوا لك: سمّي حاجة ما تعرفهاش. وقتها تعرف إنت اتعلمت ولا اتعلّمتش.»\nنور رفعت حاجبها: «إنت بتفلسف وإنت بتاكل؟»\n«أنا بفلسف عشان باكل.»\nضحكت. أنت أيضًا.\nوفي آخر القاعة، عند الباب الصغير المؤدّي إلى المطبخ، وقفت امرأةٌ بدينة بثوب أحمر ومنشفة على كتفها، تنظر إليكم جميعًا كأنها تعدّكم.",
+  choices: [{ t: "اذهب إلى المرأة", to: "a1_06", fx: g => { quest("q_bell"); flag("met_nour"); flag("met_seif"); addXp(15); } }]
+};
+
+STORY.a1_06 = {
+  act: 1, chap: "الفصل الأول · الدكان", title: "أم هانم", art: "courtyard",
+  text: "«أنا أم هانم» قالت، قبل أن تسأل. «المطبخ، والدكان، وكل حاجة بتتاكل أو بتتباع في المكان ده. وإنت الجديد اللي جاي من غير رسالة.»\nتوقّفت. «الرسالة بتوصل لكل واحد قبل ما ييجي بأسبوع. إنت وحدك اللي وصلت من غيرها. يعني يا إما حدّ نسيك، يا إما حدّ عارف إنك هتيجي من نفسك.»\nثم قرّبت وجهها وقالت بصوت أخفض: «واحدة تانية، وده بيني وبينك: الجرس اللي فوق البرج سكت امبارح بالليل. سكت خالص. مش اتكسر، ولا اتشال. سكت. وأنا سمعت حاجة على السطوح قبلها بساعة، وقلت لنفسي ما تكلّميش.»\n«قالت لنفسك إيه؟»\n«قلت لنفسي: ما تتكلّميش.» ثم وضعت في يدك قطعة حلوى. «اتفضّل. دي على حسابي، لأنك هتحتاجها.»",
+  choices: [
+    { t: "«وأنا هعمل إيه في الجرس؟»", to: "a1_06b", fx: g => { addXp(8); } },
+    { t: "اشترِ بعض الأدوات قبل أي شيء", to: "shop", fx: g => { addXp(5); } },
+    { t: "«مين اللي يقدر يدخل البرج؟»", to: "a1_06b", fx: g => { addXp(12); flag("asked_tower"); } }
+  ]
+};
+
+STORY.a1_06b = {
+  act: 1, chap: "الفصل الأول · الدكان", title: "ما رأته أم هانم", art: "cellar",
+  text: "«البرج مفتوح» قالت أم هانم. «بس اللي بيدخله بالليل، بيخرج ونسي حاجة. مرة واحدة خرج واحد ناسي اسم أمه. وأنا مش بهزّر.»\nجفّفت يدها في منشفتها وقالت:\n«اللي شفته على السطوح كان بحجم طفل، بيمشي على الأربع، ومش بيلبس حاجة، ولونه زي الرماد. وقف جنب الجرس، وحطّ إيده عليه، والجرس سكت. مش اتكسر. سكت. زي اللي اتشال منه صوته بالملقاط.»\nنظرت إليك نظرة طويلة: «إنت لسه جديد. اللي في البرج مش شغلك. سيبها للمدرّسين.»\nثم أضافت، وهي ترجع إلى المطبخ: «بس لو رحت، خد معاك حدّ يعرف يصرخ.»",
+  choices: [
+    { t: "اذهب إلى البرج وحدك الآن", sub: "قبل أن يفكّر أحد في منعك", to: "a1_07", fx: g => { addXp(10); } },
+    { t: "خذ نور وسيف معك", sub: "الأصدقاء الجدد قد يكونون مفيدين", to: "a1_07b", fx: g => { addXp(12); flag("took_friends"); } }
+  ]
+};
+
+STORY.a1_07b = {
+  act: 1, chap: "الفصل الأول · البرج", title: "ثلاثة على السلّم", art: "cellar",
+  text: "نور رفضت أولًا، ثم جاءت. سيف لم يقل شيئًا، ومشى خلفك.\nالسلّم الحجري يلتفّ حول نفسه، وكل عشر درجات توجد فتحةٌ صغيرة يدخل منها هواء بارد فيه رائحة رماد.\n«لو في حاجة فوق، هتسمعنا» همست نور.\n«لو في حاجة فوق، هي عارفة إننا جايين من أول درجة» قال سيف.\nفي آخر السلّم، بابٌ حديدي مفتوح، وبرجٌ في وسطه جرسٌ نحاسي ضخم، وحبلُه معلّق في الهواء بلا أن يتأرجح.\nالجرس ساكت. لكن الهواء حوله كان يهتزّ، كأن صوتًا يُصرخ داخله ولا يجد طريقًا للخروج.\nوعلى الحافة، شيءٌ بحجم طفل، من رماد، بلا وجه، ينظر إليكم.",
+  choices: [
+    { t: "«جمرة»", sub: "ابدأ القتال بتعويذتك الأولى", fight: "hush", win: "a1_08", lose: "a1_07c" }
+  ]
+};
+
+STORY.a1_07 = {
+  act: 1, chap: "الفصل الأول · البرج", title: "الجرس الصامت", art: "cellar",
+  text: "صعدتَ السلّم وحدك.\nفي نصف الطريق، توقّفتَ لتسمع: لا شيء. لا صوت ريح، ولا صوت خطواتك، كأن السلّم نفسه يخاف أن يُسمَع.\nالجرس في أعلى البرج كان ساكنًا، لكن الهواء حوله يهتزّ اهتزازًا خفيفًا متصلًا، كأن صوتًا محبوسًا داخله يضرب على النحاس من الداخل.\nوعلى الحافة، شيءٌ بحجم طفل، مصنوع من رماد، بلا وجه. لم يتحرّك حين رأيته. فقط فتح ذراعيه، كأنه يعانقك من بعيد.\nفي جيبك، المفتاح النحاسي صار باردًا جدًا، كأنه يحذّرك.\nعرفت في تلك اللحظة أنك لن تستطيع أن تشرح لأحد ما سيحدث بعد قليل.",
+  choices: [
+    { t: "قل «جمرة» وابدأ", fight: "hush", win: "a1_08", lose: "a1_07c" }
+  ]
+};
+
+STORY.a1_07c = {
+  act: 1, chap: "الفصل الأول · البرج", title: "على أرضية البرج", art: "cellar",
+  text: "سقطتَ على الحجر، والضوء في عينيك صار دائرة صغيرة.\nالشيء الرمادي وقف فوقك، ولم يلمسك. فقط أمال رأسه الأملس، كأنه يقرأ شيئًا في وجهك، ثم انسحب إلى الظلّ واختفى.\nوجدك فرّاج بعد ساعة، وهو يحمل فانوسه ويرفعك من كتفك بيدٍ أقوى مما تبدو.\n«قلت لك،» قال بهدوء، «الشاطر بيتعب أكتر.» ثم أعطاك كوبًا من شيء ساخن، وأضاف: «بس اللي بيرجع تاني، هو اللي بيوصل. الباقيين بيسيبوا المدرسة ويرجعوا بلدهم ويقولوا إنها كانت حلم.»",
+  choices: [{ t: "عُد إلى غرفتك وارقد", to: "a1_08", fx: g => { g.hp = g.maxHp; g.br = g.maxBr; addXp(10); flag("lost_hush"); } }]
+};
+
+STORY.a1_08 = {
+  act: 1, chap: "الفصل الأول · السرداب", title: "باب في السرداب", art: "cellar",
+  text: "في الصباح، نزلتَ إلى القبو تحت المطبخ، تبحث عن مكانٍ تهدأ فيه.\nالممرّ الطويل ينتهي ببابٍ خشبي قديم، لا مقبض له، وفي وسطه ثقبٌ صغير بشكل مفتاح.\nجرّبتَ المفتاح النحاسي. لم يدخل. الثقب أصغر، أو المفتاح أكبر، أو الاثنان لا يخصّان بعضهما.\nعلى الباب، محفورٌ بخطٍّ قديم: «ما لا تعرف اسمه، لا تفتحه.»\nوحين اقتربتَ، سمعتَ من الخلف صوتًا خافتًا جدًا: ليس كلامًا، لكن شيئًا يشبه نَفَس شخصٍ نائم في غرفة مجاورة.\n«إنت سمعت حاجة؟» جاء صوت فرّاج من آخر الممرّ، كأنه يعرف مسبقًا أنك ستسمع.\n«سمعت نَفَس.»\n«ده مش نَفَس» قال. «ده اسم. اسم واحد كبير، بيتنفّس. ومحدّش فتح الباب ده من تلاتين سنة.»",
+  choices: [
+    { t: "«إيه اللي ورا الباب؟»", to: "a1_08b", fx: g => { quest("q_door"); addXp(12); } },
+    { t: "«وإنت عارف إيه عنه؟»", to: "a1_08b", fx: g => { quest("q_door"); addXp(14); flag("pressed_farrag"); } }
+  ]
+};
+
+STORY.a1_08b = {
+  act: 1, chap: "الفصل الأول · السرداب", title: "تلاثون سنة", art: "cellar",
+  text: "فرّاج وضع الفانوس على الأرض وجلس على درجة، كأنه كان ينتظر هذه المحادثة من زمان.\n«أنا كنت هنا سنة الحريقة. سنة ١٤٩٦ بالميلادي، لو عايز تحسب. كان في طالب اسمه كامل، من السنة الرابعة، شاطر لدرجة إن المدرّسين كانوا بيبصّوا له وهو بيمشي. عنده أخت صغيرة مريضة، اسمها...»\nتوقّف. «الاسم مش مهم.»\n«إيه اللي حصل؟»\n«حاول يسمّي الشمس.»\nسكت طويلًا. «الاسم الكبير مش زي الأسماء الصغيرة. لو غلطت فيه، مش بترجع. الحريقة خدت الجناح الشرقي كله، وخدت معاها اسمه. من يومها وهو ماشي في الدنيا من غير اسم، ومحدّش يقدر يسمّيه، ومحدّش يقدر يفتكره.»\nرفع رأسه: «والباب ده، اللي وراه هو اللي فضل منه.»",
+  choices: [{ t: "اسكت، وفكّر في كلامه", to: "a2_01", fx: g => { addXp(25); flag("heard_story"); quest("q_truth"); } }]
+};
+
+/* ================= الفصل الثاني ================= */
+
+STORY.a2_01 = {
+  act: 2, chap: "الفصل الثاني · أسماء مسروقة", title: "درس النَّفَس", art: "klass",
+  text: "الأستاذة وداد تقف في وسط القاعة، ولا تجلس أبدًا.\n«كل واحد فيكم بيتكلّم من زوره» قالت. «وده سبب إن تعاويذكم بتتعبكم. الكلمة مش بتطلع من الحلق، الكلمة بتطلع من مكان تحت الضلوع، والحلق مجرد باب.»\nجعلتكم تقفون وتقولون «آ» عشرين مرة، ثم صفّقت مرة واحدة فقط، وقالت: «اللي حاسس إن صوته جه من صدره، يقعد. اللي حاسس إنه جه من حلقه، يفضل واقف.»\nبقيتَ واقفًا مع ثلاثة آخرين. نور جلست. سيف جلس ونظر إليك نظرة اعتذار.\n«إنت» قالت وداد، وأشارت إليك. «قول اسمك من صدرك، مرة واحدة، ولا ترفع صوتك.»\nقلته. القاعة كلها سمعته.",
+  choices: [
+    { t: "«أنا مش فاهم إزاي.»", to: "a2_01b", fx: g => { addXp(12); } },
+    { t: "أعد الاسم مرة ثانية، أعمق", to: "a2_01b", fx: g => { addXp(14); flag("deep_name"); } }
+  ]
+};
+
+STORY.a2_01b = {
+  act: 2, chap: "الفصل الثاني · أسماء مسروقة", title: "الصوت الذي يكسر", art: "klass",
+  text: "وداد مشت بين الصفوف وقالت، وصوتها لم يرتفع أبدًا:\n«في السنة اللي فاتت، طالب دخل القبو لوحده. لما خرج، كان بيتكلّم بصوت واطي، ولحد دلوقتي بيتكلّم بصوت واطي. قالوا إنه خاف. أنا بقول إن حدّ خد منه حتة من صوته، وهو مش عارف يطلبها تاني.»\nثم وقفت أمامك: «هعلّمك حاجة النهاردة مش في الكتاب. لو حسّيت إن كلمتك مش طالعة، متحاولش تعصرها. اسكت. الصمت مش غياب الكلام، الصمت وقفة. واللي يعرف يقف، يعرف يكمل.»\n«حِجاب» قالت، ورسمت بيدها في الهواء دائرة صغيرة اشتعلت بلون الفيروز. «الحجاب مش جدار. الحجاب اسم مستور، بيتّلف حواليك، وبيمتص أول ضربة. لو الضربة أكبر منه، بيروح، وبترجع تتعلمه من الأول.»",
+  choices: [{ t: "تعلّم «حِجاب» و«نَفَس عميق»", to: "a2_02", fx: g => { learn("hijab"); learn("nafas"); addXp(30); } }]
+};
+
+STORY.a2_02 = {
+  act: 2, chap: "الفصل الثاني · الورشة", title: "عبده الصايغ", art: "workshop",
+  text: "الورشة في آخر الساحة، بابها مفتوح دائمًا ولا يدخلها أحد بلا سبب.\nفي وسطها رجلٌ عريض، أصلع، بلحية رمادية، على ذراعيه آثار حروق قديمة كثيرة، كأن النار عضّته مرات وتركته.\n«عبده» قال، ولم يرفع رأسه من الفانوس الذي بين يديه. «إنت الجديد. سمعت عنك.»\n«سمعت إيه؟»\n«سمعت إنك سألت أسئلة كتير في يوم واحد. الأسئلة الكتير في يوم واحد معناها واحد من اتنين: يا إنت عايز تفهم، يا إنت عايز تخبّي.»\nرفع رأسه أخيرًا. «أنا مش هسألك أنهي واحد فيهم. لكن الورشة بتعرف.»\nثم مدّ لك مطرقة صغيرة: «اضرب على النحاس ده مرة واحدة. لو حسّيت بالطنين في ضهرك، يبقى إيدك مناسبة للصنعة.»",
+  choices: [
+    { t: "اضرب المطرقة بكل قوتك", to: "a2_02b", fx: g => { addXp(12); flag("hammer_hard"); } },
+    { t: "اضرب ضربة صغيرة، واسمع الصوت", to: "a2_02b", fx: g => { addXp(18); flag("hammer_listen"); } }
+  ]
+};
+
+STORY.a2_02b = {
+  act: 2, chap: "الفصل الثاني · الورشة", title: "النحاس يسمع", art: "workshop",
+  text: "الطنين ملأ الورشة وخرج من الباب إلى الساحة، وبقي في أذنك دقيقة كاملة.\nعبده أخذ المطرقة من يدك وأعادها إلى مكانها، ثم قال:\n«النحاس بيسمع. ده السبب إننا بنعمل منه الفوانيس. الفانوس مش بيت القنديل، الفانوس ودن القنديل. لو حاجة غلط حصلت في المكان، النحاس بيتشقّق قبل ما حدّ يحسّ.»\nثم أشار إلى رفٍّ في آخر الورشة، عليه فانوس مكسور من جهة واحدة، شقٌّ طويل كأن أحدًا ضربه بسكين.\n«ده فانوس البوابة. اتشقّ قبل الجرس الصامت بيومين. وأنا محتاج قطعة نحاس من السوق عشان أصلّحه، وأنا مش بخروج من الورشة.»\nنظر إليك نظرة طويلة: «السوق مش زي المدرسة. هناك الأسماء بتتسرق من غير ما حدّ ياخد باله.»",
+  choices: [
+    { t: "«هجيبها.»", to: "a2_03", fx: g => { quest("q_market"); addXp(15); learn("naqsh"); } },
+    { t: "«ليه مش بتخرج؟»", to: "a2_02c", fx: g => { addXp(12); } }
+  ]
+};
+
+STORY.a2_02c = {
+  act: 2, chap: "الفصل الثاني · الورشة", title: "لماذا لا يخرج", art: "workshop",
+  text: "عبده صمت طويلًا، ثم قلب الفانوس المكسور بين يديه.\n«أنا كنت في الجناح الشرقي سنة الحريقة.»\nتوقّف. «كنت بشتغل هناك. ولما النار اشتغلت، أنا جريت. مش جريت أنقذ حدّ، جريت أنقذ نفسي. واللي جري ينقذ نفسه، بيفضل شايف نفسه وهو بيجري، طول عمره.»\nنظر إلى الباب المفتوح على الساحة: «مش بخروج لأني بستحقش أخرج. بس الورشة محتاجة حدّ يقعد فيها، وأنا بقالي تلاتين سنة بقعد.»\nثم مدّ يده وأخذ بيدك: «لو رحت السوق، خد سيف معاك. الولد ده مش بيتكلّم كتير، بس بيشوف.»",
+  choices: [{ t: "اذهب إلى سوق النحاسين", to: "a2_03", fx: g => { quest("q_market"); addXp(18); learn("naqsh"); flag("abdo_story"); } }]
+};
+
+STORY.a2_03 = {
+  act: 2, chap: "الفصل الثاني · السوق", title: "سوق النحاسين", art: "market",
+  text: "البوابة الخلفية للمدرسة تفتح على درجٍ ينزل إلى السوق، وليس على زقاق.\nالسوق في الليل مختلف: صفوفٌ من الصواني النحاسية المعلّقة على الحبال، وفوانيس بكل حجم، وبخار شاي، ورائحة نحاس وزيت.\nسيف يمشي بجانبك ويقلّب في جيبه قطعة النحاس التي كان يحملها منذ أول يوم.\n«إحنا محتاجين قطعة مشغولة» قال. «والراجل اللي بيبيع النحاس المشغول هو آخر دكان على الشمال، وده راجل مش بيبيع لحدّ غريب.»\nثم توقّف فجأة وأمسك ذراعك: «بصّ. الدكان اللي جنبه.»\nالرجل الواقف أمامه يحرّك شفتيه ولا يخرج صوت، ويشير إلى الصواني بيده، والناس تمرّ من أمامه ولا تراه.",
+  choices: [
+    { t: "اقترب من الرجل الصامت", to: "a2_03b", fx: g => { addXp(14); } },
+    { t: "اذهب مباشرة إلى دكان النحاس المشغول", to: "a2_03c", fx: g => { addXp(10); } }
+  ]
+};
+
+STORY.a2_03b = {
+  act: 2, chap: "الفصل الثاني · السوق", title: "الرجل الذي لا صوت له", art: "market",
+  text: "الرجل في الأربعين، له شارب كثيف وقميص نظيف، ويشير إلى صينيةٍ فيها أقداح، ويحرّك شفتيه بلا صوت.\nحين اقتربتَ، توقّف عن الكلام، ونظر إليك، ثم أشار إلى حلقه، ثم إلى السماء، ثم كتب على الغبار على طاولته بإصبعه:\n«اسمي.»\nثم مسحها وكتب: «نسيته.»\nسيف وقف بجانبك وسكت. ثم قال بهدوء: «ده حصل له زي الجرس.»\nالرجل نظر إليه، وأومأ برأسه مرتين، ثم أخرج من تحت الطاولة قطعة نحاس مشغولة، ووضعها في يدك، وأشار إلى المدرسة، وأشار إلى حلقه، ثم أغلق كفّه.",
+  choices: [{ t: "خُذ النحاس، واعدْه بشيء", to: "a2_04", fx: g => { addItem("nahas", 1); addXp(24); flag("promised_silent"); quest("q_nour"); } }]
+};
+
+STORY.a2_03c = {
+  act: 2, chap: "الفصل الثاني · السوق", title: "دكان النحاس", art: "market",
+  text: "صاحب الدكان رجل نحيل بعينٍ واحدة، ورفض أن ينظر إلى النحاس الذي أخرجته.\n«مش من هنا» قال. «ده نحاس مدرسة. أنا مش ببيع لمدرسة.»\n«ليه؟»\n«لأن آخر مرّة جالي واحد من عندكم، خد منّي قطعة، وقال لي: هجيب فلوسها بكرة. وبكرة ده بقاله تلاتين سنة.»\nسيف تقدّم ووضع قطعة النحاس التي كان يحملها على الطاولة: «خد دي.»\nالرجل نظر إليها طويلًا، ثم رفع رأسه إلى سيف: «إنت منين؟»\n«أسوان.»\n«النوبة؟»\n«أيوة.»\nالرجل أخذ القطعة، وأعطاه قطعة أخرى مكانها، وقال: «خد. النوبي بيعرف قيمة النحاس من غير ما يتكلّم.»",
+  choices: [{ t: "اشكره وارجع", to: "a2_04", fx: g => { addItem("nahas", 1); addXp(18); flag("seif_gift"); quest("q_nour"); } }]
+};
+</script>
+<script>
+/* ============================================================
+   قنديل — القصة: الفصل الثاني (ب) والفصل الثالث والنهايات
+   ============================================================ */
+Object.assign(STORY, {
+
+a2_04: {
+  act: 2, chap: "الفصل الثاني · المبارزة", title: "حُسام بن شاكر", art: "courtyard",
+  text: "في الساحة، وقف حُسام في وسط دائرة من الطلبة، وذراعاه مضمومتان.\n«الجديد» قال بصوت عالٍ يكفي أن يسمعه الجميع. «سمعت إنك دخلت البرج لوحدك، وإنك رجعت. ده يا إما شجاعة يا إما غباء، وأنا بحبّ أعرف الفرق.»\nنور همست في أذنك: «متقبلش. ده بيعمل كده مع كل واحد جديد، عشان يسجّل اسمه في دفتر المدرّسين.»\n«ولو قبلت؟»\n«لو قبلت، هتتعلّم حاجة. بس هتتعلّمها قدام الكل.»\nحُسام رفع يده، ورسم في الهواء حرفًا أزرق لامعًا: «مبارزة واحدة. لحدّ أول سقوط. مش هتأذيك، أنا مش من النوع ده.»\nفي يده اليسرى، لمع خاتم عائلي قديم.",
+  choices: [
+    { t: "اقبل المبارزة", sub: "أمام الجميع، أو لا تكن هنا أصلًا", fight: "hosam", win: "a2_04b", lose: "a2_04c", fx: g => { quest("q_duel"); } },
+    { t: "«أنا مش محتاج أثبت حاجة لحدّ.»", sub: "الانسحاب أيضًا اختيار", to: "a2_04d", fx: g => { addXp(14); flag("refused_duel"); } }
+  ]
+},
+
+a2_04b: {
+  act: 2, chap: "الفصل الثاني · المبارزة", title: "أول سقوط", art: "courtyard",
+  text: "سقط حُسام على ظهره، والساحة سكتت سكوتًا لم تعرفه من قبل.\nقام ببطء، ونفض الغبار عن عباءته، ونظر إليك نظرة لم تفهمها: فيها غضب، وفيها شيء آخر.\n«مين علّمك تكتب الحرف قبل ما تقوله؟»\n«حدّ ما تعرفهوش.»\nسكت، ثم قال بصوت منخفض لن يسمعه غيره: «أنا أبويا كان ناظر المدرسة قبل المديرة سُهير. وقبل ما يمشي، قال لي: متخليش حدّ يعرف إنك مش أقوى واحد في القاعة. النهاردة عرفوا.»\nثم رفع صوته: «مبارزة حسنة.» ومشى.\nفي يده، لمع الخاتم مرة أخيرة، وانطفأ.",
+  choices: [{ t: "شاهدته يمشي", to: "a2_05", fx: g => { addXp(40); g.gold += 25; flag("beat_hosam"); } }]
+},
+
+a2_04c: {
+  act: 2, chap: "الفصل الثاني · المبارزة", title: "على الحجر", art: "courtyard",
+  text: "سقطتَ، والساحة أطلقت ضحكة قصيرة ثم صمتت.\nحُسام مدّ يده وسحبك من ذراعك حتى وقفت.\n«إنت بتكتب أسرع منك بتفكّر» قال بهدوء، لا ساخرًا. «ده مش عيب، ده أسلوب. بس الأسلوب ده بيخسر قدام واحد بيفكّر أبطأ.»\nثم أضاف، وهو يبتعد: «تعالى لي تاني بعد شهر. وقتها ابقى قابلني.»\nنور جاءت بجانبك: «مش مهم. اللي يقع في الساحة، بيقوم من الساحة. اللي يقع لوحده في البرج، بيقوم على نقالة.»",
+  choices: [{ t: "قف، واذهب إلى الأرشيف", to: "a2_05", fx: g => { addXp(22); flag("lost_hosam"); } }]
+},
+
+a2_04d: {
+  act: 2, chap: "الفصل الثاني · المبارزة", title: "لا", art: "courtyard",
+  text: "قلتَ «لا» بهدوء، ثم استدرت ومشيت.\nالساحة انتظرت الضحك، ولم يأت. لأن أحدًا لم يضحك على من رفض، وشيئًا في طريقة رفضك جعل الضحك يبدو غباءً.\nحُسام بقي واقفًا في وسط الدائرة، وخاتمه يلمع، ثم قال لنفسه أكثر مما قال لك: «غريب.»\nفي المساء، وجدتَ في جيبك ورقة صغيرة مطويّة، بخط مستقيم أنيق: «الأرشيف، الساعة الثالثة بعد منتصف الليل. الباب اللي عليه قفل نحاسي. خد معاك حدّ.» ولا توقيع، إلا رسم خاتم صغير في الأسفل.",
+  choices: [{ t: "اذهب إلى الأرشيف", to: "a2_05", fx: g => { addXp(26); flag("hosam_note"); } }]
+},
+
+a2_05: {
+  act: 2, chap: "الفصل الثاني · الأرشيف", title: "سجلّات لا تُقرأ", art: "klass",
+  text: "الأرشيف غرفةٌ طويلة تحت الأرض، رفوفها من الأرض إلى السقف، وفيها رائحة ورق قديم وحبر جافّ.\nالشيخ داوود يجلس على كرسيٍّ في آخرها، ورفع رأسه قبل أن تدخل.\n«إنت اللي بيسأل» قال، بصوت جافّ. «الناس هنا بتسأل عن التعاويذ. إنت بتسأل عن حاجة تانية. أنا شفت شفتيك بتتحرّك من غير صوت، وده معناه إنك بتسأل نفسك.»\nثم أشار إلى رفٍّ في أقصى الغرفة، عليه صندوق خشبي مقفول بشريط نحاسي: «اللي بتدور عليه في الصندوق ده. وأنا مش هفتحه لك، لأني مش عايز أعرف إنك فتحته.»\nوقام، وترك الغرفة، وترك المفتاح على الكرسي.",
+  choices: [
+    { t: "افتح الصندوق", to: "a2_05b", fx: g => { addXp(20); flag("opened_box"); } },
+    { t: "«ليه سيبت المفتاح؟» — اتبعه", to: "a2_05c", fx: g => { addXp(22); flag("followed_dawood"); } }
+  ]
+},
+
+a2_05b: {
+  act: 2, chap: "الفصل الثاني · الأرشيف", title: "تقرير الحريقة", art: "klass",
+  text: "في الصندوق ملفٌّ واحد، مكتوب عليه بخط قديم: «حادثة الجناح الشرقي. ١٤٩٦.»\nقرأتَ بسرعة، ثم ببطء، ثم أعدتَ القراءة مرّة ثالثة.\nالتقرير يقول إن الطالب «كامل بن عابد» حاول تسمية الشمس لشفاء أخته، وإن النار خرجت من يده، وإن الجناح الشرقي احترق ومعه سبعة طلبة ومدرّسان.\nوفي آخر صفحة، بخطٍّ مختلف، أضيف سطرٌ واحد بلا توقيع:\n«وقد اتُّفق مع الطالب على محو اسمه من السجلّات ومن الذاكرة، حقنًا للفتنة، وحفظًا لسمعة المدرسة. الأخت نُقلت إلى بيت بعيد. لا يُذكر الأمر لأحد.»\nتحت السطر، ختم المدرسة.\nعرفت في تلك اللحظة أن ما قاله فرّاج كان نصف الحقيقة، وأن النصف الآخر أسوأ.",
+  choices: [{ t: "أغلق الصندوق وأعد المفتاح", to: "a2_06", fx: g => { addXp(30); flag("knows_truth"); quest("q_truth"); learn("rih"); } }]
+},
+
+a2_05c: {
+  act: 2, chap: "الفصل الثاني · الأرشيف", title: "الشيخ الذي يقرأ الشفاه", art: "klass",
+  text: "لحقته في الممرّ، وناديته. لم يتوقّف.\n«أنا مش عايز أعرف إنك فتحته» قال وهو يمشي، «لكن لو فتحته، هتقول لي حاجة واحدة: هل الختم اللي في آخر الورقة ختم المدرسة ولا ختم تاني؟»\nرجعتَ وقرأتَ. الختم كان للمدرسة، لكن تحته ختمًا أصغر، شبه ممسوح: ختم الناظر شاكر، والد حُسام.\nعدتَ إليه: «ختم الناظر شاكر.»\nتوقّف الشيخ داوود، وأطبق عينيه. «أنا كتبت التقرير ده بيدي. والناظر شاكر هو اللي أضاف آخر صفحة. وأنا وافقت، لأني كنت خايف. من يومها وأنا بقعد في الغرفة دي مع الورق، لأن الورق مش بيسألني أسئلة.»\nثم نظر إليك: «لو هتعمل حاجة بالحقيقة دي، فخد بالك: حُسام مش أبوه. وده هيفرق كتير.»",
+  choices: [{ t: "أشكره وأمضي", to: "a2_06", fx: g => { addXp(34); flag("knows_truth"); flag("knows_shaker"); quest("q_truth"); learn("rih"); } }]
+},
+
+a2_06: {
+  act: 2, chap: "الفصل الثاني · نور", title: "نور تنسى", art: "cellar",
+  text: "في الصباح، لم تجد نور في الدرس.\nوجدتها في القبو، جالسة على الأرض، وظهرها إلى الجدار، وأمامها ورقة كتبت عليها اسمًا مرّات كثيرة بخطّ يرتجف.\n«نور؟»\nرفعت رأسها. عيناها كانتا حمراوين، لكنها لم تكن تبكي.\n«عندي أخ» قالت. «اسمه...»\nتوقّفت. نظرت إلى الورقة. نظرت إليك. ثم قالت ببطء، كأنها تسمع الكلمة لأول مرة: «أنا عارفة إن عندي أخ. عارفة إنه بيلعب كرة، وعارفة إن صوته عالي. بس اسمه... مش موجود. زي ما يكون في مكان في دماغي اتشال منه حاجة، والباقي زي ما هو.»\nعلى الأرض حولها: رمادٌ ناعم، كأن أحدًا مرّ من هنا.",
+  choices: [
+    { t: "«هتجيبيه.» — امسك يدها", to: "a2_06b", fx: g => { addXp(24); flag("promised_nour"); } },
+    { t: "«إمتى حصل ده؟»", to: "a2_06b", fx: g => { addXp(20); flag("promised_nour"); } }
+  ]
+},
+
+a2_06b: {
+  act: 2, chap: "الفصل الثاني · نور", title: "الصمت الذي يمشي", art: "cellar",
+  text: "نور مسحت عينيها بظهر يدها وقالت بصوت ثابت مفاجئ:\n«كان في حاجة في القبو امبارح بالليل. أنا نزلت أجيب ورق من المخزن، وحسّيت إن الهوا بقى تقيل، وبعدين شفت حاجة واقفة في آخر الممر، طويلة، لابسة حاجة سودا. مبصّتش لي. بصّت للورق اللي في إيدي.»\n«الورق؟»\n«كان فيه اسم أخويا، كتبته في رسالة.»\nسكتت. «هو مش بياخد الناس. هو بياخد الأسماء من الحاجات المكتوبة.»\nثم قامت ووقفت أمامك: «أنا مش عايزة أعرف اسمه من حدّ. أنا عايزاه يرجع. تقدر تساعدني ولا لأ؟»\nفي جيبك، المفتاح النحاسي بدأ يدفأ من جديد.",
+  choices: [
+    { t: "«أقدر.» — اذهب إلى القبو الليلة", fight: "shadow", win: "a2_07", lose: "a2_06c",
+      fx: g => { quest("q_nour"); learn("kasr"); addXp(20); } }
+  ]
+},
+
+a2_06c: {
+  act: 2, chap: "الفصل الثاني · نور", title: "الرماد", art: "cellar",
+  text: "الشيء الطويل مرّ من أمامك، ولم يضربك. فقط أخذ الورقة من يدك، وقرأها، ثم تفتّتت في يده كأنها لم تكن.\nنور صرخت، ثم سكتت، ثم جلست على الأرض.\nجاء فرّاج بعد قليل، وحملها معك إلى الأعلى.\n«الظلّ ده مش بيقتل» قال وهو يمشي. «ده بياخد. واللي بياخد، لو ما رجّعتش اللي خده في يومين، اللي اتاخد بيضيع خلاص.»\nنظر إليك: «عندك يومين. تعال لي بكرة، وهعلّمك حاجة تخصّك.»",
+  choices: [{ t: "«هيرجع.»", to: "a2_07b", fx: g => { addXp(16); quest("q_nour"); } }]
+},
+
+a2_07b: {
+  act: 2, chap: "الفصل الثاني · نور", title: "درس فرّاج", art: "cellar",
+  text: "في الفجر، في القبو، علّمك فرّاج شيئًا لم تسمعه في قاعة.\n«الصمت مش سكوت. الصمت حاجة متمسكة في مكانها. لو عايز تكسرها، متزقّطش. قول كلمة واحدة عالية، وخد نفسك في نفس اللحظة اللي بتقولها.»\nجرّبتَ. في المرة الخامسة، حسّيت بشيء يتفتّت في صدرك كقشرة بيضة.\n«كسر الصمت» قال. «ودي آخر حاجة هعلّمها لك. الباقي هتتعلمه لوحدك، وده اللي بيفضل.»\nثم أشار إلى الممرّ: «الظلّ لسه هنا. بيمشي في نفس الممر كل ليلة، وفي نفس الوقت. خد نفسك، وروح.»",
+  choices: [{ t: "اذهب إلى الممرّ", fight: "shadow", win: "a2_07", lose: "a2_06c", fx: g => { learn("kasr"); addXp(18); } }]
+},
+
+a2_07: {
+  act: 2, chap: "الفصل الثاني · الاسم", title: "اسم أخيها", art: "cellar",
+  text: "الظلّ تفتّت، وخرج من وسطه شيء صغير لامع، مثل قصاصة ورق تحملها الريح.\nأمسكتَها. كانت خفيفة كأنها لا شيء، وعليها حرفان.\nصعدتَ إلى نور، ووضعتَها في يدها، ولم تقرأها بصوت عالٍ. تركتها تقرأها.\nقرأت. مرّة. ثم مرّة ثانية بصوت مسموع.\n«ياسين.»\nقالتها كأنها تفتح بابًا مغلقًا من سنين. ثم قالتها مرة أخرى، وبكت هذه المرة.\nثم رفعت رأسها، وقالت شيئًا لن تنساه: «أنا كنت فاكرة إن اللي بيتسرق هو الحاجة. لأ. اللي بيتسرق هو إنت.»\nوفي تلك اللحظة، في آخر القبو، تحرّك الباب الخشبي الذي بلا مقبض، بمقدار إصبع، ثم عاد وسكت.",
+  choices: [{ t: "انظر إلى الباب", to: "a2_08", fx: g => { addXp(45); flag("nour_restored"); done("q_nour"); g.gold += 40; } }]
+},
+
+a2_08: {
+  act: 2, chap: "الفصل الثاني · البئر", title: "حاجب البئر", art: "cellar",
+  text: "الباب فُتح.\nخلفه ممرٌّ ينزل، جدرانه من حجر قديم، وعلى الحجر كتابةٌ كثيفة، أسماءٌ آلاف، بعضها مضاء وبعضها محفور بعمق كأن أحدًا حاول محوها بيده.\nفي نهاية الممرّ، عند فتحةٍ مستديرة، قامةٌ حجرية ضخمة. وجهها قناعٌ نحاسي فيه أوجه صغيرة كثيرة، وفي يدها مفتاح حديدي بحجم باب.\nتحرّكت حين اقتربتَ، وصدَر منها صوتٌ كأنه حجرٌ يُسحَب على حجر:\n«اسمك.»\nقلته.\n«اسمك مش في السجلّ.»\nثم أمالت رأسها: «يعني إنت مش من هنا. ولو مش من هنا، مش هتعدّي.»",
+  choices: [
+    { t: "قاوم", sub: "الحاجب لا يفهم إلا القوة", fight: "warden", win: "a2_09", lose: "a2_08b" },
+    { t: "«أنا مش جاي أعدّي. أنا جاي أعرف.»", sub: "جرّب الكلام قبل الضرب", to: "a2_08c", fx: g => { addXp(18); } }
+  ]
+},
+
+a2_08b: {
+  act: 2, chap: "الفصل الثاني · البئر", title: "الحجر لا يعتذر", art: "cellar",
+  text: "دفعك الحاجب بذراعه فطارت بك المسافة كلها إلى أول الممرّ، وسقطتَ على ظهرك، وسمعتَ صوت شيء يتشقّق. كان ضلعك، أو كان كبرياءك.\nالحاجب لم يتبعك. عاد إلى مكانه، ووقف، وأصبح حجرًا مرة أخرى.\nجاء سيف بعد ساعة، وحملك على كتفه، ولم يقل شيئًا حتى أخرجك من القبو. ثم قال:\n«الحجر مش بيغلبه حدّ بالضرب. الحجر بيغلبه اللي بيعرف اسمه.»\n«وإيه اسمه؟»\n«مش عارف. بس اللي يعرف اسمه، يقوله. واللي ما يعرفش، يجيب حدّ يعرف.»",
+  choices: [{ t: "عُد للتفكير", to: "a2_09", fx: g => { g.hp = g.maxHp; g.br = g.maxBr; addXp(18); flag("warden_tip"); } }]
+},
+
+a2_08c: {
+  act: 2, chap: "الفصل الثاني · البئر", title: "ما يعرفه الحجر", art: "cellar",
+  text: "قلتَ: «أنا مش جاي أعدّي. أنا جاي أعرف.»\nالحاجب سكت سكوتًا طويلًا، حتى ظننتَ أنه لم يفهم.\nثم قال: «أنا واقف هنا من قبل ما المدرسة تتبني. البئر مش بتاعتكم. إحنا اللي بنينا حواليها.»\n«مين بناها؟»\n«اللي بيسمّي.» ثم رفع المفتاح الحديدي وأشار إلى الفتحة: «اللي تحت ده مش ماء. ده مكان الأسماء اللي اتشالت. كل اسم اتشال من الدنيا، بيمشي في الممرّ ده، وبيقع تحت.»\n«وفي حاجة بتقف عند الفتحة؟»\n«في حاجة بتشرب.»\nثم أمال القناع: «إنت مش من هنا، واسمك مش في السجلّ، وده يخلّيني عايز أعرف مين اللي بعتك. جاوبني صح، وأنا أعدّيك.»",
+  choices: [
+    { t: "«محدش بعتني. المفتاح وصلني.»", to: "a2_09", fx: g => { addXp(40); flag("warden_pass"); } },
+    { t: "«اللي بعتني هو اللي إنت بتحرس منه.»", to: "a2_09", fx: g => { addXp(50); flag("warden_pass"); flag("warden_hint"); } }
+  ]
+},
+
+a2_09: {
+  act: 2, chap: "الفصل الثاني · النزول", title: "قبل أن تنزل", art: "well",
+  text: "وقفتَ على حافة الفتحة، والهواء الصاعد منها بارد وله رائحة ورق محروق.\nتحت، في العمق، شيء يلمع بضوءٍ فيروزي باهت، ويتحرّك ببطء، كأنه بحر من حروف.\nنور وسيف وقفا خلفك.\n«إحنا جايين معاك» قالت نور.\n«لأ» قال سيف، ثم توقّف: «يعني... أنا جاي معاك. بس هي لأ.»\n«ليه؟»\n«لأنها لو نزلت، هتنسى تاني. الظلّ خد منها مرة، وبيعرف ريحتها.»\nنور نظرت إليه، ثم إليك، ثم قالت: «طيب. أنا هستنى فوق. بس لو طلعت من غير حاجة، هضربك.»\nوسيف أخرج من جيبه قطعة النحاس، ووضعها في يدك: «خد. النحاس بيسمع. لو اتوهت تحت، اتكلّم فيه، وأنا هسمع.»",
+  choices: [{ t: "انزل", to: "a3_01", fx: g => { addXp(40); flag("seif_companion"); g.maxHp += 6; g.hp = g.maxHp; } }]
+},
+
+/* ================= الفصل الثالث ================= */
+
+a3_01: {
+  act: 3, chap: "الفصل الثالث · البئر", title: "بئر الأسماء", art: "well",
+  text: "نزلتَ، ونزلتَ، ونزلتَ.\nالسلّم الحجري ينتهي في قاعةٍ مستديرة واسعة، سقفها بعيد كأنها تحت السماء لا تحت الأرض. في وسطها هاوية، وحولها جسرٌ حجري ضيّق يعبر إلى الجهة الأخرى.\nوفي الهواء، آلاف الحروف تسبح ببطء كأنها في ماء، تضيء وتخبو، وبعضها يمرّ قريبًا من وجهك فيدقّ قلبك بلا سبب.\nعلى الجسر، ثلاثة أقواس حجرية، وفوق كل قوسٍ كلمة:\n«ما تعرفه» — «ما تخاف منه» — «ما تحمله».\nوصوتٌ من الجهة الأخرى، هادئ، لا يأتي من فم:\n«واحد فقط يعبر. الثلاثة كلها تعبر، أو لا شيء.»",
+  choices: [
+    { t: "اعبر قوس «ما تعرفه»", to: "a3_01b", fx: g => { addXp(25); } },
+    { t: "اعبر قوس «ما تخاف منه»", to: "a3_01c", fx: g => { addXp(25); } },
+    { t: "اعبر قوس «ما تحمله»", to: "a3_01d", fx: g => { addXp(25); } }
+  ]
+},
+
+a3_01b: {
+  act: 3, chap: "الفصل الثالث · البئر", title: "ما تعرفه", art: "well",
+  text: "عبرتَ القوس الأول، فانطفأ كل شيء.\nلا ضوء، لا صوت، لا إحساس بالأرض. فقط أنت، وفكرة واحدة: أنك لا تعرف شيئًا.\nثم بدأت الأسماء تمرّ: اسم أمك، اسم الزقاق، اسم المدرسة، اسم نور، اسم سيف. كلها تمرّ وتذهب، وكل واحدة تترك مكانها فراغًا صغيرًا.\nعرفت أنه امتحان. وأن الجواب ليس أن تتشبّث، بل أن تعرف ما الذي يستحقّ أن تحمله معك.\nقلتَ اسمًا واحدًا فقط، بصوت واضح، في العتمة.\nالضوء رجع، والقوس الثاني أمامك، وأنت تعرف الآن أنك فقدت شيئًا صغيرًا، وأنك اخترت.",
+  choices: [{ t: "أكمل", to: "a3_02", fx: g => { addXp(40); g.maxBr += 3; g.br = g.maxBr; } }]
+},
+
+a3_01c: {
+  act: 3, chap: "الفصل الثالث · البئر", title: "ما تخاف منه", art: "well",
+  text: "عبرتَ القوس الثاني، فوقف أمامك الشيء الذي تخاف منه.\nلم يكن وحشًا. كان أنت، واقفًا في زقاق القنديل، والدنيا تمشي من حولك ولا أحد يعرف اسمك، ولا أحد يسأل.\n«ده كل اللي بتخاف منه؟» سأل الشيء بصوتك.\n«أيوة.»\n«يبقى سهل.»\n«لأ. مش سهل. بس مش هيوقفني.»\nالشيء نظر إليك طويلًا، ثم ابتسم ابتسامة تعرفها، ثم انسحب كأنه لم يكن.\nعبرتَ، ويداك ترتجفان، وظهرك مستقيم.",
+  choices: [{ t: "أكمل", to: "a3_02", fx: g => { addXp(45); g.maxHp += 6; g.hp = g.maxHp; } }]
+},
+
+a3_01d: {
+  act: 3, chap: "الفصل الثالث · البئر", title: "ما تحمله", art: "well",
+  text: "عبرتَ القوس الثالث، فثقل ظهرك ثقلًا مفاجئًا، كأن أحدًا رمى على كتفيك حجرًا.\nرأيتَ ما تحمله: وعدًا لنور، وكلمة قلتها لسيف ولم تفِ بها بعد، وخوفًا قديمًا لم تعترف به، ورغبة في أن يراك أحدٌ أفضل مما أنت.\nكل شيء ثقيل، وكل شيء لك.\n«مش هينفع تعبر بكل ده» قال الصوت من الجهة الأخرى.\n«أعرف.»\n«فهات حاجة منهم.»\n«لأ.»\nالصوت سكت. ثم قال، وفي نبرته شيء لم تسمعه قبل ذلك: «غريب. الناس بتسيب أسهل حاجة.»\nوعبرتَ، وظهرك منحنٍ قليلًا، ولم تسقط.",
+  choices: [{ t: "أكمل", to: "a3_02", fx: g => { addXp(50); g.atk += 1; g.def += 1; } }]
+},
+
+a3_02: {
+  act: 3, chap: "الفصل الثالث · القاعة", title: "قاعة الصدى", art: "chamber",
+  text: "في الجهة الأخرى، قاعةٌ واسعة، وفي وسطها مبخرةٌ نحاسية ضخمة، وفيها لهبٌ أسود لا يضيء شيئًا، بل يبتلع الضوء من حوله.\nوحوله، على الجدران، صورٌ محفورة في الحجر: طالبٌ يرفع يده، ونارٌ تخرج منها، وجناحٌ يحترق، وسبعة أسماء تُحفَر على حجر ثم تُمسَح.\nوفي آخر القاعة، رجلٌ واقف بظهره إليك، رداؤه يتفتّت من أطرافه إلى رماد، وكل قطعة رماد تسقط منه تتحوّل حرفًا يطير ثم يختفي.\n«وصلت أسرع من اللي قبلك» قال بلا أن يستدير. «اللي قبلك وصلوا بعد ما فقدوا حاجة. إنت لسه معاك كل حاجة.»\nثم استدار. لم يكن له وجه، فقط عينان باهتتان في عتمة.\n«أنا عارف إنهم قالوا لك إيه عني. عايز تسمع مني؟»",
+  choices: [
+    { t: "«اتكلّم.»", to: "a3_02b", fx: g => { addXp(30); } },
+    { t: "«مش محتاج أسمع.» — ارفع يدك", to: "a3_03", fx: g => { addXp(25); flag("refused_story"); } }
+  ]
+},
+
+a3_02b: {
+  act: 3, chap: "الفصل الثالث · القاعة", title: "حكاية كامل", art: "chamber",
+  text: "«اسمي كان كامل بن عابد» قال. «وأنا كنت أحسن واحد في سنّي، وده مش فخر، ده كان حقيقة زي طولي.»\n«أختي كانت بتموت، والدكاترة قالوا مفيش أمل. أنا قريت في كتاب قديم إن الاسم الكبير لو اتقال صح، بيقدر يرجّع حاجة من الموت. أنا ما كنتش عايز أحرق حاجة. أنا كنت عايز أرجّع أختي.»\nتوقّف. «الاسم طلع أكبر مني. النار خدت الجناح، وخدت سبعة من أصحابي، وخدت اسمي. وأنا اللي خدت العقاب.»\n«المدرّسين اجتمعوا، وقعدوا معايا، وقالوا لي: إحنا هنشيل اسمك من كل حاجة، عشان محدّش يفتكر اللي حصل، عشان المدرسة تفضل شغّالة. وأنا وافقت.»\nثم اقترب خطوة: «وأختي؟ أختي عاشت. وبقت من اللي وافقوا.»",
+  choices: [
+    { t: "«يعني إنت عايز تنتقم.»", to: "a3_03", fx: g => { addXp(30); flag("knows_full"); } },
+    { t: "«وإيه اللي عايزه دلوقتي؟»", to: "a3_02c", fx: g => { addXp(34); flag("knows_full"); } }
+  ]
+},
+
+a3_02c: {
+  act: 3, chap: "الفصل الثالث · القاعة", title: "ما يريده", art: "chamber",
+  text: "«عايز أطفي القنديل الأم» قال ببساطة.\n«ده هيقتل ناس.»\n«لأ. ده هيرجّع الأسماء اللي اتشالت. كل اسم اتشال من الدنيا، بيرجع للمكان اللي اتشال منه. اللي اتشال منه اسمه هيفتكره. اللي اتشال منه اسم حدّ، هيفتكر حدّ.»\n«والباقي؟»\n«إيه الباقي؟»\n«الناس اللي مش متشالة أسماؤهم. اللي عايشين عادي.»\nسكت طويلًا. ثم قال، وصوته لأول مرة فيه شيء غير الثقة: «القنديل الأم فيه اسم كل حاجة. لو انطفى، الأسماء بتفضل في مكانها، بس بتسيب بعضها. الحي هيفضل حي، بس ممكن ينسى اسمه.»\n«يعني إنت عارف إن ده هيحصل.»\n«أنا عارف إن ده الثمن. وأنا دافع تلاتين سنة من عمري عشانه.»\nثم رفع يده: «وإنت؟ إنت عايز تدفع إيه؟»",
+  choices: [
+    { t: "«مش هسمح لك.»", to: "a3_03", fx: g => { addXp(30); } },
+    { t: "«لو في طريق تالت، أنا مستعد أدوّر عليه.»", to: "a3_03", fx: g => { addXp(40); flag("third_way_open"); } }
+  ]
+},
+
+a3_03: {
+  act: 3, chap: "الفصل الثالث · الاختيار", title: "قبل الضربة الأولى", art: "chamber",
+  text: "الرماد حوله بدأ يدور ببطء، واللهب الأسود في المبخرة كبر كأنه استنشق شيئًا.\n«أنا مش عايز أضربك» قال. «إنت أول واحد يوصل هنا واسمه مش مكتوب. ده معناه إنك ممكن تبقى زيي، أو أحسن مني. اختار.»\nمدّ يده، وفي راحتها شيء صغير لامع: قصاصة ورق عليها حرفان.\n«ده اسمي. أنا شلته من كل حاجة، إلا من حتة واحدة، عشان أقدر أفتكره. لو خدته، تقدر تسمّيني، وأنا أرجع كامل بن عابد، وأقعد في السجن باقي عمري، والقنديل يفضل شغّال.»\n«ولو ما خدتوش؟»\n«يبقى هضربك، وأنا مش هخسر حاجة.»\nثم أضاف بهدوء: «أو تسمّي الصمت نفسه. لكن ده مش في كتاب، وده ممكن يقتلك، ومحدّش جرّبه.»",
+  choices: [
+    { t: "خُذ الاسم، واعدْه إليه", sub: "الطريق الأول: الاسم يُعاد", to: "a3_04", fx: g => { flag("choice_restore"); addXp(40); } },
+    { t: "«لأ. المدرسة مش هتدفع تمن غلطتها بالكلام.»", sub: "الطريق الثاني: الاسم يُحفظ", to: "a3_04", fx: g => { flag("choice_keep"); addXp(30); } },
+    { t: "«هسمّي الصمت.»", sub: "الطريق الثالث، لو معاك ما يكفي", to: "a3_03b", fx: g => { flag("choice_name"); addXp(45); }, req: g => g.flags.nour_restored && g.spells.includes("kasr") }
+  ]
+},
+
+a3_03b: {
+  act: 3, chap: "الفصل الثالث · الاختيار", title: "الاسم الذي لم يُجرَّب", art: "chamber",
+  text: "«هسمّي الصمت.»\nالرماد توقّف في الهواء.\n«إنت مش فاهم اللي بتقوله.»\n«فاهم. الصمت مش عدوّ. الصمت حاجة من غير اسم، عشان كده بتاخد أسماء غيرها. لو ادّيتها اسم، بتقف.»\nسكت طويلًا، ثم ضحك ضحكة قصيرة بلا فم: «أنا كنت في سنّك، وأنا كنت أذكى منك. وعمري ما فكّرت في كده.»\nثم رفع يده، واللهب الأسود في المبخرة اشتعل حتى السقف.\n«طيب. جرّب. بس لازم تعدّي مني الأول. أنا مش هوقفك عشان أمنعك. أنا هوقفك عشان أتأكد إنك تستحق.»",
+  choices: [{ t: "استعدّ", to: "a3_04", fx: g => { addXp(20); learn("kalam"); } }]
+},
+
+a3_04: {
+  act: 3, chap: "الفصل الثالث · المعركة", title: "اللاسامي", art: "chamber",
+  text: "الهواء في القاعة صار ثقيلًا، والحروف التي كانت تسبح بدأت تسقط على الأرض واحدة واحدة، كأنها ماتت.\n«آخر كلمة» قال. «قولها صح، أو متقولهاش.»\nوفتح ذراعيه، وخرج منهما كل شيء: الرماد، والصمت، والأسماء التي أخذها من كل من مرّ من هنا.\nعلى الجسر فوق، سيف يصرخ شيئًا لا تسمعه. في جيبك، قطعة النحاس تطنّ.\nأنت وحدك في القاعة، ومعك كل ما تعلّمته.",
+  choices: [{ t: "قاتل", fight: "lasami", win: "a3_05", lose: "a3_04b" }]
+},
+
+a3_04b: {
+  act: 3, chap: "الفصل الثالث · المعركة", title: "لا شيء يعود كما كان", art: "chamber",
+  text: "سقطتَ، واللهب الأسود اقترب منك كأنه يستنشق اسمك.\nثم توقّف.\n«لأ» قال اللاسامي. «إنت مش هتموت هنا. إنت هتخرج، وهتفضل عايش، وهتفتكر كل حاجة، وهتفضل عارف إنك كنت قريب.»\nثم انسحب إلى العتمة، والقاعة أظلمت.\nخرجتَ من البئر بمساعدة سيف، وحملوك إلى الأعلى. وفي الصباح، كان القنديل الأم ما زال مشتعلًا، والمدرسة ما زالت واقفة، واللاسامي ما زال تحت.\nلكنك لم تكن قد انتهيت. المدرسة أعطتك فرصة أخرى، وأعطتك اسمًا في السجلّ هذه المرة.",
+  choices: [{ t: "عُد إلى القاعة", fight: "lasami", win: "a3_05", lose: "a3_04b", fx: g => { g.hp = g.maxHp; g.br = g.maxBr; addItem("khayt", 1); addXp(30); } }]
+},
+
+a3_05: {
+  act: 3, chap: "الفصل الثالث · النهاية", title: "ما بعد الضربة الأخيرة", art: "chamber",
+  text: "سقط اللاسامي على ركبتيه، والرماد حوله توقّف عن الدوران.\nلم يكن هناك دم، ولا صرخة. فقط رجل عجوز في رداءٍ ممزّق، يتنفّس بصعوبة، وعلى وجهه شيء ظهر أخيرًا: وجه.\n«إنت...» قال، وصوته صار صوت إنسان. «إنت سمّيتني؟»\nنظر إلى يديه كأنه يراهما لأول مرة.\nفي الأعلى، على الجسر، وقفت المديرة سُهير بثوبها الأسود، وعيناها البيضاوان تبحثان عن شيء تعرف مكانه.\n«كامل» قالت. «أنا آسفة.»\nولأول مرة منذ ثلاثين سنة، قال اسمها.",
+  choices: [{ t: "اختر ما ستحمله", to: "end" }]
+}
+
+});
+</script>
+<script>
+/* ============================================================
+   قنديل — المحرّك (١): الحالة، الصوت، الكلام، الواجهة
+   ============================================================ */
+const SAVE_KEY = "qandeel_save_v1";
+let g = null, C = null, CUR = "title", BUSY = false;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const AR = n => Number(n || 0).toLocaleString("ar-EG", { useGrouping: false });
+const rnd = (a, b) => Math.random() * (b - a) + a;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/* ---------------- الحالة ---------------- */
+function newGame(name, originId) {
+  g = {
+    v: 1, name: name || "يوسف", origin: originId, hall: null,
+    level: 1, xp: 0, xpNext: 60,
+    hp: 48, maxHp: 48, br: 22, maxBr: 22, atk: 6, def: 2,
+    gold: 15, spells: ["jamra"], items: { sharab: 1, halwa: 1 },
+    flags: {}, quests: {}, animals: {}, node: "a1_01", ended: false,
+    day: 1, time: 17 * 60 + 20, kills: 0, deaths: 0,
+    startedAt: Date.now(), play: 0
+  };
+  const o = ORIGINS.find(x => x.id === originId);
+  if (o) o.apply(g);
+  return g;
+}
+function saveGame() {
+  if (!g) return;
+  try { g.play = Math.round((Date.now() - g.startedAt) / 60000); localStorage.setItem(SAVE_KEY, JSON.stringify(g)); } catch (e) {}
+}
+function loadGame() {
+  try { const s = localStorage.getItem(SAVE_KEY); if (!s) return false; const d = JSON.parse(s); if (!d || !d.node) return false; g = d; g.flags = g.flags || {}; g.quests = g.quests || {}; g.items = g.items || {}; g.animals = g.animals || {}; g.spells = g.spells || ["jamra"]; return true; } catch (e) { return false; }
+}
+function wipeSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+/* ---------------- مساعدات القصة ---------------- */
+function flag(k, v = true) { g.flags[k] = v; }
+function has(k) { return !!g.flags[k]; }
+function addXp(n) {
+  g.xp += n;
+  let ups = 0;
+  while (g.xp >= g.xpNext) { g.xp -= g.xpNext; g.level++; ups++;
+    g.maxHp += 9; g.maxBr += 3; g.atk += 1; if (g.level % 2 === 0) g.def += 1;
+    g.xpNext = Math.round(g.xpNext * 1.32 + 20);
+  }
+  g.hp = g.maxHp; g.br = g.maxBr;
+  if (ups) { Snd.sfx("level"); setTimeout(() => levelModal(ups), 420); }
+  syncHud(); saveGame();
+}
+function addGold(n) { g.gold = Math.max(0, g.gold + n); syncHud(); saveGame(); }
+function addItem(id, n = 1) {
+  g.items[id] = (g.items[id] || 0) + n;
+  if (ITEMS[id] && ITEMS[id].equip) { const e = ITEMS[id].equip; if (e.atk) g.atk += e.atk; if (e.def) g.def += e.def; delete g.items[id]; }
+  syncHud(); saveGame();
+}
+function takeItem(id, n = 1) { if (!g.items[id]) return false; g.items[id] -= n; if (g.items[id] <= 0) delete g.items[id]; saveGame(); return true; }
+function learn(id) { if (!g.spells.includes(id)) { g.spells.push(id); toast("تعلّمت تعويذة: «" + SPELLS[id].n + "»", "teal"); Snd.sfx("learn"); } saveGame(); }
+function quest(id) { if (!g.quests[id]) { g.quests[id] = "open"; toast("مهمة جديدة: " + QUESTS[id].t, "gold"); Snd.sfx("page"); } saveGame(); }
+function done(id) { if (g.quests[id] !== "done") { g.quests[id] = "done"; toast("أُنجزت: " + QUESTS[id].t, "teal"); Snd.sfx("win"); } saveGame(); }
+function joinHall(id) {
+  const hl = HALLS.find(x => x.id === id); if (!hl) return;
+  g.hall = id; hl.apply(g); learn(hl.spell);
+  toast("صرت من " + hl.n, "gold"); Snd.sfx("win"); saveGame();
+}
+
+/* ---------------- الوقت ---------------- */
+const TINT = { dawn: "sepia(.15) saturate(1.05) brightness(1.02)", day: "saturate(1.06) brightness(1.06)", dusk: "sepia(.22) saturate(1.12) brightness(.94) hue-rotate(-8deg)", night: "saturate(.82) brightness(.72) hue-rotate(6deg)" };
+function todKey(m) {
+  const h = Math.floor(m / 60) % 24;
+  if (h >= 5 && h < 7) return "dawn";
+  if (h >= 7 && h < 16) return "day";
+  if (h >= 16 && h < 19) return "dusk";
+  return "night";
+}
+function todName(m) {
+  const h = Math.floor(m / 60) % 24;
+  if (h >= 4 && h < 6) return "الفجر";
+  if (h >= 6 && h < 11) return "الصباح";
+  if (h >= 11 && h < 15) return "الظهر";
+  if (h >= 15 && h < 18) return "العصر";
+  if (h >= 18 && h < 20) return "المغرب";
+  if (h >= 20 && h < 23) return "العشاء";
+  return "الليل";
+}
+function advance(hours) {
+  g.time += hours * 60;
+  while (g.time >= 1440) { g.time -= 1440; g.day++; }
+  applyTint(); syncHud();
+}
+function setTime(h) { g.time = h * 60; applyTint(); }
+function applyTint() {
+  const k = todKey(g.time);
+  document.body.dataset.tod = k;
+  const imgs = $$("#bgWrap img");
+  imgs.forEach(i => { i.style.filter = TINT[k]; });
+  document.documentElement.style.setProperty("--tod", k);
+  const chip = $("#todChip");
+  if (chip) chip.textContent = todName(g.time) + " · يوم " + AR(g.day);
+}
+
+/* ---------------- الصوت ---------------- */
+const Snd = {
+  ctx: null, master: null, on: true, amb: null, ambGain: null,
+  init() {
+    if (this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try { this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = 0.6; this.master.connect(this.ctx.destination); } catch (e) {}
+  },
+  resume() { if (this.ctx && this.ctx.state === "suspended") this.ctx.resume(); },
+  tone(o) {
+    if (!this.on || !this.ctx) return;
+    const t0 = this.ctx.currentTime + (o.delay || 0);
+    const osc = this.ctx.createOscillator(), gn = this.ctx.createGain();
+    osc.type = o.type || "sine"; osc.frequency.setValueAtTime(o.f || 440, t0);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.to), t0 + (o.d || .2));
+    gn.gain.setValueAtTime(0.0001, t0);
+    gn.gain.exponentialRampToValueAtTime(Math.max(0.001, o.g || .12), t0 + 0.012);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t0 + (o.d || .2));
+    osc.connect(gn); gn.connect(this.master); osc.start(t0); osc.stop(t0 + (o.d || .2) + .03);
+  },
+  noise(o) {
+    if (!this.on || !this.ctx) return;
+    const dur = o.d || .25, sr = this.ctx.sampleRate, buf = this.ctx.createBuffer(1, sr * dur, sr), dt = buf.getChannelData(0);
+    for (let i = 0; i < dt.length; i++) dt[i] = (Math.random() * 2 - 1) * (1 - i / dt.length);
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const f = this.ctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = o.f || 900; f.Q.value = o.q || 1.2;
+    const gn = this.ctx.createGain(); gn.gain.value = o.g || .12;
+    src.connect(f); f.connect(gn); gn.connect(this.master); src.start();
+  },
+  sfx(n) {
+    this.init(); this.resume(); if (!this.on) return;
+    switch (n) {
+      case "tap": this.tone({ f: 520, to: 420, d: .07, type: "triangle", g: .07 }); break;
+      case "page": this.noise({ d: .22, f: 1600, g: .07 }); break;
+      case "cast": this.tone({ f: 320, to: 900, d: .26, type: "sawtooth", g: .09 }); this.noise({ d: .3, f: 1200, g: .08 }); break;
+      case "fire": this.noise({ d: .45, f: 700, g: .16, q: .7 }); this.tone({ f: 180, to: 60, d: .4, type: "sawtooth", g: .1 }); break;
+      case "light": [660, 880, 1320].forEach((f, i) => this.tone({ f, d: .3, type: "sine", g: .08, delay: i * .07 })); break;
+      case "heal": [523, 659, 784].forEach((f, i) => this.tone({ f, d: .35, type: "sine", g: .07, delay: i * .08 })); break;
+      case "hit": this.noise({ d: .16, f: 400, g: .2, q: .8 }); this.tone({ f: 140, to: 70, d: .18, type: "square", g: .08 }); break;
+      case "hurt": this.noise({ d: .3, f: 260, g: .22, q: .6 }); this.tone({ f: 110, to: 55, d: .3, type: "sawtooth", g: .1 }); break;
+      case "silence": this.tone({ f: 900, to: 120, d: .5, type: "sine", g: .1 }); break;
+      case "win": [523, 659, 784, 1047].forEach((f, i) => this.tone({ f, d: .5, type: "triangle", g: .09, delay: i * .1 })); break;
+      case "lose": [392, 330, 262].forEach((f, i) => this.tone({ f, d: .6, type: "sine", g: .09, delay: i * .14 })); break;
+      case "level": [523, 784, 1047, 1319].forEach((f, i) => this.tone({ f, d: .6, type: "sine", g: .1, delay: i * .09 })); break;
+      case "coin": this.tone({ f: 1320, d: .1, type: "square", g: .06 }); this.tone({ f: 1760, d: .14, type: "square", g: .05, delay: .07 }); break;
+      case "learn": [440, 660, 990].forEach((f, i) => this.tone({ f, d: .4, type: "sine", g: .08, delay: i * .06 })); break;
+      case "wrong": this.tone({ f: 200, to: 150, d: .2, type: "square", g: .07 }); break;
+    }
+  },
+  ambient(on) {
+    this.init(); if (!this.ctx) return;
+    if (!on) { if (this.ambGain) { this.ambGain.gain.linearRampToValueAtTime(0.0001, this.ctx.currentTime + 1.2); } return; }
+    if (this.amb) { if (this.ambGain) this.ambGain.gain.linearRampToValueAtTime(0.035, this.ctx.currentTime + 2); return; }
+    const gn = this.ctx.createGain(); gn.gain.value = 0.0001; gn.connect(this.master);
+    const f = this.ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 700;
+    const o1 = this.ctx.createOscillator(), o2 = this.ctx.createOscillator();
+    o1.type = "sine"; o1.frequency.value = 110; o2.type = "sine"; o2.frequency.value = 164.8;
+    const lfo = this.ctx.createOscillator(), lg = this.ctx.createGain();
+    lfo.frequency.value = 0.07; lg.gain.value = 0.02; lfo.connect(lg); lg.connect(gn.gain);
+    o1.connect(f); o2.connect(f); f.connect(gn); o1.start(); o2.start(); lfo.start();
+    this.amb = [o1, o2, lfo]; this.ambGain = gn;
+    gn.gain.linearRampToValueAtTime(0.035, this.ctx.currentTime + 3);
+  }
+};
+
+/* ---------------- الكلام ---------------- */
+const VOICE_PROFILES = {
+  narrator: { p: 0.98, r: 0.98, v: 1, vi: 0 },
+  hero:     { p: 1.00, r: 1.00, v: 1, vi: 1 },
+  nour:     { p: 1.18, r: 1.05, v: 1, vi: 2 },
+  seif:     { p: 0.88, r: 0.92, v: 1, vi: 3 },
+  hosam:    { p: 1.02, r: 1.02, v: 1, vi: 4 },
+  hilal:    { p: 1.20, r: 1.10, v: 1, vi: 5 },
+  hamed:    { p: 0.95, r: 0.94, v: 1, vi: 6 },
+  widad:    { p: 1.12, r: 0.97, v: 1, vi: 7 },
+  abdo:     { p: 0.85, r: 0.90, v: 1, vi: 8 },
+  hanem:    { p: 1.06, r: 1.00, v: 1, vi: 9 },
+  farrag:   { p: 0.84, r: 0.88, v: 1, vi: 10 },
+  salma:    { p: 1.10, r: 1.02, v: 1, vi: 11 },
+  souheir:  { p: 0.92, r: 0.90, v: 1, vi: 12 },
+  dawood:   { p: 0.90, r: 0.92, v: 1, vi: 13 },
+  lasami:   { p: 0.82, r: 0.86, v: 1, vi: 14 }
+};
+const NAME_KEYS = [["نور", "nour"], ["سيف", "seif"], ["حُسام", "hosam"], ["حسام", "hosam"], ["هلال", "hilal"],
+  ["حامد", "hamed"], ["وداد", "widad"], ["عبده", "abdo"], ["أم هانم", "hanem"], ["فرّاج", "farrag"],
+  ["سلمى", "salma"], ["سُهير", "souheir"], ["داوود", "dawood"], ["اللاسامي", "lasami"]];
+
+const TTS = {
+  on: true, rate: 1, voices: [], ar: [], ok: false, note: "", q: [], busy: false, cur: null,
+  refresh() {
+    if (!("speechSynthesis" in window)) { this.ok = false; this.note = "جهازك لا يدعم قراءة النص بصوت."; return; }
+    try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; }
+    this.ar = this.voices.filter(v => /^ar\b|^ar-/i.test(v.lang || ""));
+    this.ok = this.ar.length > 0;
+    if (!this.ok) this.note = this.voices.length ? "لا يوجد صوت عربي مثبّت على هذا الجهاز. ثبّت صوتًا عربيًا من إعدادات النظام ليعمل الراوي." : "لا توجد أصوات مثبّتة على هذا الجهاز. النص مكتوب كاملًا، ويمكنك تشغيل صوت عربي من إعدادات الهاتف.";
+  },
+  profileFor(text) {
+    for (const [name, key] of NAME_KEYS) { if (text.indexOf(name) >= 0) return key; }
+    return "narrator";
+  },
+  pick(prof) {
+    if (!this.ar.length) return null;
+    return this.ar[prof.vi % this.ar.length];
+  },
+  chunk(t) {
+    const clean = t.replace(/[«»""]/g, " ").replace(/\s+/g, " ").trim();
+    if (clean.length <= 150) return [clean];
+    const out = []; let rest = clean;
+    while (rest.length > 150) {
+      let cut = rest.lastIndexOf(".", 150); if (cut < 60) cut = rest.lastIndexOf("،", 150);
+      if (cut < 60) cut = rest.indexOf(" ", 150); if (cut < 0) cut = 150;
+      out.push(rest.slice(0, cut + 1)); rest = rest.slice(cut + 1);
+    }
+    if (rest.trim()) out.push(rest.trim());
+    return out;
+  },
+  speak(text, who, done) {
+    if (!this.on || !text) { if (done) done(); return; }
+    this.refresh();
+    if (!this.ok) { showVoiceNote(); if (done) done(); return; }
+    const prof = VOICE_PROFILES[who || this.profileFor(text)] || VOICE_PROFILES.narrator;
+    const parts = this.chunk(text);
+    this.q = parts.map(p => ({ p, prof }));
+    this.drain(done);
+  },
+  drain(done) {
+    if (!this.q.length) { this.busy = false; if (done) done(); return; }
+    const item = this.q.shift();
+    const u = new SpeechSynthesisUtterance(item.p);
+    const v = this.pick(item.prof);
+    if (v) { try { u.voice = v; u.lang = v.lang || "ar-EG"; } catch (e) { u.lang = "ar-EG"; } } else { u.lang = "ar-EG"; }
+    u.pitch = clamp(item.prof.p, 0.6, 1.5);
+    u.rate = clamp(item.prof.r * this.rate, 0.5, 1.6);
+    u.volume = item.prof.v;
+    u.onend = () => setTimeout(() => this.drain(done), 60);
+    u.onerror = () => setTimeout(() => this.drain(done), 60);
+    this.busy = true; this.cur = u;
+    try { window.speechSynthesis.speak(u); } catch (e) { this.busy = false; if (done) done(); }
+  },
+  speakAll(paras) {
+    this.stop();
+    if (!this.on) return;
+    this.refresh();
+    if (!this.ok) { showVoiceNote(); return; }
+    const items = [];
+    paras.forEach(p => {
+      const who = this.profileFor(p.text);
+      const prof = VOICE_PROFILES[who] || VOICE_PROFILES.narrator;
+      this.chunk(p.text).forEach(c => items.push({ p: c, prof, el: p.el }));
+    });
+    this.q = items; this.drain();
+  },
+  stop() { this.q = []; try { window.speechSynthesis.cancel(); } catch (e) {} this.busy = false; }
+};
+if ("speechSynthesis" in window) {
+  TTS.refresh();
+  window.speechSynthesis.onvoiceschanged = () => TTS.refresh();
+}
+</script>
+<script>
+/* ============================================================
+   قنديل — المحرّك (٢): الواجهة، الإعدادات، الحفظ، السجلّات
+   ============================================================ */
+const SET_KEY = "qandeel_settings_v1";
+let SET = { sound: true, voice: true, rate: 1, textSpeed: 1, font: 1, reduce: false, diff: "normal", tutorial: true };
+try { const s = JSON.parse(localStorage.getItem(SET_KEY) || "null"); if (s) SET = Object.assign(SET, s); } catch (e) {}
+function saveSet() { try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) {} applySet(); }
+function applySet() {
+  Snd.on = SET.sound; TTS.on = SET.voice; TTS.rate = SET.rate;
+  document.documentElement.style.setProperty("--fs", SET.font);
+  document.body.classList.toggle("rm", !!SET.reduce);
+  document.body.classList.toggle("big-text", SET.font > 1.06);
+  document.body.style.setProperty("--speed", (SET.textSpeed === 0 ? 0 : SET.textSpeed === 1 ? .5 : 1.1) + "s");
+  const s = $("#btnSound");
+  if (s) s.style.opacity = SET.sound ? 1 : .42;
+  if (!SET.voice) TTS.stop();
+  if (SET.sound) Snd.ambient(true); else Snd.ambient(false);
+}
+const DIFF = {
+  easy: { n: "هيّن", d: "تضرّرك الأعداء أقل، وتكسب خبرة أكثر.", dmg: .72, hp: .85, xp: 1.2 },
+  normal: { n: "عادي", d: "التجربة كما كُتبت.", dmg: 1, hp: 1, xp: 1 },
+  hard: { n: "صعب", d: "الأعداء أقوى، والخبرة أكثر.", dmg: 1.28, hp: 1.15, xp: 1.35 }
+};
+const dif = () => DIFF[SET.diff] || DIFF.normal;
+
+/* ---------------- الحفظ ---------------- */
+const SLOTS = ["auto", "1", "2", "3"];
+function slotKey(s) { return s === "auto" ? SAVE_KEY : "qandeel_slot_" + s; }
+function saveGame() {
+  if (!g) return;
+  g.play = Math.round((Date.now() - g.startedAt) / 60000);
+  g.at = Date.now();
+  try { localStorage.setItem(slotKey(g.slot || "auto"), JSON.stringify(g)); } catch (e) {}
+}
+function readSlot(s) {
+  try { const d = JSON.parse(localStorage.getItem(slotKey(s)) || "null"); return d && d.node ? d : null; } catch (e) { return null; }
+}
+function loadSlot(s) {
+  const d = readSlot(s); if (!d) return false;
+  g = d; g.slot = s; g.flags = g.flags || {}; g.quests = g.quests || {}; g.items = g.items || {};
+  g.animals = g.animals || {}; g.ach = g.ach || {}; g.journal = g.journal || []; g.met = g.met || {};
+  g.spells = g.spells || ["jamra"]; g.startedAt = g.startedAt || Date.now();
+  applyTint(); syncHud(); return true;
+}
+
+/* ---------------- الإنجازات ---------------- */
+const ACHS = [
+  { id: "first_step", n: "أول خطوة", d: "ادخل من باب قنديل.", c: g => !!g.flags.door_true || !!g.flags.door_clever || !!g.flags.door_silent },
+  { id: "hall", n: "بيت جديد", d: "اختر روايتك.", c: g => !!g.hall },
+  { id: "first_blood", n: "أول جمرة", d: "اكسب أول قتال.", c: g => g.kills >= 1 },
+  { id: "bell", n: "الجرس الصامت", d: "اعرف سرّ الجرس.", c: g => !!g.flags.heard_story || g.node && g.node.indexOf("a1_08") === 0 },
+  { id: "friend", n: "اسم أخيها", d: "أعد اسم ياسين إلى نور.", c: g => !!g.flags.nour_restored },
+  { id: "truth", n: "الحقيقة المدفونة", d: "اقرأ تقرير الحريقة.", c: g => !!g.flags.knows_truth },
+  { id: "warden", n: "الحجر يعرف اسمه", d: "اعبر حاجب البئر.", c: g => !!g.flags.warden_pass || g.node && g.node.indexOf("a3") === 0 },
+  { id: "tamer", n: "صديق فتيل", d: "اربح ثقة الفانوس الطائر.", c: g => !!(g.animals.fatil && g.animals.fatil.tamed) },
+  { id: "scholar", n: "تلميذ مجتهد", d: "تعلّم ثماني تعاويذ.", c: g => (g.spells || []).length >= 8 },
+  { id: "rich", n: "جيب مليان", d: "اجمع ٢٠٠ دينار.", c: g => g.gold >= 200 },
+  { id: "level5", n: "طالب السنة الأولى", d: "اصل إلى المستوى الخامس.", c: g => g.level >= 5 },
+  { id: "end", n: "النهاية", d: "أكمل السنة الأولى.", c: g => !!g.ended }
+];
+function checkAch() {
+  if (!g) return;
+  g.ach = g.ach || {};
+  ACHS.forEach(a => { if (!g.ach[a.id] && a.c(g)) { g.ach[a.id] = Date.now(); toast("إنجاز: " + a.n, "gold"); Snd.sfx("coin"); } });
+}
+
+/* ---------------- الواجهة العامة ---------------- */
+function show(id) {
+  CUR = id;
+  $$(".screen").forEach(s => s.classList.toggle("on", s.id === "scr-" + id));
+  const hideBar = ["title", "create", "combat", "end"].includes(id);
+  $("#topbar").classList.toggle("show", !hideBar);
+  const sc = $("#scr-" + id); if (sc) sc.scrollTop = 0;
+  document.body.classList.toggle("in-combat", id === "combat");
+  if (typeof updateInstallBar === "function") updateInstallBar();
+  if (id !== "story") TTS.stop();
+}
+let toastT = [];
+function toast(msg, cls) {
+  const box = $("#toast"); const d = document.createElement("div");
+  d.className = "toast " + (cls || ""); d.textContent = msg;
+  box.appendChild(d);
+  setTimeout(() => { d.classList.add("out"); setTimeout(() => d.remove(), 320); }, 2400);
+  if (box.children.length > 3) box.firstChild.remove();
+}
+function modal(html, cls) {
+  $("#modalCard").innerHTML = html; $("#modal").classList.add("on");
+  if (cls) $("#modalCard").className = "modal-card " + cls;
+  $("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+}
+function closeModal() { $("#modal").classList.remove("on"); $("#modalCard").className = "modal-card"; }
+function levelModal(n) {
+  Snd.sfx("level");
+  modal('<div class="lvlup"><div class="kicker">ارتفع مستواك</div><div class="big gold-text">' + AR(g.level) + '</div>' +
+    '<p style="font-family:var(--ui);font-size:11.5px;color:var(--dim)">صرت أقوى. الصحة والنَّفَس امتلآ.</p>' +
+    '<div class="row-stat"><span>الصحة القصوى</span><b>+' + AR(9 * n) + '</b></div>' +
+    '<div class="row-stat"><span>النَّفَس الأقصى</span><b>+' + AR(3 * n) + '</b></div>' +
+    '<div class="row-stat"><span>الهجوم</span><b>+' + AR(n) + '</b></div>' +
+    '<div style="height:14px"></div><button class="btn primary" onclick="closeModal()">تابع</button></div>');
+}
+function showVoiceNote() {
+  if (sessionStorage.getItem("vn_shown")) return;
+  sessionStorage.setItem("vn_shown", "1");
+  toast(TTS.note || "لا يوجد صوت عربي على هذا الجهاز.", "red");
+}
+function syncHud() {
+  if (!g) return;
+  $("#hudName").textContent = g.name;
+  $("#hudLvl").textContent = "م" + AR(g.level);
+  $("#hudGold").textContent = AR(g.gold);
+  const hpP = clamp(g.hp / g.maxHp * 100, 0, 100), brP = clamp(g.br / g.maxBr * 100, 0, 100);
+  $("#hudHp").style.width = hpP + "%"; $("#hudBr").style.width = brP + "%";
+  $("#hudHpTxt").textContent = AR(Math.max(0, Math.round(g.hp))) + " / " + AR(g.maxHp);
+  $("#hudBrTxt").textContent = AR(Math.max(0, Math.round(g.br))) + " / " + AR(g.maxBr);
+  $("#hudXp").style.width = clamp(g.xp / g.xpNext * 100, 0, 100) + "%";
+  const chip = $("#todChip"); if (chip) chip.textContent = todName(g.time) + " · يوم " + AR(g.day);
+}
+let bgFlip = false;
+function setBg(key) {
+  const src = ART.bg[key] || ART.bg.alley;
+  const a = $("#bgA"), b = $("#bgB");
+  const showing = bgFlip ? a : b, hiding = bgFlip ? b : a;
+  if (showing.dataset.src === src) return;
+  showing.src = src; showing.dataset.src = src;
+  showing.style.filter = TINT[todKey(g ? g.time : 1080)];
+  showing.classList.add("on"); hiding.classList.remove("on");
+  bgFlip = !bgFlip;
+}
+
+/* ---------------- شاشات إضافية ---------------- */
+function mkScreen(id) {
+  let s = $("#scr-" + id);
+  if (!s) { s = document.createElement("section"); s.className = "screen"; s.id = "scr-" + id; $("#screens").appendChild(s); }
+  return s;
+}
+function backBtn() {
+  return '<button class="icon-btn" data-back="hub" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 6l6 6-6 6"/></svg></button>';
+}
+function head(title, kicker) {
+  return '<div class="between" style="margin-bottom:12px">' + backBtn() +
+    '<div style="text-align:center;flex:1"><div class="kicker">' + kicker + '</div><h2 class="gold-text" style="font-size:22px">' + title + '</h2></div><div style="width:30px"></div></div>';
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-back]"); if (b) { Snd.sfx("tap"); show(b.dataset.back); renderHub(); }
+  const sp = e.target.closest("[data-speak]");
+  if (sp) { const p = sp.closest("p"); if (p) { TTS.stop(); TTS.speak(p.dataset.text || p.textContent, p.dataset.who); } }
+});
+
+/* ---------------- الساحة ---------------- */
+function hubLocations() {
+  const L = [];
+  const n = g.node;
+  L.push({ id: "story", n: chapterTitle(n), d: "أكمل الحكاية", art: storyArt(n), next: true, tag: "الحكاية" });
+  if (g.flags.shop_open || g.node !== "a1_01") L.push({ id: "shop", n: "دكان أم هانم", d: "أدوات، ودواء، وحلوى", art: "courtyard" });
+  if (g.spells.length > 0) L.push({ id: "train", n: "ساحة التدريب", d: "قاتل واكسب خبرة", art: "courtyard" });
+  L.push({ id: "bag", n: "الحقيبة", d: "أدواتك وتعاويذك", art: "workshop" });
+  L.push({ id: "quests", n: "دفتر المهام", d: "ما يجب أن يُفعل", art: "klass" });
+  L.push({ id: "codex", n: "دفتر الوجوه", d: "من قابلت، وما تعلّمت", art: "hall" });
+  L.push({ id: "journal", n: "مجرى الحكاية", d: "ما حدث حتى الآن", art: "cellar" });
+  L.push({ id: "sheet", n: "سِجِلّك", d: "مستواك وتعاويذك", art: "courtyard" });
+  return L;
+}
+function chapterTitle(node) {
+  const n = STORY[node]; if (!n) return "الحكاية";
+  return n.title;
+}
+function storyArt(node) {
+  const n = STORY[node]; if (!n) return "alley";
+  return n.art || "alley";
+}
+function renderHub() {
+  if (!g) return;
+  const list = $("#hubList"); if (!list) return;
+  const act = STORY[g.node] ? STORY[g.node].act : 1;
+  $("#hubKicker").textContent = act === 1 ? "الفصل الأول · السنة الأولى" : act === 2 ? "الفصل الثاني · أسماء مسروقة" : "الفصل الثالث · اللاسامي";
+  $("#hubTitle").textContent = "ساحة قنديل";
+  $("#hubSub").textContent = todName(g.time) + " · اليوم " + AR(g.day) + " · " + (g.hall ? HALLS.find(h => h.id === g.hall).n : "قبل اختيار الرواق");
+  setBg(storyArt(g.node));
+  list.innerHTML = "";
+  hubLocations().forEach(l => {
+    const d = document.createElement("div");
+    d.className = "loc" + (l.next ? " next" : "");
+    d.innerHTML = '<div class="l-art"><img src="' + (ART.bg[l.art] || ART.bg.alley) + '" alt=""></div>' +
+      '<div style="flex:1;min-width:0"><div class="l-t">' + l.n + '</div><div class="l-d">' + l.d + '</div></div>' +
+      '<div class="pill ' + (l.next ? "gold" : "") + '">' + (l.next ? "تابع" : "افتح") + '</div>';
+    d.onclick = () => { Snd.sfx("tap"); openLocation(l.id); };
+    list.appendChild(d);
+  });
+  const an = animalHere();
+  if (an) {
+    const d = document.createElement("div");
+    d.className = "loc";
+    d.style.borderColor = "rgba(95,214,200,.4)";
+    d.innerHTML = '<div class="l-art"><img src="' + an.img + '" alt=""></div>' +
+      '<div style="flex:1;min-width:0"><div class="l-t">' + an.n + ' <span class="pill">' + an.t + '</span></div><div class="l-d">' + an.d.slice(0, 74) + '…</div></div>' +
+      '<div class="dot-new"></div>';
+    d.onclick = () => { Snd.sfx("tap"); openAnimal(an); };
+    list.appendChild(d);
+  }
+}
+function openLocation(id) {
+  if (id === "story") return gotoNode(g.node);
+  if (id === "shop") return renderShop(), show("shop");
+  if (id === "bag") return renderBag(), show("bag");
+  if (id === "quests") return renderQuests(), show("quests");
+  if (id === "sheet") return renderSheet(), show("sheet");
+  if (id === "train") return renderTrain(), show("train");
+  if (id === "codex") return renderCodex(), show("codex");
+  if (id === "journal") return renderJournal(), show("journal");
+}
+
+/* ---------------- الحيوانات ---------------- */
+const ANIMALS = [
+  { id: "fatil", n: "فَتيل", t: "فانوس طائر", img: "art/a-fatil.jpg", loc: ["courtyard", "hall"], tod: ["dusk", "night", "dawn"],
+    d: "كائن بحجم قبضة، جناحاه من نحاس رقيق، وفي بطنه شعلة صغيرة لا تطفأ. يتبع الطلبة حين يحبّهم.",
+    acts: [
+      { t: "قدّم لها حلوى", need: g => g.items.halwa > 0, fx: g => { takeItem("halwa"); g.animals.fatil = { tamed: true }; toast("فتيل صارت صديقتك. في القتال، تعيد لك نفَسًا كل جولة.", "teal"); addXp(20); } },
+      { t: "راقبها بصمت", fx: g => { addXp(8); toast("تعلّمت شيئًا من طيرانها: الصمت قبل الحركة.", "teal"); } }
+    ] },
+  { id: "hibr", n: "حِبر", t: "قطّ الحبر", img: "art/a-hibr.jpg", loc: ["klass", "cellar"], tod: ["night", "dusk"],
+    d: "قطّ أسود كأنه ماء حبر، كل خطوة منه تترك حروفًا صغيرة تختفي قبل أن تلمس الأرض.",
+    acts: [
+      { t: "امسح رأسها", fx: g => { if (!g.animals.hibr || !g.animals.hibr.pet) { g.animals.hibr = { pet: true }; addItem("milh", 1); addXp(12); toast("تركت لك حِبر قطة قطعةَ ملحٍ صامت. لا تسأل كيف.", "teal"); } else toast("خرخرت ونامت.", ""); } },
+      { t: "اتبعها", fx: g => { addXp(10); toast("قادتك إلى رفٍّ فيه ورقة قديمة، فيها اسم ممحو.", "gold"); flag("hibr_path"); } }
+    ] },
+  { id: "moth", n: "عُثّ الأسماء", t: "عثّ ليلي", img: "art/a-moth.jpg", loc: ["cellar", "well"], tod: ["night"],
+    d: "عثّة كبيرة، أجنحتها مثل ورق مخطوط ممزّق. تتغذّى على الحروف، وتترك الرماد.",
+    acts: [
+      { t: "اطردها", fx: g => { addXp(14); toast("طارت في الظلّ. الأرض تحتك صارت أنظف.", "teal"); } },
+      { t: "أطعمها حرفًا من اسمك", fx: g => { g.maxBr -= 1; g.atk += 2; addXp(10); toast("أخذت حرفًا، وأعطتك شيئًا: هجومك زاد، ونفَسك نقص.", "red"); } }
+    ] },
+  { id: "sulhufa", n: "سلحفاة النقش", t: "سلحفاة المدرسة", img: "art/a-tortoise.jpg", loc: ["courtyard", "hall"], tod: ["day", "dawn"],
+    d: "سلحفاة أقدم من المدرسة، على ظهرها أسماء محفورة بخطوط مختلفة. تتحرّك ببطء شديد، لكنها تصل.",
+    acts: [
+      { t: "اجلس معها", fx: g => { const s = g.animals.sulhufa || { sits: 0 }; s.sits = (s.sits || 0) + 1; g.animals.sulhufa = s;
+        if (s.sits >= 3 && !g.spells.includes("fatil")) { learn("fatil"); addXp(20); toast("بعد ثلاث جلسات، فهمتَ اسم الفتيل.", "gold"); }
+        else { addXp(10); toast("جلستَ معها. الجلسة " + AR(s.sits) + " من ثلاث.", ""); } } }
+    ] }
+];
+function animalHere() {
+  const loc = storyArt(g.node), tod = todKey(g.time);
+  return ANIMALS.find(a => a.loc.includes(loc) && a.tod.includes(tod) && (!g.animals[a.id] || !g.animals[a.id].done));
+}
+function openAnimal(a) {
+  const body = a.acts.map((x, i) => '<button class="btn" data-animal="' + i + '"><span class="b-ico">◆</span><span class="b-txt">' + x.t + '</span></button>').join("");
+  modal('<div style="text-align:center;margin-bottom:10px"><img src="' + a.img + '" alt="" style="width:120px;height:120px;object-fit:cover;border-radius:16px;margin:0 auto;border:1px solid var(--line)"></div>' +
+    '<h3 class="gold-text">' + a.n + '</h3><p>' + a.d + '</p><div class="stack">' + body + '</div>');
+  $$("[data-animal]").forEach(b => b.onclick = () => {
+    const act = a.acts[+b.dataset.animal];
+    if (act.need && !act.need(g)) { toast("لا تملك ما تحتاجه.", "red"); Snd.sfx("wrong"); return; }
+    act.fx(g); Snd.sfx("learn"); saveGame(); closeModal(); renderHub(); syncHud(); checkAch();
+  });
+}
+</script>
+<script>
+/* ============================================================
+   قنديل — المحرّك (٣): الحكاية والقتال
+   ============================================================ */
+function markMet(text) {
+  g.met = g.met || {};
+  NAME_KEYS.forEach(([nm, key]) => { if (text.indexOf(nm) >= 0) g.met[key] = 1; });
+}
+const EXPR_KEYS = ["hero", "nour", "seif", "hosam", "lasami", "hanem", "hamed"];
+function moodOf(t) {
+  if (/خاف|خوف|ارتجف|صرخ|فزع|رجفة|ارتعب/.test(t)) return "scared";
+  if (/غضب|بغضب|حاقد|هدّد|صرّ على|احتد/.test(t)) return "angry";
+  if (/بكت|بكى|قلق|خائف|حزن|حزين|ارتبك|حسرة|يائس/.test(t)) return "worried";
+  if (/ضحك|ابتسم|ضحكة|فرح|بشوش|سرور/.test(t)) return "happy";
+  return "neutral";
+}
+function gotoNode(id) {
+  if (id === "end") return showEnding();
+  const n = STORY[id];
+  if (!n) { toast("نهاية الطريق.", "red"); return show("hub"); }
+  g.node = id;
+  markMet(n.text + " " + n.title);
+  g.journal = g.journal || [];
+  if (!g.journal.length || g.journal[g.journal.length - 1].id !== id) {
+    g.journal.push({ id, t: n.title, c: n.chap, day: g.day, tod: todName(g.time), x: n.text.slice(0, 100) });
+  }
+  if (n.time) setTime(n.time); else advance(0.35 + Math.random() * 0.3);
+  setBg(n.art || "alley");
+  renderStory(n);
+  show("story");
+  syncHud(); checkAch(); saveGame();
+}
+function renderStory(n) {
+  $("#storyImg").src = ART.bg[n.art] || ART.bg.alley;
+  $("#storyTag").textContent = n.chap;
+  $("#storyChap").textContent = n.chap;
+  $("#storyTitle").textContent = n.title;
+  const who = TTS.profileFor(n.text + " " + n.title);
+  const face = $("#storyFace");
+  if (face) {
+    if (EXPR_KEYS.includes(who)) {
+      face.hidden = false;
+      const m = moodOf(n.text);
+      face.onerror = () => { face.onerror = null; face.src = ART.p[who] || ART.p.hero; };
+      const key = who + "-" + m;
+      const avail = (window.EXPR_AVAILABLE || []).indexOf(key) >= 0;
+      face.src = (m !== "neutral" && avail) ? ("art/p-" + key + ".jpg") : (ART.p[who] || ART.p.hero);
+    } else face.hidden = true;
+  }
+  const pet = $("#storyPet");
+  if (pet) { const an = animalHere(); if (an) { pet.hidden = false; pet.src = an.img; } else pet.hidden = true; }
+  const box = $("#storyText"); box.innerHTML = "";
+  const paras = n.text.split("\n").filter(x => x.trim());
+  const speakables = [];
+  paras.forEach(p => {
+    const el = document.createElement("p");
+    el.innerHTML = p.replace(/«([^»]*)»/g, '«<span class="q">$1</span>»');
+    el.dataset.text = p;
+    el.dataset.who = TTS.profileFor(p);
+    el.onclick = () => { Snd.sfx("tap"); TTS.stop(); TTS.speak(p, el.dataset.who); };
+    box.appendChild(el);
+    speakables.push({ text: p, el });
+  });
+  const ch = $("#storyChoices"); ch.innerHTML = "";
+  (n.choices || []).forEach((c, i) => {
+    if (c.hide && c.hide(g)) return;
+    const ok = !c.req || c.req(g);
+    const b = document.createElement("button");
+    b.className = "btn" + (i === 0 ? " primary" : "");
+    b.innerHTML = '<span class="b-ico">' + (c.fight ? "⚔" : "◆") + '</span><span class="b-txt">' + c.t +
+      (c.sub ? '<span class="b-sub">' + c.sub + '</span>' : '') + '</span>';
+    if (!ok) { b.setAttribute("aria-disabled", "true"); b.disabled = true; }
+    b.onclick = () => choose(c);
+    ch.appendChild(b);
+  });
+  const spk = document.createElement("button");
+  spk.className = "btn ghost sm"; spk.style.width = "100%"; spk.style.marginTop = "6px";
+  spk.innerHTML = '<span class="b-ico">' + (TTS.busy ? "■" : "▶") + '</span><span class="b-txt" style="font-size:13px">' + (TTS.busy ? "أوقف القراءة" : "اقرأ الصفحة بصوت") + '</span>';
+  spk.onclick = () => { if (TTS.busy) { TTS.stop(); } else { TTS.speakAll(speakables); } setTimeout(() => renderStory(n), 120); };
+  ch.appendChild(spk);
+  if (SET.voice && TTS.ok) setTimeout(() => TTS.speakAll(speakables), 320);
+}
+function choose(c) {
+  if (BUSY) return;
+  Snd.sfx("tap");
+  TTS.stop();
+  if (c.fx) { try { c.fx(g); } catch (e) { console.warn(e); } }
+  syncHud(); checkAch(); saveGame();
+  if (c.fight) return startCombat(c.fight, { win: c.win, lose: c.lose });
+  if (c.to === "shop") { renderShop(); return show("shop"); }
+  if (c.to === "end") return showEnding();
+  if (c.to) return gotoNode(c.to);
+}
+
+/* ---------------- القتال ---------------- */
+function patk() {
+  let a = g.atk;
+  if (C && C.st.p.atkUp > 0) a += 4;
+  if (C && C.st.p.weaken > 0) a = Math.round(a * .7);
+  return a;
+}
+function pdef() { return g.def; }
+function startCombat(id, opts) {
+  const base = ENEMIES[id]; if (!base) return;
+  const d = dif();
+  const hp = Math.round(base.hp * d.hp);
+  C = { id, e: base, ehp: hp, emax: hp, st: { p: { shield: 0, atkUp: 0, silence: 0, weaken: 0 }, e: { silence: 0, weaken: 0, burn: 0 } },
+    turn: 1, log: [], tab: "spells", win: opts && opts.win, lose: opts && opts.lose, revived: false, over: false };
+  show("combat");
+  setBg("chamber");
+  $("#cbFoeImg").src = ART.e[base.img] || ART.p.hero;
+  $("#cbFoeName").textContent = base.n;
+  $("#cbTurn").textContent = AR(1);
+  $("#cbMeName").textContent = g.name + " · " + (g.hall ? HALLS.find(h => h.id === g.hall).n : "السنة الأولى");
+  $("#cbLog").innerHTML = "";
+  cLog(base.intro, "");
+  renderCombat(); syncHud();
+  Snd.sfx("silence");
+  if (SET.voice && TTS.ok) TTS.speak(base.intro, "narrator");
+}
+function cLog(t, cls) {
+  C.log.push({ t, cls: cls || "" });
+  if (C.log.length > 6) C.log.shift();
+  const box = $("#cbLog"); box.innerHTML = "";
+  C.log.slice(-3).forEach(l => { const d = document.createElement("div"); d.className = l.cls; d.textContent = l.t; box.appendChild(d); });
+}
+function chips(box, st, kind) {
+  box.innerHTML = "";
+  const add = (t, c) => { const s = document.createElement("span"); s.className = "chip " + c; s.textContent = t; box.appendChild(s); };
+  if (kind === "p") {
+    if (st.shield > 0) add("حجاب " + AR(st.shield), "good");
+    if (st.atkUp > 0) add("قوة " + AR(st.atkUp), "good");
+    if (st.silence > 0) add("صمت " + AR(st.silence), "bad");
+    if (st.weaken > 0) add("وهن " + AR(st.weaken), "bad");
+    if (g.animals.fatil && g.animals.fatil.tamed) add("فتيل معك", "info");
+  } else {
+    if (st.silence > 0) add("مقفول " + AR(st.silence), "info");
+    if (st.weaken > 0) add("واهن " + AR(st.weaken), "good");
+    if (st.burn > 0) add("محترق " + AR(st.burn), "good");
+  }
+}
+function renderCombat() {
+  if (!C) return;
+  const pct = clamp(C.ehp / C.emax * 100, 0, 100);
+  $("#cbFoeHp").style.width = pct + "%";
+  $("#cbFoeHpTxt").textContent = AR(Math.max(0, C.ehp)) + " / " + AR(C.emax);
+  chips($("#cbFoeChips"), C.st.e, "e");
+  chips($("#cbMeChips"), C.st.p, "p");
+  $("#cbHp").style.width = clamp(g.hp / g.maxHp * 100, 0, 100) + "%";
+  $("#cbBr").style.width = clamp(g.br / g.maxBr * 100, 0, 100) + "%";
+  $("#cbHpTxt").textContent = AR(Math.max(0, Math.round(g.hp))) + " / " + AR(g.maxHp);
+  $("#cbBrTxt").textContent = AR(Math.round(g.br)) + " / " + AR(g.maxBr);
+  $("#cbMeNum").textContent = "هجوم " + AR(patk()) + " · دفاع " + AR(pdef());
+  $$(".cb-tab").forEach(t => t.classList.toggle("on", t.dataset.tab === C.tab));
+  const list = $("#cbList"); list.innerHTML = "";
+  if (C.tab === "spells") {
+    if (C.st.p.silence > 0) {
+      const w = document.createElement("div"); w.className = "empty"; w.textContent = "فمك مقفول. لا تستطيع أن تسمّي شيئًا هذه الجولة."; list.appendChild(w);
+    }
+    g.spells.forEach(id => {
+      const sp = SPELLS[id]; if (!sp) return;
+      if (sp.special === "nameSilence" && !(C.e.final && g.flags.choice_name)) return;
+      const can = g.br >= sp.cost;
+      const b = document.createElement("button"); b.className = "act"; if (!can) b.disabled = true;
+      b.innerHTML = '<span class="a-i">' + sp.ico + '</span><span class="a-t"><span class="a-n">' + sp.n + '</span><span class="a-d">' + sp.d + '</span></span><span class="a-c ' + (can ? "" : "no") + '">' + AR(sp.cost) + ' نفَس</span>';
+      b.onclick = () => castSpell(id);
+      list.appendChild(b);
+    });
+  } else if (C.tab === "items") {
+    const ids = Object.keys(g.items).filter(i => ITEMS[i] && ITEMS[i].use);
+    if (!ids.length) { const w = document.createElement("div"); w.className = "empty"; w.textContent = "الحقيبة فاضية من الأدوات النافعة في القتال."; list.appendChild(w); }
+    ids.forEach(id => {
+      const it = ITEMS[id];
+      const b = document.createElement("button"); b.className = "act";
+      b.innerHTML = '<span class="a-i">' + it.ico + '</span><span class="a-t"><span class="a-n">' + it.n + ' <span class="qty">' + AR(g.items[id]) + '</span></span><span class="a-d">' + it.d + '</span></span>';
+      b.onclick = () => useItem(id, true);
+      list.appendChild(b);
+    });
+  } else {
+    const def = document.createElement("button"); def.className = "act";
+    def.innerHTML = '<span class="a-i">◈</span><span class="a-t"><span class="a-n">تحصّن</span><span class="a-d">ترفع حجابًا صغيرًا وتستعيد ٦ نفَس.</span></span>';
+    def.onclick = () => defend();
+    list.appendChild(def);
+    if (!C.e.boss && !C.e.final && !C.e.duel) {
+      const fl = document.createElement("button"); fl.className = "act";
+      fl.innerHTML = '<span class="a-i">↩</span><span class="a-t"><span class="a-n">انهزم بكرامة</span><span class="a-d">تحاول الانسحاب. قد تنجح، وقد تخسر دورًا.</span></span>';
+      fl.onclick = () => flee();
+      list.appendChild(fl);
+    }
+  }
+}
+function floatNum(txt, color) {
+  const st = $("#cbFoeStage");
+  const d = document.createElement("div"); d.className = "float"; d.textContent = txt; d.style.color = color;
+  d.style.left = (35 + Math.random() * 30) + "%"; d.style.top = (30 + Math.random() * 20) + "%";
+  st.appendChild(d); setTimeout(() => d.remove(), 1200);
+}
+function shake() { const el = $("#scr-combat"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); }
+function hitFoe(dmg, label) {
+  C.ehp -= dmg; floatNum("-" + AR(dmg), "#ffb3a3"); shake(); Snd.sfx("hit");
+  if (label) cLog(label, "hit");
+  renderCombat(); syncHud();
+}
+function castSpell(id) {
+  if (BUSY || !C || C.over) return;
+  const sp = SPELLS[id];
+  if (g.br < sp.cost) { toast("نفَسك لا يكفي.", "red"); Snd.sfx("wrong"); return; }
+  g.br -= sp.cost;
+  BUSY = true; Snd.sfx(sp.el === "fire" ? "fire" : sp.el === "light" ? "light" : "cast");
+  cLog("تقول: «" + sp.n + "»", "magic");
+  if (SET.voice && TTS.ok && Math.random() < .5) TTS.speak(sp.n, "hero");
+  if (sp.special === "nameSilence") { return nameSilence(); }
+  let dmgTotal = 0;
+  if (sp.dmg) {
+    const hits = sp.hits || 1;
+    for (let i = 0; i < hits; i++) {
+      let dmg = Math.max(1, Math.round((sp.dmg + patk() * 1.5) * rnd(.92, 1.08)) - Math.max(0, C.e.def));
+      if (C.st.e.weaken > 0) dmg = Math.round(dmg * 1.25);
+      dmgTotal += dmg;
+      setTimeout(() => { if (C) hitFoe(dmg); }, i * 220);
+    }
+  }
+  if (sp.shield) { C.st.p.shield += sp.shield; cLog("حجابك يلمع ويحتمل " + AR(sp.shield) + " ضرر.", "heal"); }
+  if (sp.heal) { g.hp = Math.min(g.maxHp, g.hp + sp.heal); cLog("جرحك خبا. +" + AR(sp.heal) + " صحة.", "heal"); Snd.sfx("heal"); }
+  if (sp.br) { g.br = Math.min(g.maxBr, g.br + sp.br); cLog("نفَسك يعود. +" + AR(sp.br) + " نفَس.", "heal"); }
+  if (sp.buffAtk) { C.st.p.atkUp = sp.buffTurns; cLog("نقشت قوّتك: هجومك زاد " + AR(sp.buffTurns) + " جولات.", "heal"); }
+  if (sp.silence) { C.st.e.silence = Math.max(C.st.e.silence, sp.silence); cLog("قفلت فمه " + AR(sp.silence) + " جولتين.", "magic"); }
+  if (sp.cleanse) { C.st.p.silence = 0; C.st.p.weaken = 0; cLog("كسرت الصمت حولك.", "heal"); }
+  if (sp.dmg) cLog("أصبت " + C.e.n + " بـ " + AR(dmgTotal) + " ضرر.", "hit");
+  renderCombat(); syncHud();
+  setTimeout(() => { BUSY = false; afterPlayer(); }, sp.hits ? 520 : 380);
+}
+function nameSilence() {
+  cLog("تعطي الصمت اسمًا. القاعة كلها تسكت، حتى اللهب الأسود.", "magic");
+  Snd.sfx("light");
+  C.ehp = Math.max(1, C.ehp - Math.round(C.emax * .35));
+  floatNum("-" + AR(Math.round(C.emax * .35)), "#a9e6e0");
+  C.st.e.silence = 3; C.st.e.weaken = 3;
+  renderCombat(); syncHud();
+  setTimeout(() => { BUSY = false; afterPlayer(); }, 700);
+}
+function useItem(id, inCombat) {
+  const it = ITEMS[id]; if (!it || !g.items[id]) return;
+  if (it.use.hp) g.hp = Math.min(g.maxHp, g.hp + it.use.hp);
+  if (it.use.br) g.br = Math.min(g.maxBr, g.br + it.use.br);
+  if (it.use.cleanse && C) { C.st.p.silence = 0; C.st.p.weaken = 0; }
+  takeItem(id); Snd.sfx("heal");
+  toast("استخدمت: " + it.n, "teal");
+  syncHud();
+  if (inCombat && C) { cLog("استخدمت " + it.n + ".", "heal"); renderCombat(); BUSY = true; setTimeout(() => { BUSY = false; afterPlayer(); }, 340); }
+  else { saveGame(); renderBag(); }
+}
+function defend() {
+  if (BUSY || !C) return;
+  BUSY = true; C.st.p.shield += 8; g.br = Math.min(g.maxBr, g.br + 6);
+  cLog("تحصّنت. حجاب صغير حولك، ونفَسك يهدأ.", "heal");
+  Snd.sfx("cast"); renderCombat(); syncHud();
+  setTimeout(() => { BUSY = false; afterPlayer(); }, 320);
+}
+function flee() {
+  if (BUSY || !C) return;
+  BUSY = true;
+  if (Math.random() < .55) { cLog("انسحبت. ليس كل قتال يجب أن يُكسب.", ""); setTimeout(() => { endCombat("flee"); }, 500); }
+  else { cLog("حاولت الانسحاب، فسدّ الطريق.", "hit"); setTimeout(() => { BUSY = false; enemyTurn(); }, 400); }
+}
+function afterPlayer() {
+  if (!C || C.over) return;
+  if (C.ehp <= 0) return winCombat();
+  enemyTurn();
+}
+function enemyTurn() {
+  if (!C || C.over) return;
+  BUSY = true;
+  const e = C.e;
+  setTimeout(() => {
+    if (!C || C.over) return;
+    let pool = e.moves.filter(m => {
+      if (m.k === "silence" && C.st.p.silence > 0) return false;
+      if (m.k === "guard" && C.st.e.shield > 10) return false;
+      return true;
+    });
+    if (!pool.length) pool = e.moves;
+    const total = pool.reduce((s, m) => s + m.w, 0);
+    let r = Math.random() * total, mv = pool[0];
+    for (const m of pool) { r -= m.w; if (r <= 0) { mv = m; break; } }
+    let dmg = 0;
+    if (mv.lo) {
+      dmg = Math.round(rnd(mv.lo, mv.hi) * dif().dmg);
+      if (C.st.e.weaken > 0) dmg = Math.round(dmg * .7);
+      if (C.st.p.shield > 0) {
+        const absorbed = Math.min(C.st.p.shield, dmg);
+        C.st.p.shield -= absorbed; dmg -= absorbed;
+        if (absorbed) cLog("حجابك امتصّ " + AR(absorbed) + " من الضربة.", "heal");
+      }
+      g.hp -= dmg;
+      if (dmg > 0) { floatNum("-" + AR(dmg), "#ff9a8a"); shake(); Snd.sfx("hurt"); }
+    }
+    if (mv.br) { g.br = Math.max(0, g.br - mv.br); }
+    if (mv.k === "silence") { C.st.p.silence = 2; }
+    if (mv.k === "weaken") { C.st.p.weaken = 2; }
+    if (mv.k === "guard") { C.st.e.shield = (C.st.e.shield || 0) + 10; }
+    if (mv.k === "buff") { C.eatk = (C.eatk || 0) + 2; }
+    cLog(mv.t + (dmg > 0 ? " (" + AR(dmg) + " ضرر)" : ""), dmg > 0 ? "hit" : "");
+    // status ticks
+    if (C.st.p.silence > 0) C.st.p.silence--;
+    if (C.st.p.weaken > 0) C.st.p.weaken--;
+    if (C.st.p.atkUp > 0) C.st.p.atkUp--;
+    if (C.st.e.silence > 0) C.st.e.silence--;
+    if (C.st.e.weaken > 0) C.st.e.weaken--;
+    if (C.st.e.burn > 0) { C.ehp -= 5; C.st.e.burn--; cLog("الحريق يأكل " + C.e.n + ".", "heal"); }
+    C.turn++;
+    g.br = Math.min(g.maxBr, g.br + 1);
+    $("#cbTurn").textContent = AR(C.turn);
+    renderCombat(); syncHud();
+    if (g.hp <= 0) { BUSY = false; return loseCombat(); }
+    BUSY = false;
+  }, 520);
+}
+function winCombat() {
+  if (!C || C.over) return;
+  C.over = true;
+  const e = C.e;
+  const xp = Math.round(e.xp * dif().xp);
+  const gold = e.gold;
+  g.kills++;
+  Snd.sfx("win");
+  cLog("انتهى القتال.", "heal");
+  const win = C.win, lose = C.lose;
+  const wasBoss = e.boss || e.final;
+  C = null; BUSY = false;
+  setTimeout(() => {
+    modal('<div style="text-align:center"><div class="kicker">انتهى القتال</div><h3 class="gold-text" style="font-size:26px">ربحت</h3>' +
+      '<div class="row-stat"><span>خبرة</span><b>+' + AR(xp) + '</b></div>' +
+      (gold ? '<div class="row-stat"><span>دنانير</span><b>+' + AR(gold) + '</b></div>' : '') +
+      '<div style="height:14px"></div><button class="btn primary" id="btnAfterWin">تابع</button></div>');
+    addXp(xp); if (gold) addGold(gold);
+    checkAch();
+    $("#btnAfterWin").onclick = () => { closeModal(); if (win) gotoNode(win); else { renderHub(); show("hub"); } };
+  }, 420);
+}
+function loseCombat() {
+  if (!C || C.over) return;
+  C.over = true;
+  const lose = C.lose;
+  g.deaths++;
+  Snd.sfx("lose");
+  if (g.items.khayt) {
+    takeItem("khayt");
+    g.hp = Math.round(g.maxHp * .5); g.br = Math.round(g.maxBr * .5);
+    C.over = false;
+    cLog("الخيط الفضي يسحبك من الحافة. عدت بنصف صحتك.", "heal");
+    renderCombat(); syncHud(); BUSY = false;
+    toast("نجوت بالخيط الفضي.", "gold");
+    return;
+  }
+  C = null; BUSY = false;
+  g.hp = Math.max(1, Math.round(g.maxHp * .35)); g.br = g.maxBr;
+  setTimeout(() => {
+    modal('<div style="text-align:center"><div class="kicker">سقطت</div><h3 class="gold-text" style="font-size:26px">لم ينتهِ الأمر</h3>' +
+      '<p>المدرسة لا تطرد من يسقط. تعالَ مرة أخرى، ومعك ما تعلّمته.</p>' +
+      '<button class="btn primary" id="btnAfterLose">تابع</button></div>');
+    $("#btnAfterLose").onclick = () => { closeModal(); if (lose) gotoNode(lose); else { renderHub(); show("hub"); } };
+    saveGame();
+  }, 460);
+}
+</script>
+<script>
+/* ============================================================
+   قنديل — المحرّك (٤): الشاشات، النهايات، التشغيل
+   ============================================================ */
+function renderShop() {
+  $("#shopGold").textContent = AR(g.gold);
+  const list = $("#shopList"); list.innerHTML = "";
+  SHOP.forEach(id => {
+    const it = ITEMS[id]; const own = g.items[id] || 0;
+    const d = document.createElement("div"); d.className = "item";
+    d.innerHTML = '<div class="i-ico">' + it.ico + '</div><div class="i-t"><div class="i-n">' + it.n +
+      (own ? ' <span class="qty">' + AR(own) + '</span>' : '') + '</div><div class="i-d">' + it.d + '</div></div>' +
+      '<button class="btn sm ' + (g.gold >= it.price ? "primary" : "") + '" ' + (g.gold >= it.price ? "" : "disabled") + '>' + AR(it.price) + ' ⛁</button>';
+    d.querySelector("button").onclick = () => {
+      if (g.gold < it.price) { Snd.sfx("wrong"); return; }
+      addGold(-it.price); addItem(id, 1); Snd.sfx("coin"); toast("اشتريت: " + it.n, "gold");
+      renderShop(); syncHud(); checkAch();
+    };
+    list.appendChild(d);
+  });
+  const heal = document.createElement("button");
+  heal.className = "btn"; heal.style.marginTop = "6px";
+  heal.innerHTML = '<span class="b-ico">❁</span><span class="b-txt">وجبة ساخنة<span class="b-sub">تشفي صحتك كلها، ١٥ دينار</span></span>';
+  heal.onclick = () => { if (g.gold < 15) { toast("فلوسك مش كفاية.", "red"); return; } addGold(-15); g.hp = g.maxHp; Snd.sfx("heal"); toast("أكلت وشربت، ورجعت كأنك جديد.", "teal"); syncHud(); renderShop(); };
+  list.appendChild(heal);
+}
+function renderBag() {
+  const list = $("#bagList"); if (!list) return;
+  const tab = ($(".tab.on[data-bag]") || {}).dataset ? $(".tab.on[data-bag]").dataset.bag : "items";
+  list.innerHTML = "";
+  if (tab === "spells") {
+    g.spells.forEach(id => {
+      const sp = SPELLS[id];
+      const d = document.createElement("div"); d.className = "spell-row";
+      d.innerHTML = '<div class="s-i">' + sp.ico + '</div><div style="flex:1"><div class="s-n">' + sp.n + ' <span class="s-c">' + AR(sp.cost) + ' نفَس</span></div><div class="s-d">' + sp.d + '</div></div>';
+      list.appendChild(d);
+    });
+    return;
+  }
+  const ids = Object.keys(g.items);
+  if (!ids.length) { list.innerHTML = '<div class="empty">الحقيبة فاضية. أم هانم عندها أشياء نافعة.</div>'; return; }
+  ids.forEach(id => {
+    const it = ITEMS[id]; if (!it) return;
+    const d = document.createElement("div"); d.className = "item";
+    d.innerHTML = '<div class="i-ico">' + it.ico + '</div><div class="i-t"><div class="i-n">' + it.n + ' <span class="qty">' + AR(g.items[id]) + '</span></div><div class="i-d">' + it.d + '</div></div>';
+    if (it.use) {
+      const b = document.createElement("button"); b.className = "btn sm"; b.textContent = "استخدم";
+      b.onclick = () => { useItem(id, false); };
+      d.appendChild(b);
+    }
+    list.appendChild(d);
+  });
+}
+function renderQuests() {
+  const box = $("#questList"); box.innerHTML = "";
+  const open = Object.keys(g.quests).filter(k => g.quests[k] === "open");
+  const closed = Object.keys(g.quests).filter(k => g.quests[k] === "done");
+  if (!open.length && !closed.length) { box.innerHTML = '<div class="empty">لا مهام بعد. الحكاية لم تبدأ.</div>'; return; }
+  const add = (k, st) => {
+    const q = QUESTS[k]; if (!q) return;
+    const d = document.createElement("div"); d.className = "quest" + (st === "done" ? " done" : "");
+    d.innerHTML = '<div class="q-dot"></div><div><div class="q-t">' + q.t + '</div><div class="q-d">' + q.d + '</div></div>';
+    box.appendChild(d);
+  };
+  open.forEach(k => add(k, "open"));
+  if (closed.length) {
+    const h = document.createElement("div"); h.className = "sect-title"; h.style.marginTop = "14px"; h.textContent = "أُنجزت"; box.appendChild(h);
+    closed.forEach(k => add(k, "done"));
+  }
+}
+function renderSheet() {
+  const b = $("#sheetBody");
+  const hall = g.hall ? HALLS.find(h => h.id === g.hall) : null;
+  const org = ORIGINS.find(o => o.id === g.origin);
+  b.innerHTML =
+    '<div class="panel" style="margin-bottom:12px"><div class="row" style="gap:12px">' +
+    '<img src="' + ART.p.hero + '" style="width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid var(--line)">' +
+    '<div><div style="font-size:19px">' + g.name + '</div><div class="tiny">' + (org ? "من " + org.n : "") + (hall ? " · " + hall.n : "") + ' · المستوى ' + AR(g.level) + '</div></div></div></div>' +
+    '<div class="stat-grid">' +
+    '<div class="stat"><div class="s-l">الصحة</div><div class="s-v">' + AR(g.maxHp) + '</div></div>' +
+    '<div class="stat"><div class="s-l">النَّفَس</div><div class="s-v">' + AR(g.maxBr) + '</div></div>' +
+    '<div class="stat"><div class="s-l">الهجوم</div><div class="s-v">' + AR(g.atk) + '</div></div>' +
+    '<div class="stat"><div class="s-l">الدفاع</div><div class="s-v">' + AR(g.def) + '</div></div>' +
+    '<div class="stat"><div class="s-l">الدنانير</div><div class="s-v">' + AR(g.gold) + '</div></div>' +
+    '<div class="stat"><div class="s-l">الخبرة</div><div class="s-v">' + AR(g.xp) + '<span style="font-size:11px;color:var(--dim)"> / ' + AR(g.xpNext) + '</span></div></div>' +
+    '</div>' +
+    '<div class="sect-title" style="margin-top:16px">التعاويذ (' + AR(g.spells.length) + ')</div>' +
+    g.spells.map(id => { const s = SPELLS[id]; return '<div class="spell-row"><div class="s-i">' + s.ico + '</div><div style="flex:1"><div class="s-n">' + s.n + '</div><div class="s-d">' + s.d + '</div></div><div class="s-c">' + AR(s.cost) + '</div></div>'; }).join("") +
+    '<div class="sect-title" style="margin-top:16px">الرحلة</div>' +
+    '<div class="stat-grid">' +
+    '<div class="stat"><div class="s-l">يوم</div><div class="s-v">' + AR(g.day) + '</div></div>' +
+    '<div class="stat"><div class="s-l">قتالات مكسوبة</div><div class="s-v">' + AR(g.kills) + '</div></div>' +
+    '<div class="stat"><div class="s-l">مرات السقوط</div><div class="s-v">' + AR(g.deaths) + '</div></div>' +
+    '<div class="stat"><div class="s-l">دقائق اللعب</div><div class="s-v">' + AR(g.play || 0) + '</div></div>' +
+    '</div>' +
+    '<div class="sect-title" style="margin-top:16px">الإنجازات (' + AR(Object.keys(g.ach || {}).length) + ' / ' + AR(ACHS.length) + ')</div>' +
+    ACHS.map(a => '<div class="quest ' + (g.ach && g.ach[a.id] ? "" : "done") + '" style="margin-bottom:6px"><div class="q-dot"></div><div><div class="q-t">' + a.n + '</div><div class="q-d">' + a.d + '</div></div></div>').join("");
+}
+function renderTrain() {
+  const list = $("#trainList"); list.innerHTML = "";
+  TRAIN.forEach(t => {
+    const ok = !t.need || g.flags[t.need] || (t.need === "act2" && STORY[g.node] && STORY[g.node].act >= 2) || (t.need === "act3" && STORY[g.node] && STORY[g.node].act >= 3);
+    const d = document.createElement("div"); d.className = "item";
+    d.innerHTML = '<div class="i-ico">⚔</div><div class="i-t"><div class="i-n">' + t.n + '</div><div class="i-d">' + t.d + '</div></div>' +
+      '<button class="btn sm ' + (ok ? "primary" : "") + '" ' + (ok ? "" : "disabled") + '>' + (ok ? "ابدأ" : "مقفول") + '</button>';
+    d.querySelector("button").onclick = () => { if (!ok) return; g.hp = g.maxHp; g.br = g.maxBr; startCombat(t.e, { win: null, lose: null }); };
+    list.appendChild(d);
+  });
+  const back = document.createElement("button");
+  back.className = "btn ghost"; back.style.marginTop = "8px"; back.textContent = "ارجع إلى الساحة";
+  back.onclick = () => { show("hub"); renderHub(); };
+  list.appendChild(back);
+}
+function renderCodex() {
+  const s = mkScreen("codex");
+  const met = g.met || {};
+  const chars = CHARACTERS.filter(c => c.id === "hero" || met[c.id] || (c.id === "nour" && g.flags.met_nour) || (c.id === "seif" && g.flags.met_seif));
+  s.innerHTML = head("دفتر الوجوه", "من قابلت وما تعلّمت") +
+    '<div class="tabs"><button class="tab on" data-cx="chars">الشخصيات</button><button class="tab" data-cx="beasts">الكائنات</button><button class="tab" data-cx="spells">التعاويذ</button></div><div id="cxBody"></div>';
+  const body = $("#cxBody");
+  const draw = tab => {
+    if (tab === "chars") {
+      body.innerHTML = chars.map(c => '<div class="item" style="margin-bottom:8px;align-items:flex-start"><img src="' + ART.p[c.img] + '" style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line)" alt=""><div class="i-t"><div class="i-n">' + c.n + '</div><div class="i-d" style="color:var(--gold);opacity:.85">' + c.t + '</div><div class="i-d">' + c.d + '</div></div></div>').join("");
+    } else if (tab === "beasts") {
+      body.innerHTML = ANIMALS.map(a => '<div class="item" style="margin-bottom:8px;align-items:flex-start"><img src="' + a.img + '" style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line)" alt=""><div class="i-t"><div class="i-n">' + a.n + ' <span class="pill">' + a.t + '</span></div><div class="i-d">' + a.d + '</div></div></div>').join("");
+    } else {
+      body.innerHTML = Object.keys(SPELLS).map(id => { const sp = SPELLS[id]; const known = g.spells.includes(id);
+        return '<div class="spell-row" style="opacity:' + (known ? 1 : .45) + '"><div class="s-i">' + (known ? sp.ico : "؟") + '</div><div style="flex:1"><div class="s-n">' + (known ? sp.n : "تعويذة لم تتعلّمها") + '</div><div class="s-d">' + (known ? sp.d : "تظهر هنا حين تتعلمها.") + '</div></div></div>'; }).join("");
+    }
+  };
+  $$("[data-cx]", s).forEach(b => b.onclick = () => { $$("[data-cx]", s).forEach(x => x.classList.remove("on")); b.classList.add("on"); Snd.sfx("tap"); draw(b.dataset.cx); });
+  draw("chars");
+}
+function renderJournal() {
+  const s = mkScreen("journal");
+  const j = (g.journal || []).slice().reverse();
+  s.innerHTML = head("مجرى الحكاية", "ما حدث حتى الآن") +
+    (j.length ? j.map(e => '<div class="quest" style="margin-bottom:8px"><div class="q-dot"></div><div><div class="q-t">' + e.t + '</div><div class="q-d">' + (e.c || "") + ' · يوم ' + AR(e.day) + ' · ' + (e.tod || "") + '</div><div class="q-d" style="color:var(--ink2);opacity:.8">' + (e.x || "") + '…</div></div></div>').join("")
+      : '<div class="empty">لم تبدأ الحكاية بعد.</div>');
+}
+function renderSettings() {
+  const s = mkScreen("settings");
+  const seg = (name, opts, cur, cb) => '<div class="tabs" style="margin-bottom:14px">' + opts.map(o =>
+    '<button class="tab ' + (String(cur) === String(o.v) ? "on" : "") + '" data-set="' + name + '" data-v="' + o.v + '">' + o.n + '</button>').join("") + '</div>';
+  s.innerHTML = head("الإعدادات", "كل شيء تحت سيطرتك") +
+    '<div class="sect-title">الصوت</div>' +
+    '<div class="stack" style="margin-bottom:14px">' +
+    '<button class="btn" id="tgSound"><span class="b-ico">♪</span><span class="b-txt">أصوات اللعبة<span class="b-sub">تعاويذ، ضربات، موسيقى خفيفة</span></span><span class="pill ' + (SET.sound ? "gold" : "") + '">' + (SET.sound ? "مفتوح" : "مقفول") + '</span></button>' +
+    '<button class="btn" id="tgVoice"><span class="b-ico">🗣</span><span class="b-txt">الراوي والأصوات<span class="b-sub">' + (TTS.ok ? TTS.ar.length + " صوت عربي متاح" : "لا يوجد صوت عربي على هذا الجهاز") + '</span></span><span class="pill ' + (SET.voice ? "gold" : "") + '">' + (SET.voice ? "مفتوح" : "مقفول") + '</span></button>' +
+    '</div>' +
+    '<div class="sect-title">سرعة الكلام</div>' + seg("rate", [{ n: "بطيء", v: .8 }, { n: "عادي", v: 1 }, { n: "سريع", v: 1.2 }], SET.rate) +
+    '<div class="sect-title">سرعة النص</div>' + seg("speed", [{ n: "فوري", v: 0 }, { n: "عادي", v: 1 }, { n: "هادئ", v: 2 }], SET.textSpeed) +
+    '<div class="sect-title">حجم الخط</div>' + seg("font", [{ n: "صغير", v: .92 }, { n: "عادي", v: 1 }, { n: "كبير", v: 1.12 }], SET.font) +
+    '<div class="sect-title">الحركة</div>' + seg("motion", [{ n: "حركة كاملة", v: 0 }, { n: "حركة أقل", v: 1 }], SET.reduce ? 1 : 0) +
+    '<div class="sect-title">الصعوبة</div>' + seg("diff", [{ n: "هيّن", v: "easy" }, { n: "عادي", v: "normal" }, { n: "صعب", v: "hard" }], SET.diff) +
+    '<div class="tiny" style="margin:4px 0 14px">' + DIFF[SET.diff].d + '</div>' +
+    '<button class="btn ghost" id="btnVoiceTest" style="margin-bottom:10px"><span class="b-ico">▶</span><span class="b-txt">اختبر أصوات الشخصيات<span class="b-sub">جملة واحدة بثلاثة أصوات مختلفة</span></span></button>' +
+    '<button class="btn ghost" id="btnBackHub"><span class="b-ico">◀</span><span class="b-txt">ارجع</span></button>';
+  $("#tgSound").onclick = () => { SET.sound = !SET.sound; saveSet(); Snd.sfx("tap"); renderSettings(); };
+  $("#tgVoice").onclick = () => { SET.voice = !SET.voice; if (SET.voice && !TTS.ok) TTS.refresh(); saveSet(); renderSettings(); };
+  $$("[data-set]", s).forEach(b => b.onclick = () => {
+    const k = b.dataset.set, v = b.dataset.v;
+    if (k === "rate") SET.rate = +v; else if (k === "speed") SET.textSpeed = +v;
+    else if (k === "font") SET.font = +v; else if (k === "motion") SET.reduce = v === "1";
+    else if (k === "diff") SET.diff = v;
+    saveSet(); Snd.sfx("tap"); renderSettings();
+  });
+  $("#btnVoiceTest").onclick = () => {
+    TTS.stop();
+    const line = "أنا هنا، والاسم لا يُنسى.";
+    TTS.speak(line, "narrator");
+    setTimeout(() => TTS.speak(line, "nour"), 2600);
+    setTimeout(() => TTS.speak(line, "farrag"), 5200);
+    if (!TTS.ok) toast(TTS.note, "red");
+  };
+  $("#btnBackHub").onclick = () => { show("hub"); renderHub(); };
+}
+function pauseMenu() {
+  Snd.sfx("tap");
+  modal('<h3 class="gold-text">توقّف</h3><p>' + g.name + ' · المستوى ' + AR(g.level) + ' · يوم ' + AR(g.day) + ' · ' + todName(g.time) + '</p>' +
+    '<div class="stack">' +
+    '<button class="btn primary" id="pmResume"><span class="b-ico">▶</span><span class="b-txt">تابع اللعب</span></button>' +
+    '<button class="btn" id="pmSettings"><span class="b-ico">⚙</span><span class="b-txt">الإعدادات</span></button>' +
+    '<button class="btn" id="pmSaves"><span class="b-ico">▤</span><span class="b-txt">الحفظ والملفات</span></button>' +
+    '<button class="btn" id="pmJournal"><span class="b-ico">✎</span><span class="b-txt">مجرى الحكاية</span></button>' +
+    '<button class="btn" id="pmCodex"><span class="b-ico">◈</span><span class="b-txt">دفتر الوجوه</span></button>' +
+    '<button class="btn ghost" id="pmTitle"><span class="b-ico">⌂</span><span class="b-txt">القائمة الرئيسية</span></button>' +
+    '</div>');
+  $("#pmResume").onclick = closeModal;
+  $("#pmSettings").onclick = () => { closeModal(); renderSettings(); show("settings"); };
+  $("#pmSaves").onclick = () => { closeModal(); savesScreen(); };
+  $("#pmJournal").onclick = () => { closeModal(); renderJournal(); show("journal"); };
+  $("#pmCodex").onclick = () => { closeModal(); renderCodex(); show("codex"); };
+  $("#pmTitle").onclick = () => { saveGame(); closeModal(); show("title"); refreshTitle(); };
+}
+function savesScreen() {
+  const s = mkScreen("saves");
+  const rows = SLOTS.map(sl => {
+    const d = readSlot(sl);
+    const label = sl === "auto" ? "الحفظ التلقائي" : "الملف " + AR(+sl);
+    return '<div class="item" style="margin-bottom:8px"><div class="i-ico">' + (sl === "auto" ? "⟳" : "▤") + '</div><div class="i-t"><div class="i-n">' + label + '</div>' +
+      '<div class="i-d">' + (d ? (d.name + " · مستوى " + AR(d.level) + " · يوم " + AR(d.day) + " · " + (STORY[d.node] ? STORY[d.node].title : "")) : "فاضي") + '</div></div>' +
+      '<button class="btn sm ' + (d ? "" : "primary") + '" data-save="' + sl + '">' + (d ? "حفظ هنا" : "احفظ") + '</button>' +
+      (d ? '<button class="btn sm" data-load="' + sl + '">تحميل</button>' : '') + '</div>';
+  }).join("");
+  s.innerHTML = head("الحفظ والملفات", "ثلاثة ملفات وحفظ تلقائي") + rows +
+    '<div class="tiny" style="margin-top:10px">الحفظ التلقائي يحدث بعد كل مشهد وكل قتال. الملفات اليدوية تبقى كما تركتها.</div>' +
+    '<button class="btn ghost" id="btnBackHub2" style="margin-top:14px"><span class="b-ico">◀</span><span class="b-txt">ارجع</span></button>';
+  $$("[data-save]", s).forEach(b => b.onclick = () => { const sl = b.dataset.save; g.slot = sl; saveGame(); toast("حُفظ في " + (sl === "auto" ? "الحفظ التلقائي" : "الملف " + AR(+sl)), "teal"); savesScreen(); });
+  $$("[data-load]", s).forEach(b => b.onclick = () => { if (loadSlot(b.dataset.load)) { toast("تم التحميل.", "teal"); gotoNode(g.node); } });
+  $("#btnBackHub2").onclick = () => { if (g && g.node) { show("hub"); renderHub(); } else { show("title"); refreshTitle(); } };
+}
+function showEnding() {
+  const best = !!g.flags.choice_name;
+  const restore = !!g.flags.choice_restore;
+  g.ended = true; saveGame(); checkAch();
+  const end = best ? {
+    t: "الصمت صار له اسم", sub: "النهاية الثالثة",
+    x: "لم يمت أحد في تلك الليلة.\nالاسم الذي أعطيته للصمت لم يكن اسمًا كبيرًا، ولا اسمًا صغيرًا. كان اسمًا مناسبًا، وهذا أندر مما تظن. توقّف الصمت عن الأكل، وبدأ يتنفّس، ثم بدأ ينام.\nكامل بن عابد عاد إلى المدرسة رجلًا عجوزًا، وقبلت المديرة سُهير أن تقف أمام الطلبة وتقول ما حدث سنة ١٤٩٦ كاملًا، بلا ختم ولا صفحة ممزّقة.\nالقنديل الأم ما زال مشتعلًا. لكن في وسطه، بجانب كل اسم من أسماء المدينة، صار هناك اسم واحد صغير لا يعرفه أحد: اسم الصمت.\nوفي الصباح، فتحت المدرسة بابها للطلبة الجدد، وكان أولهم ولد من الفيوم معه مفتاح نحاسي لا يعرف من أرسله."
+  } : restore ? {
+    t: "الاسم يُعاد", sub: "النهاية الأولى",
+    x: "قلت اسمه، فسمعه.\nعاد كامل بن عابد إلى صورته الأولى، رجل في الأربعين، واقف في قاعةٍ لم يعرفها، بين أناس لا يعرفهم. لم يقاوم حين أخذوه. قال فقط، وهو ينظر إلى سُهير: «كنتِ صغيرة أوي.»\nالمدرسة عاشت. القنديل بقي مشتعلًا. وفي الأسبوع التالي، مُزّق ختمٌ قديم من آخر صفحة في تقرير الحريقة، وكُتب تحته بخط جديد: «كان هنا طالب اسمه كامل، ولم يكن وحشًا.»\nدفعت المدرسة ثمن غلطتها بالكلام، لا بالدم. وهذا، كما تعلمت، أغلى ثمن."
+  } : {
+    t: "الاسم يُحفظ", sub: "النهاية الثانية",
+    x: "لم تأخذ الاسم. اخترت أن تبقى المدرسة كما هي.\nأُغلق البئر، ووُضع ختمٌ جديد على الباب، وعاد الصمت إلى مكانه تحت الأرض، ينام ويأكل ما يُنسى.\nكامل بن عابد بقي هناك، في العتمة، بلا اسم. وأنت خرجت ومعك اسمك كاملًا، وذاكرة كاملة، وثقل جديد.\nقالت سُهير في آخر الليل، وهي تعيدك إلى الساحة: «اللي بيحرس الأسماء لازم يعرف إنه مش بريء.»\nوفي السنة التالية، حين جاء طالب جديد يسأل عن الباب في السرداب، كنت أنت الذي يجيب."
+  };
+  $("#endImg").src = ART.bg.dawn;
+  $("#endSub").textContent = end.sub;
+  $("#endTitle").textContent = end.t;
+  const extra = [];
+  if (g.flags.nour_restored) extra.push("نور صارت أول من يكتب اسم أخيها على ورقة كل صباح، قبل أي شيء آخر.");
+  if (g.flags.beat_hosam) extra.push("حُسام لم يعتذر، لكنه صار يجلس معك في العشاء، وهذا عند حُسام اعتذار.");
+  if (g.animals.fatil && g.animals.fatil.tamed) extra.push("فتيل نامت في جيبك، وكلما مرّ قنديل في الساحة، رفعت رأسها.");
+  if (g.flags.knows_truth) extra.push("الشيخ داوود كتب تقريرًا جديدًا، وترك آخر صفحة فاضية، وقال إنها لك.");
+  $("#endText").innerHTML = end.x.split("\n").map(p => '<p>' + p + '</p>').join("") +
+    (extra.length ? '<div class="divider"><i></i><span></span><i></i></div>' + extra.map(e => '<p style="font-size:15px;opacity:.9">' + e + '</p>').join("") : "");
+  show("end");
+  Snd.sfx("win");
+  if (SET.voice && TTS.ok) TTS.speak(end.t + ". " + end.x, "narrator");
+}
+function refreshTitle() {
+  const d = readSlot("auto");
+  const btn = $("#btnContinue");
+  if (d) { btn.hidden = false; $("#continueSub").textContent = d.name + " · المستوى " + AR(d.level) + " · يوم " + AR(d.day); }
+  else btn.hidden = true;
+}
+function renderOrigins() {
+  const box = $("#originList"); if (!box) return;
+  box.innerHTML = "";
+  ORIGINS.forEach((o, i) => {
+    const d = document.createElement("div");
+    d.className = "opt" + (i === 0 ? " sel" : ""); d.dataset.origin = o.id;
+    d.innerHTML = '<div class="o-ico">' + o.ico + '</div><div><div class="o-t">' + o.n + '</div><div class="o-d">' + o.d + '</div><div class="o-b">' + o.b + '</div></div>';
+    d.onclick = () => { $$(".opt", box).forEach(x => x.classList.remove("sel")); d.classList.add("sel"); Snd.sfx("tap"); };
+    box.appendChild(d);
+  });
+}
+function startNew() {
+  const name = ($("#inpName").value || "يوسف").trim().slice(0, 18) || "يوسف";
+  const sel = $(".opt.sel", $("#originList"));
+  const origin = sel ? sel.dataset.origin : "fayoum";
+  newGame(name, origin);
+  g.slot = "auto"; saveGame();
+  applyTint(); syncHud();
+  gotoNode("a1_01");
+  if (SET.tutorial) setTimeout(tutorialModal, 900);
+}
+function tutorialModal() {
+  modal('<h3 class="gold-text">كيف تلعب</h3>' +
+    '<p style="text-align:start">' +
+    '· اضغط على أي فقرة في الحكاية لتسمعها بصوتها.\n' +
+    '· الاختيارات تغيّر ما سيحدث، وبعضها يحتاج تعويذة أو شيئًا في حقيبتك.\n' +
+    '· في القتال: النَّفَس هو وقود التعاويذ. «نَفَس عميق» يعيده بلا ثمن.\n' +
+    '· الحجاب يمتص الضربة القادمة. الصمت يمنعك من الكلام جولتين.\n' +
+    '· الحفظ تلقائي بعد كل مشهد، ويمكنك حفظ ثلاثة ملفات من القائمة.\n' +
+    '· في الساحة قد تجد كائنًا: فتيل، حِبر، عثّ الأسماء، سلحفاة النقش. لكل واحد سلوكه.' +
+    '</p><button class="btn primary" onclick="closeModal();saveTut()">فهمت</button>');
+}
+function saveTut() { SET.tutorial = false; saveSet(); }
+
+/* ---------------- التشغيل ---------------- */
+function bindUI() {
+  $("#btnNew").onclick = () => { Snd.init(); Snd.sfx("tap"); renderOrigins(); setBg("alley"); show("create"); };
+  $("#btnContinue").onclick = () => { Snd.init(); if (loadSlot("auto")) { gotoNode(g.node); } };
+  $("#btnCreate").onclick = () => { Snd.init(); Snd.sfx("page"); startNew(); };
+  $("#btnSound").onclick = () => { SET.sound = !SET.sound; saveSet(); Snd.sfx("tap"); toast(SET.sound ? "الصوت مفتوح" : "الصوت مقفول", ""); };
+  $("#btnMenu").onclick = pauseMenu;
+  $("#btnEndSheet").onclick = () => { renderSheet(); show("sheet"); };
+  $("#btnEndAgain").onclick = () => { wipeSave(); show("title"); refreshTitle(); };
+  $$("[data-bag]").forEach(b => b.onclick = () => { $$("[data-bag]").forEach(x => x.classList.remove("on")); b.classList.add("on"); Snd.sfx("tap"); renderBag(); });
+  $$(".cb-tab").forEach(b => b.onclick = () => { if (!C) return; C.tab = b.dataset.tab; Snd.sfx("tap"); renderCombat(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  window.addEventListener("beforeunload", saveGame);
+  setInterval(() => { if (g && CUR !== "title") { g.play = Math.round((Date.now() - g.startedAt) / 60000); } }, 30000);
+}
+function initPWA() {
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  window.__deferred = null;
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); window.__deferred = e;
+    const t = $("#btnInstallTitle"); if (t) t.hidden = false;
+    updateInstallBar();
+  });
+  const t = $("#btnInstallTitle");
+  if (t) t.onclick = () => doInstall();
+  $("#btnInstall").onclick = () => doInstall();
+  $("#btnInstallX").onclick = () => { hideInstallBar(); localStorage.setItem("install_hidden", "1"); };
+  window.addEventListener("appinstalled", () => { hideInstallBar(); localStorage.setItem("install_hidden", "1"); });
+}
+function init() {
+  bindUI(); initPWA(); renderOrigins(); applySet(); refreshTitle();
+  const has = !!readSlot("auto");
+  if (!has) { $("#btnContinue").hidden = true; }
+  // شاشة البداية
+  show("title");
+  document.body.addEventListener("click", () => { Snd.init(); Snd.resume(); Snd.ambient(true); }, { once: true });
+  setTimeout(() => { TTS.refresh(); }, 600);
+}
+document.addEventListener("DOMContentLoaded", init);
+
+function doInstall() {
+  const d = window.__deferred;
+  if (!d) { toast("من قائمة المتصفح: ⋮ ← تثبيت التطبيق", ""); return; }
+  d.prompt();
+  d.userChoice.then(r => {
+    if (r.outcome === "accepted") { hideInstallBar(); localStorage.setItem("install_hidden", "1"); toast("تم التثبيت. افتحها من شاشتك.", "gold"); }
+    window.__deferred = null;
+  }).catch(() => {});
+}
+let installTimer = null;
+function hideInstallBar() {
+  const b = $("#installBar"); if (b) b.hidden = true;
+  document.body.classList.remove("hasInstall");
+  clearTimeout(installTimer);
+}
+function updateInstallBar() {
+  const b = $("#installBar");
+  if (!b) return;
+  const ok = window.__deferred && !localStorage.getItem("install_hidden") && CUR !== "title" && CUR !== "create";
+  if (!ok) { hideInstallBar(); return; }
+  if (b.hidden) {
+    b.hidden = false; document.body.classList.add("hasInstall");
+    clearTimeout(installTimer);
+    installTimer = setTimeout(() => hideInstallBar(), 16000);
+  }
+}
+</script>
+<style>
+:root{--fs:1;--speed:.5s}
+body{font-size:calc(16px * var(--fs))}
+#todChip{font-size:9.5px;padding:1px 7px;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold2);border:1px solid var(--line2);border-radius:99px;background:rgba(230,181,103,.1);font-family:var(--ui)}
+.prose p{animation-duration:var(--speed,.5s)}
+body.big-text .prose{font-size:17.5px;line-height:2.05}
+body.rm *,body.rm *::before,body.rm *::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+#cbFoeImg{-webkit-mask-image:radial-gradient(ellipse 74% 80% at 50% 46%,#000 58%,transparent 88%);mask-image:radial-gradient(ellipse 74% 80% at 50% 46%,#000 58%,transparent 88%)}
+.cb-tab{font-size:11px}
+.act:active{transform:scale(.985)}
+.spell-row .s-c{white-space:nowrap}
+.loc .l-t .pill{font-size:9px;vertical-align:middle}
+@media (max-width:360px){.tb-name b{max-width:78px}.tb-gold{font-size:11px}}
+.story-face{position:absolute;bottom:30px;inset-inline-start:14px;width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid rgba(230,181,103,.65);box-shadow:0 8px 24px rgba(0,0,0,.75),0 0 0 4px rgba(8,11,20,.75);z-index:3;animation:fadeUp .45s ease both}
+.story-face[hidden]{display:none}
+.story-pet{position:absolute;bottom:34px;inset-inline-end:14px;width:56px;height:56px;object-fit:contain;z-index:3;animation:petFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.65));border-radius:50%}
+.story-pet[hidden]{display:none}
+@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+body.hasInstall .screen{padding-bottom:calc(96px + var(--safe-b))}
+body.hasInstall #scr-title .title-body{padding-bottom:calc(104px + var(--safe-b))}
+body.hasInstall #scr-story{padding-bottom:0}
+body.hasInstall #scr-story .story-body{padding-bottom:calc(104px + var(--safe-b))}
+body.hasInstall #scr-combat .cb-wrap{padding-bottom:calc(96px + var(--safe-b))}
+.face-glow{box-shadow:0 0 26px rgba(230,181,103,.35),0 8px 24px rgba(0,0,0,.75)}
+
+.story-hero img.story-pet{width:56px;height:56px;object-fit:contain;object-position:center;position:absolute;bottom:34px;inset-inline-end:14px;z-index:3;animation:petFloat 3.6s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.65))}
+.story-hero img.story-face{width:62px;height:62px;object-fit:cover;object-position:50% 26%;position:absolute;bottom:30px;inset-inline-start:14px;z-index:4;border-radius:50%;border:2px solid rgba(230,181,103,.65);box-shadow:0 8px 24px rgba(0,0,0,.75),0 0 0 4px rgba(8,11,20,.75)}
+.foe img{max-width:100%;max-height:100%}
+#cbFoeImg{filter:drop-shadow(0 20px 40px rgba(0,0,0,.8))}
+.bar{height:11px}
+.bar-txt{font-size:9px}
+#installBar{background:linear-gradient(180deg,rgba(24,33,52,1),rgba(11,16,28,1))}
+
+/* --- toasts never cover the reading area --- */
+#toast{top:calc(70px + var(--safe-t));bottom:auto;transform:translate(-50%,0);z-index:60;width:calc(100% - 32px);max-width:380px}
+body.in-combat #toast{top:calc(8px + var(--safe-t))}
+.toast{padding:7px 12px;font-size:11.5px;line-height:1.5}
+/* --- compact install bar --- */
+#installBar{padding:6px 8px;border-radius:12px;gap:8px;inset-inline:10px;bottom:calc(8px + var(--safe-b))}
+#ibIcon{width:26px;height:26px;border-radius:7px}
+.ib-t b{font-size:11.5px}
+.ib-t span{display:none}
+#installBar .btn.sm{padding:6px 12px;font-size:12px;border-radius:9px}
+#installBar .icon-btn{width:24px;height:24px}
+body.hasInstall .screen{padding-bottom:calc(62px + var(--safe-b))}
+body.hasInstall #scr-story .story-body{padding-bottom:calc(68px + var(--safe-b))}
+body.hasInstall #scr-title .title-body{padding-bottom:calc(26px + var(--safe-b))}
+body.hasInstall #scr-combat .cb-wrap{padding-bottom:calc(58px + var(--safe-b))}
+/* --- combat grouping --- */
+.foe{background:radial-gradient(60% 70% at 50% 45%,rgba(226,101,80,.14),transparent 70%);border-radius:16px}
+.foe img{height:100%;width:auto;max-width:100%;max-height:100%}
+.foe-meta{flex:0 0 auto;padding:8px 10px 6px;border-radius:13px;background:rgba(10,14,24,.6);border:1px solid rgba(230,181,103,.14)}
+.foe-n{font-size:15.5px;color:#f3d9c9}
+.foe-meta .bar{margin-top:5px}
+.cb-me{padding:8px 10px 6px;border-radius:13px;background:rgba(10,14,24,.6);border:1px solid rgba(230,181,103,.14)}
+.cb-me .bar{margin-top:5px}
+.bar-txt{direction:ltr;unicode-bidi:isolate}
+.cb-top{opacity:.8}
+
+.cb-log{max-height:52px;padding:4px 9px}
+.cb-list{max-height:150px}
+.chips:empty{display:none}
+.foe{min-height:186px;position:relative}
+.foe::after{content:"";position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:58%;height:12px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.65),transparent 72%);pointer-events:none}
+.foe img{height:100%;width:auto;max-width:100%}
+.foe-meta{padding:6px 9px 5px}
+.cb-me{padding:6px 9px 4px}
+.cb-acts{gap:6px}
+.act{padding:8px 10px}
+</style>
+</body>
+</html>
