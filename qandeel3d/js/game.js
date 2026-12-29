@@ -36,14 +36,15 @@ G.init = function(){
   G.sun = new THREE.DirectionalLight(0xffd9a0, 1.0);
   G.sun.position.set(20, 30, 12);
   scene.add(G.sun);
-  G.hemi = new THREE.HemisphereLight(0x9db6d8, 0x5a4a34, 0.8);
+  G.hemi = new THREE.HemisphereLight(0xa8c0e0, 0x7a6a80, 0.85);
   scene.add(G.hemi);
-  G.ambient = new THREE.AmbientLight(0x46567e, 0.5);
+  G.ambient = new THREE.AmbientLight(0x5a6ea0, 0.45);
   scene.add(G.ambient);
 
   // المكان
   Q.buildShell(scene);
   Q.buildProps(scene);
+  Q.buildDetail(scene);
   G.initLightPool();
 
   // الشخصيات
@@ -61,7 +62,7 @@ G.init = function(){
   };
 
   // كاميرا
-  G.cam = { yaw: Math.PI*0.85 + Math.PI, pitch: -0.16, dist: 5.8, curDist: 5.8, target: new THREE.Vector3(), lastDrag: -9 };
+  G.cam = { yaw: Math.PI*0.85 + Math.PI, pitch: -0.10, dist: 5.6, curDist: 5.6, target: new THREE.Vector3(), lastDrag: -9 };
   G.camera.position.set(3.2, 3, 12);
 
   // جزيئات السحر
@@ -378,6 +379,10 @@ G.updateCamera = function(dt){
     finalPos.lerp(target, 0.22);
     guard++;
   }
+  // هزة راس خفيفة مع المشي
+  G.bobT = (G.bobT || 0) + dt * (2.2 + p.speed * 2.6);
+  const bobAmp = Math.min(1, p.speed / 2.6) * 0.035;
+  finalPos.y += Math.sin(G.bobT) * bobAmp;
   const smooth = 1 - Math.pow(0.00001, dt);
   cam.position.lerp(finalPos, smooth);
   G._lookAt.lerp(target, smooth * 1.1);
@@ -443,11 +448,36 @@ G.updateSky = function(dt){
   G.sky.starMat.opacity = s.star * 0.9;
   G.sky.disc.position.copy(dir).multiplyScalar(150);
   G.sky.disc.material.color.copy(s.sun);
-  G.sky.disc.material.opacity = night ? 0.55 : 0.35;
+  G.sky.disc.material.opacity = night ? 0.0 : 0.42;
+  // القمر
+  if (G.sky.moon){
+    G.sky.moon.position.copy(dir).multiplyScalar(-148);
+    G.sky.moon.position.y = Math.abs(G.sky.moon.position.y) + 8;
+    G.sky.moon.material.opacity = night ? 0.62 : 0.0;
+  }
+  // سحاب بيتحرك وبياخد لون السما
+  if (G.sky.clouds1){
+    G.sky.clouds1.rotation.y += dt * 0.0045;
+    G.sky.clouds2.rotation.y += dt * 0.0072;
+    const cc = s.hor.clone().lerp(new THREE.Color(0xffffff), 0.55);
+    G.sky.cloudMat1.color.copy(cc);
+    G.sky.cloudMat2.color.copy(s.top.clone().lerp(new THREE.Color(0xffffff), 0.35));
+    const dayFade = 0.22 + (1 - s.star) * 0.5;
+    G.sky.cloudMat1.opacity = G.settings.quality === 'low' ? 0 : dayFade;
+    G.sky.cloudMat2.opacity = G.settings.quality === 'low' ? 0 : dayFade * 0.55;
+  }
 
   // ضباب
   const inside = G.isInside();
   const fogCol = s.hor.clone().lerp(new THREE.Color(inside ? 0x1b1a26 : 0x222b40), inside ? 0.62 : 0.5);
+  // الضباب بيمسك لون الفوانيس بالليل
+  if (s.lamp > 0.35){
+    const near = G.nearestLit ? G.nearestLit() : null;
+    if (near && near.dist < 9){
+      const k = (1 - near.dist / 9) * s.lamp * 0.55;
+      fogCol.lerp(new THREE.Color(0xffa955), k);
+    }
+  }
   G.scene.fog.color.copy(fogCol);
   G.scene.fog.near = inside ? 14 : 34;
   G.scene.fog.far = inside ? 62 : 120;
@@ -578,4 +608,17 @@ G.applyQuality = function(){
   if (G.lightPool){
     G.lightPool.forEach((l, i) => { l.visible = i < G.poolCount; });
   }
+  if (Q.shadows) Q.shadows.forEach(m => { m.visible = q !== 'low'; });
+  G.particles = q === 'low' ? 0.45 : q === 'high' ? 1.3 : 1;
+};
+
+G.nearestLit = function(){
+  let best = null;
+  for (let i = 0; i < Q.items.length; i++){
+    const o = Q.items[i];
+    if (o.kind !== 'light' || !o.lit) continue;
+    const d = Math.hypot(o.pos.x - G.player.pos.x, o.pos.z - G.player.pos.z);
+    if (!best || d < best.dist) best = { o, dist: d };
+  }
+  return best;
 };

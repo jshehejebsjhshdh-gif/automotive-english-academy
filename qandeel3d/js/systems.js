@@ -8,10 +8,11 @@ G.toast = function(text, ms){
   el.className = 'toast-item';
   el.textContent = text;
   box.appendChild(el);
+  while (box.children.length > 2) box.removeChild(box.firstChild);
   setTimeout(() => {
     el.style.transition = 'opacity .35s'; el.style.opacity = '0';
     setTimeout(() => el.remove(), 380);
-  }, ms || 3200);
+  }, ms || 2400);
 };
 
 G.refreshHud = function(){
@@ -599,6 +600,12 @@ G.boot = function(){
   if (G.hasSave()) G.$('btn-continue').classList.remove('hidden');
   // اختبار
   G.debug = true;
+  // السيرفس وركر بتاع اللعبة نفسه
+  if ('serviceWorker' in navigator){
+    try {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    } catch (e) {}
+  }
 };
 
 G.bindScreens = function(){

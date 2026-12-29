@@ -5,17 +5,17 @@ Q.buildShell = function(scene){
   const root = new THREE.Group();
   scene.add(root);
 
-  Q.M.stone   = Q.mat.toon(0xc2b6a4, { map: Q.tex.stone });
-  Q.M.plaster = Q.mat.toon(0xdcc298, { map: Q.tex.plaster });
-  Q.M.plasterD= Q.mat.toon(0xb09a76, { map: Q.tex.plaster });
+  Q.M.stone   = Q.mat.toon(0xe0d6c6, { map: Q.tex.stone });
+  Q.M.plaster = Q.mat.toon(0xf4e6ca, { map: Q.tex.plaster });
+  Q.M.plasterD= Q.mat.toon(0xd6c2a0, { map: Q.tex.plaster });
   Q.M.tile    = Q.mat.toon(0xffffff, { map: Q.tex.tile });
   Q.M.wood    = Q.mat.toon(0x8a6238, { map: Q.tex.wood });
   Q.M.woodDark= Q.mat.toon(0x3b2418, { map: Q.tex.wood });
   Q.M.brass   = Q.mat.toon(0xc08a3a);
   Q.M.iron    = Q.mat.toon(0x4a4a52);
   Q.M.rug     = Q.mat.toon(0xffffff, { map: Q.tex.rug });
-  Q.M.ceil    = Q.mat.toon(0x8a7659);
-  Q.M.stoneD  = Q.mat.toon(0x9b8f7d);
+  Q.M.ceil    = Q.mat.toon(0xa8946f);
+  Q.M.stoneD  = Q.mat.toon(0xc0b3a0);
 
   function floor(x1, z1, x2, z2, mat, y){
     const w = x2 - x1, d = z2 - z1;

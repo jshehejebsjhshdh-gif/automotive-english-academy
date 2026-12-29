@@ -85,9 +85,9 @@ Q.buildProps = function(scene){
   basin.position.y = 0.4; fount.add(basin);
   const rim = new THREE.Mesh(new THREE.CylinderGeometry(2.62, 2.62, 0.16, 8), Q.M.stone);
   rim.position.y = 0.84; fount.add(rim);
-  const waterMat = Q.mat.toon(0x2a6b72, { map: Q.tex.water, emissive: 0x0b2a2e, emissiveIntensity: 0.4 });
+  const waterMat = Q.mat.toon(0x3fa0a8, { map: Q.tex.water, emissive: 0x1b5a60, emissiveIntensity: 0.7 });
   const water = new THREE.Mesh(new THREE.CircleGeometry(2.32, 8), waterMat);
-  water.rotation.x = -Math.PI/2; water.position.y = 0.72; fount.add(water);
+  water.rotation.x = -Math.PI/2; water.position.y = 0.78; fount.add(water);
   Q.anim.push((dt) => { waterMat.map.offset.x += dt*0.012; waterMat.map.offset.y += dt*0.008; });
   const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 1.7, 8), Q.M.stoneD);
   pillar.position.y = 1.5; fount.add(pillar);

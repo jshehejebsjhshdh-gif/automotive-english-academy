@@ -56,6 +56,18 @@ G.burst = function(pos, color, count, speed, life, size){
   G.fx.bursts.push({ pts, geo, mat, vel, t: 0, life: life || 0.7 });
 };
 
+/* وميض اصطدام */
+G.flashAt = function(pos, color){
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: Q.tex.glow, color: color || 0xffd9a0, transparent: true, opacity: 0.95,
+    blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+  }));
+  sp.position.copy(pos);
+  sp.scale.setScalar(1.0);
+  G.scene.add(sp);
+  G.fx.bursts.push({ sprite: sp, t: 0, life: 0.34, isSprite: true });
+};
+
 /* حلقة هواء */
 G.ring = function(pos, color, maxR, life){
   const geo = new THREE.RingGeometry(0.4, 0.62, 28);
@@ -100,6 +112,7 @@ G.updateSpells = function(dt){
       G.scene.remove(p.pts); p.pts.geometry.dispose();
       G.scene.remove(p.light);
       fx.proj.splice(i, 1);
+      G.flashAt(p.pos, 0xffd9a0);
       if (p.onHit) p.onHit(p.pos.clone());
     }
   }
@@ -108,6 +121,16 @@ G.updateSpells = function(dt){
   for (let i = fx.bursts.length - 1; i >= 0; i--){
     const b = fx.bursts[i];
     b.t += dt;
+    if (b.isSprite){
+      const k = b.t / b.life;
+      b.sprite.scale.setScalar(1.0 + k * 3.4);
+      b.sprite.material.opacity = Math.max(0, 0.95 * (1 - k));
+      if (k >= 1){
+        G.scene.remove(b.sprite); b.sprite.material.dispose();
+        fx.bursts.splice(i, 1);
+      }
+      continue;
+    }
     const a = b.geo.attributes.position.array;
     for (let j = 0; j < b.vel.length; j++){
       const v = b.vel[j];

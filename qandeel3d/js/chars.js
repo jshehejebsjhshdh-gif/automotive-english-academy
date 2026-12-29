@@ -36,31 +36,37 @@ Q.makeHuman = function(cfg){
 
   /* ----- جسم ----- */
   const hips = new THREE.Group();
-  hips.position.y = 0.86 * c.height;
+  hips.position.y = 0.92 * c.height;
   body.add(hips);
 
   const torso = new THREE.Group();
   hips.add(torso);
 
-  const chest = part(new THREE.BoxGeometry(0.44*c.build, 0.46, 0.24), matRobe, 0, 0.24, 0, true);
+  const chest = part(new THREE.BoxGeometry(0.42*c.build, 0.50, 0.235), matRobe, 0, 0.26, 0, true);
   chest.geometry.translate(0, 0, 0);
   torso.add(chest);
   // صدر/ياقة
-  torso.add(part(new THREE.BoxGeometry(0.30*c.build, 0.16, 0.25), matSash, 0, 0.40, 0.005, false));
+  torso.add(part(new THREE.BoxGeometry(0.31*c.build, 0.15, 0.255), matSash, 0, 0.44, 0.004, false));
+  // كتاف
+  torso.add(part(new THREE.BoxGeometry(0.13, 0.10, 0.22), matSash, -0.24*c.build, 0.42, 0, false));
+  torso.add(part(new THREE.BoxGeometry(0.13, 0.10, 0.22), matSash, 0.24*c.build, 0.42, 0, false));
   // حزام
   torso.add(part(new THREE.BoxGeometry(0.42*c.build, 0.09, 0.25), matSash, 0, 0.02, 0, false));
 
   // عباءة/جبة من الوسط لتحت
-  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.24*c.build, 0.40*c.build, 0.92, 9, 1, true), matRobe2);
-  skirt.position.y = -0.44;
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.25*c.build, 0.42*c.build, 0.98, 9, 1, true), matRobe2);
+  skirt.position.y = -0.47;
   const skirtOl = new THREE.Mesh(skirt.geometry, OL);
   skirtOl.scale.setScalar(1.045);
   skirt.add(skirtOl);
   hips.add(skirt);
+  const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.43*c.build, 0.44*c.build, 0.09, 9, 1, true), matTrim);
+  hem.position.y = -0.93;
+  hips.add(hem);
 
   /* ----- راس ----- */
   const head = new THREE.Group();
-  head.position.y = 0.60;
+  head.position.y = 0.63;
   torso.add(head);
   const skull = part(new THREE.SphereGeometry(0.165, 12, 10), matSkin, 0, 0.02, 0, true);
   skull.scale.set(0.96, 1.02, 0.94);
@@ -75,8 +81,19 @@ Q.makeHuman = function(cfg){
     const capOl = new THREE.Mesh(cap.geometry, OL); capOl.scale.setScalar(1.04); cap.add(capOl);
     head.add(cap);
   }
+  if (c.hairStyle !== 'none'){
+    // غرّة
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.085, 0.10), matHair);
+    fr.position.set(0, 0.115, 0.115); fr.rotation.x = -0.25;
+    head.add(fr);
+    // خصلات جانبية
+    const l1 = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.20, 0.09), matHair);
+    l1.position.set(-0.155, 0.0, 0.055);
+    const l2 = l1.clone(); l2.position.x = 0.155;
+    head.add(l1, l2);
+  }
   if (c.hairStyle === 'long'){
-    const back = part(new THREE.BoxGeometry(0.26, 0.42, 0.12), matHair, 0, -0.16, -0.11);
+    const back = part(new THREE.BoxGeometry(0.27, 0.46, 0.13), matHair, 0, -0.17, -0.10);
     head.add(back);
   }
   if (c.hairStyle === 'scarf'){
@@ -93,27 +110,37 @@ Q.makeHuman = function(cfg){
 
   // عيون أنمي
   const eyes = new THREE.Group();
-  eyes.position.set(0, 0.03, 0.148);
+  eyes.position.set(0, 0.028, 0.145);
   head.add(eyes);
-  const eyeL = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.086), matWhite);
-  eyeL.position.set(-0.062, 0, 0.004);
-  const eyeR = eyeL.clone(); eyeR.position.x = 0.062;
+  const matIris = Q.mat.toon(c.iris != null ? c.iris : 0x5a3a22);
+  const eyeL = new THREE.Mesh(new THREE.PlaneGeometry(0.088, 0.104), matWhite);
+  eyeL.position.set(-0.068, 0, 0.004);
+  const eyeR = eyeL.clone(); eyeR.position.x = 0.068;
   eyes.add(eyeL, eyeR);
-  const pupL = new THREE.Mesh(new THREE.PlaneGeometry(0.042, 0.058), matDark);
-  pupL.position.set(-0.062, -0.004, 0.008);
-  const pupR = pupL.clone(); pupR.position.x = 0.062;
+  const pupL = new THREE.Mesh(new THREE.PlaneGeometry(0.056, 0.074), matIris);
+  pupL.position.set(-0.068, -0.004, 0.008);
+  const pupR = pupL.clone(); pupR.position.x = 0.068;
   eyes.add(pupL, pupR);
-  const hiL = new THREE.Mesh(new THREE.PlaneGeometry(0.016, 0.02), matWhite);
-  hiL.position.set(-0.052, 0.014, 0.012);
-  const hiR = hiL.clone(); hiR.position.x = 0.072;
+  const pup2L = new THREE.Mesh(new THREE.PlaneGeometry(0.028, 0.042), matDark);
+  pup2L.position.set(-0.068, -0.006, 0.011);
+  const pup2R = pup2L.clone(); pup2R.position.x = 0.068;
+  eyes.add(pup2L, pup2R);
+  const hiL = new THREE.Mesh(new THREE.PlaneGeometry(0.021, 0.026), matWhite);
+  hiL.position.set(-0.052, 0.021, 0.014);
+  const hiR = hiL.clone(); hiR.position.x = 0.084;
   eyes.add(hiL, hiR);
+  // رمش علوي
+  const lashL = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.012, 0.012), matHair);
+  lashL.position.set(-0.068, 0.056, 0.148);
+  const lashR = lashL.clone(); lashR.position.x = 0.068;
+  head.add(lashL, lashR);
   // حواجب
   const browGeo = new THREE.BoxGeometry(0.075, 0.016, 0.016);
   const browL = new THREE.Mesh(browGeo, matHair); browL.position.set(-0.062, 0.072, 0.15);
   const browR = new THREE.Mesh(browGeo, matHair); browR.position.set(0.062, 0.072, 0.15);
   head.add(browL, browR);
   // فم
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.012, 0.012), matDark);
+  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.014, 0.012), matDark);
   mouth.position.set(0, -0.062, 0.15);
   head.add(mouth);
 
@@ -151,10 +178,10 @@ Q.makeHuman = function(cfg){
   function leg(side){
     const g = new THREE.Group();
     g.position.set(side * 0.10 * c.build, 0, 0);
-    g.add(part(new THREE.BoxGeometry(0.12, 0.48, 0.12), matDark, 0, -0.24, 0, true));
+    g.add(part(new THREE.BoxGeometry(0.13, 0.54, 0.13), matDark, 0, -0.27, 0, true));
     const shin = new THREE.Group();
-    shin.position.y = -0.48;
-    shin.add(part(new THREE.BoxGeometry(0.105, 0.42, 0.105), matDark, 0, -0.21, 0, false));
+    shin.position.y = -0.54;
+    shin.add(part(new THREE.BoxGeometry(0.115, 0.44, 0.115), matDark, 0, -0.22, 0, false));
     shin.add(part(new THREE.BoxGeometry(0.13, 0.07, 0.22), matTrim, 0, -0.42, 0.045, false));
     g.add(shin);
     hips.add(g);
@@ -289,10 +316,10 @@ Q.makeHuman = function(cfg){
 
 /* ================= طاقم «قنديل» ================= */
 Q.castDefs = {
-  hero:  { robe: 0x3b4380, robe2: 0x323a6c, sash: 0xc99a4b, hair: 0x3b2f48, skin: 0xd8a878, hairStyle: 'short', height: 1.0, build: 1.0 },
-  nour:  { robe: 0x2c7a70, robe2: 0x256861, sash: 0xd8b25e, hair: 0x3c2b3a, skin: 0xd9ab84, hairStyle: 'long', height: 0.95, build: 0.92 },
+  hero:  { robe: 0x3b4380, robe2: 0x323a6c, sash: 0xc99a4b, hair: 0x3b2f48, iris: 0x4a3420, skin: 0xd8a878, hairStyle: 'short', height: 1.0, build: 1.0 },
+  nour:  { robe: 0x2c7a70, robe2: 0x256861, sash: 0xd8b25e, hair: 0x3c2b3a, iris: 0x3a5a2a, skin: 0xd9ab84, hairStyle: 'long', height: 0.95, build: 0.92 },
   seif:  { robe: 0x94683c, robe2: 0x7e5832, sash: 0x8a6a3a, hair: 0x30211a, skin: 0x8a5a3a, hairStyle: 'short', height: 1.05, build: 1.08 },
-  hosam: { robe: 0x8c3149, robe2: 0x74273b, sash: 0xd8b25e, hair: 0x2a1f2c, skin: 0xd5a37c, hairStyle: 'short', height: 1.02, build: 1.04, trim: 0xe8bd72 },
-  hamed: { robe: 0xe6dcc4, robe2: 0xd8ccb0, sash: 0x7a5a2a, hair: 0xcfc7b8, skin: 0xc99a72, hairStyle: 'short', height: 1.03, build: 1.05, beard: true },
-  hanem: { robe: 0x3d2a3c, robe2: 0x32202f, sash: 0xb8863a, hair: 0x2a1c1a, skin: 0xc99a72, hairStyle: 'scarf', height: 0.88, build: 1.16, trim: 0x8a3a44 }
+  hosam: { robe: 0x8c3149, robe2: 0x74273b, sash: 0xd8b25e, hair: 0x2a1f2c, iris: 0x2a2a3a, skin: 0xd5a37c, hairStyle: 'short', height: 1.02, build: 1.04, trim: 0xe8bd72 },
+  hamed: { robe: 0xe6dcc4, robe2: 0xd8ccb0, sash: 0x7a5a2a, hair: 0xcfc7b8, iris: 0x4a4a3a, skin: 0xc99a72, hairStyle: 'short', height: 1.03, build: 1.05, beard: true },
+  hanem: { robe: 0x3d2a3c, robe2: 0x32202f, sash: 0xb8863a, hair: 0x2a1c1a, iris: 0x3a2a1a, skin: 0xc99a72, hairStyle: 'scarf', height: 0.88, build: 1.16, trim: 0x8a3a44 }
 };

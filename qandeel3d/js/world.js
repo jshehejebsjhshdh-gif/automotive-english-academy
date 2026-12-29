@@ -34,11 +34,11 @@ Q.tex = {};
 
   // أرضية حجرية: بلاطات كبيرة
   Q.tex.stone = tex(512, (g, s) => {
-    g.fillStyle = '#7e7466'; g.fillRect(0, 0, s, s);
+    g.fillStyle = '#b8ada0'; g.fillRect(0, 0, s, s);
     const n = 4, cell = s/n;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
       const v = 0.82 + Math.random()*0.3;
-      g.fillStyle = 'rgb(' + Math.round(126*v) + ',' + Math.round(116*v) + ',' + Math.round(102*v) + ')';
+      g.fillStyle = 'rgb(' + Math.round(196*v) + ',' + Math.round(186*v) + ',' + Math.round(172*v) + ')';
       g.fillRect(x*cell+2, y*cell+2, cell-4, cell-4);
     }
     g.strokeStyle = 'rgba(40,34,28,.55)'; g.lineWidth = 3;
@@ -51,9 +51,9 @@ Q.tex = {};
 
   // جبس/حجر الجدران
   Q.tex.plaster = tex(512, (g, s) => {
-    g.fillStyle = '#a8906a'; g.fillRect(0, 0, s, s);
+    g.fillStyle = '#ddcaa8'; g.fillRect(0, 0, s, s);
     for (let i = 0; i < 60; i++){
-      g.fillStyle = 'rgba(' + (120 + Math.random()*70) + ',' + (100 + Math.random()*60) + ',' + (70 + Math.random()*50) + ',.18)';
+      g.fillStyle = 'rgba(' + (190 + Math.random()*55) + ',' + (170 + Math.random()*55) + ',' + (140 + Math.random()*45) + ',.16)';
       g.beginPath(); g.arc(Math.random()*s, Math.random()*s, 20 + Math.random()*70, 0, 7); g.fill();
     }
     noise(g, s, 3000, 0.14, true); noise(g, s, 2200, 0.18, false);
@@ -134,6 +134,48 @@ Q.tex = {};
     noise(g, s, 700, 0.2, false);
   }, 1, 1);
 
+
+  // شريط نقش محفور (زخرفة إسلامية بإحساس بارز)
+  Q.tex.carve = tex(512, (g, s) => {
+    g.fillStyle = '#c9ae82'; g.fillRect(0, 0, s, s);
+    const gold = 'rgba(246,224,182,.85)', dark = 'rgba(96,72,44,.55)';
+    function star(cx, cy, R, col, off){
+      g.strokeStyle = col; g.lineWidth = 5; g.beginPath();
+      for (let k = 0; k < 16; k++){
+        const a = k/16*Math.PI*2, r = k % 2 ? R*0.5 : R;
+        const x = cx + Math.cos(a)*r + (off||0), y = cy + Math.sin(a)*r + (off||0);
+        k ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.closePath(); g.stroke();
+    }
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++){
+      const cx = s*0.25 + i*s*0.5, cy = s*0.25 + j*s*0.5;
+      star(cx, cy, s*0.19, dark, 2);       // ظل
+      star(cx, cy, s*0.19, gold, -1);      // ضوء
+      star(cx, cy, s*0.10, gold, 0);
+      g.strokeStyle = dark; g.lineWidth = 3;
+      g.strokeRect(cx - s*0.235, cy - s*0.235, s*0.47, s*0.47);
+      g.strokeStyle = gold; g.lineWidth = 2;
+      g.strokeRect(cx - s*0.235, cy - s*0.235, s*0.47, s*0.47);
+    }
+    noise(g, s, 900, 0.12, false);
+  }, 1, 1);
+
+  // سحاب ناعم
+  Q.tex.cloud = tex(512, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    for (let i = 0; i < 46; i++){
+      const x = Math.random()*s, y = Math.random()*s;
+      const r = 26 + Math.random()*80;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      const a = 0.10 + Math.random()*0.22;
+      gr.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+      gr.addColorStop(0.55, 'rgba(255,255,255,' + (a*0.45).toFixed(3) + ')');
+      gr.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+  }, 1, 1);
+
   // بقعة ضوء ناعمة (للجزيئات)
   Q.tex.glow = tex(128, (g, s) => {
     const gr = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
@@ -152,7 +194,7 @@ Q.rim = {
 };
 
 Q.gradient = (function(){
-  const data = new Uint8Array([96, 96, 96, 255,  150, 150, 150, 255,  205, 205, 205, 255,  255, 255, 255, 255]);
+  const data = new Uint8Array([152, 152, 152, 255,  192, 192, 192, 255,  226, 226, 226, 255,  255, 255, 255, 255]);
   const t = new THREE.DataTexture(data, 4, 1, THREE.RGBAFormat);
   t.minFilter = t.magFilter = THREE.NearestFilter;
   t.generateMipmaps = false;
@@ -336,8 +378,26 @@ Q.makeSky = function(scene){
   const disc = new THREE.Mesh(new THREE.CircleGeometry(7, 24), Q.mat.basic(0xfff0cf, { opacity: 0.9, map: Q.tex.glow }));
   disc.frustumCulled = false;
   scene.add(disc);
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(5.2, 24), Q.mat.basic(0xdfe8ff, { opacity: 0.85, map: Q.tex.glow }));
+  moon.frustumCulled = false;
+  scene.add(moon);
 
-  return { mesh: sky, mat, stars, starMat, disc };
+  // سحاب: طبقتين بتلفّوا ببطء
+  const cloudMat1 = new THREE.MeshBasicMaterial({
+    map: Q.tex.cloud, transparent: true, opacity: 0.55, depthWrite: false,
+    side: THREE.BackSide, blending: THREE.NormalBlending, fog: false, color: 0xffffff
+  });
+  const cloudMat2 = cloudMat1.clone();
+  cloudMat2.opacity = 0.32;
+  const cg = new THREE.SphereGeometry(168, 24, 10, 0, Math.PI*2, 0, Math.PI*0.40);
+  const clouds1 = new THREE.Mesh(cg, cloudMat1);
+  const clouds2 = new THREE.Mesh(cg, cloudMat2);
+  clouds2.scale.setScalar(0.92);
+  clouds2.position.y = 12;
+  clouds1.frustumCulled = false; clouds2.frustumCulled = false;
+  scene.add(clouds1, clouds2);
+
+  return { mesh: sky, mat, stars, starMat, disc, moon, clouds1, clouds2, cloudMat1, cloudMat2 };
 };
 
 /* ---------- جدول الوقت والليل ---------- */
@@ -346,10 +406,10 @@ Q.skyKeys = [
   { t: 4.6,  top:0x0a1024, hor:0x1b2340, sun:0xa9bede, sunI:0.24, hemiS:0x1c2542, hemiG:0x0a0c14, hemiI:0.36, lamp:1.00, star:0.95 },
   { t: 6.1,  top:0x2b3155, hor:0xc07a4e, sun:0xffb070, sunI:0.55, hemiS:0x4a4460, hemiG:0x2a2118, hemiI:0.55, lamp:0.55, star:0.18 },
   { t: 7.6,  top:0x6d8cbb, hor:0xe3c39a, sun:0xffd8a8, sunI:0.95, hemiS:0x9db6d8, hemiG:0x5a4a34, hemiI:0.80, lamp:0.08, star:0.00 },
-  { t: 11.5, top:0x88b2d8, hor:0xdfe6ea, sun:0xfff4dc, sunI:1.15, hemiS:0xbcd2ea, hemiG:0x6a5b44, hemiI:0.95, lamp:0.00, star:0.00 },
+  { t: 11.5, top:0x6fa8dc, hor:0xe8f0f4, sun:0xfff4dc, sunI:1.15, hemiS:0xbcd2ea, hemiG:0x6a5b44, hemiI:0.95, lamp:0.00, star:0.00 },
   { t: 15.5, top:0x8ab4dc, hor:0xf7d9a8, sun:0xffe6bc, sunI:1.15, hemiS:0xbcd4ec, hemiG:0x7a6448, hemiI:0.95, lamp:0.05, star:0.00 },
-  { t: 18.0, top:0x3f4a7c, hor:0xe8a06a, sun:0xffb06a, sunI:0.86, hemiS:0x7d8ab0, hemiG:0x4a3d34, hemiI:0.78, lamp:0.55, star:0.08 },
-  { t: 19.6, top:0x16204a, hor:0x5a5578, sun:0xd9b090, sunI:0.34, hemiS:0x3a4a78, hemiG:0x1c1e2c, hemiI:0.5, lamp:0.95, star:0.6 },
+  { t: 18.0, top:0x4a5a9a, hor:0xffb377, sun:0xffb06a, sunI:0.86, hemiS:0x7d8ab0, hemiG:0x4a3d34, hemiI:0.78, lamp:0.55, star:0.08 },
+  { t: 19.6, top:0x1c2a5e, hor:0x7a6288, sun:0xd9b090, sunI:0.34, hemiS:0x3a4a78, hemiG:0x1c1e2c, hemiI:0.5, lamp:0.95, star:0.6 },
   { t: 22.0, top:0x070b18, hor:0x121a30, sun:0x9fb6d8, sunI:0.22, hemiS:0x18213c, hemiG:0x07090f, hemiI:0.34, lamp:1.00, star:1.00 },
   { t: 24.0, top:0x05080f, hor:0x0c1428, sun:0x9fb6d8, sunI:0.22, hemiS:0x18213c, hemiG:0x07090f, hemiI:0.34, lamp:1.00, star:1.00 }
 ];
@@ -380,4 +440,48 @@ Q.clockLabel = function(t){
   if (t < 19.4) return 'المغرب';
   if (t < 22) return 'بالليل';
   return 'آخر الليل';
+};
+
+/* ---------- دمج الأشكال الثابتة: يقلل نداءات الرسم ---------- */
+Q.mergeStatic = function(group){
+  group.updateMatrixWorld(true);
+  const buckets = new Map();
+  const toRemove = [];
+  group.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh) return;
+    if (!o.material || o.material.transparent || o.material.isShaderMaterial) return;
+    if (!o.geometry || !o.geometry.attributes || !o.geometry.attributes.uv) return;
+    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    g.applyMatrix4(o.matrixWorld);
+    const key = o.material.uuid;
+    if (!buckets.has(key)) buckets.set(key, { mat: o.material, geos: [] });
+    buckets.get(key).geos.push(g);
+    toRemove.push(o);
+  });
+  toRemove.forEach(o => { if (o.parent) o.parent.remove(o); });
+  let made = 0;
+  buckets.forEach(({ mat, geos }) => {
+    let total = 0;
+    geos.forEach(g => { total += g.attributes.position.count; });
+    if (total > 65000) return;          // نخليها زي ما هي لو كبيرة
+    const pos = new Float32Array(total*3), nor = new Float32Array(total*3), uv = new Float32Array(total*2);
+    let off = 0, offUv = 0;
+    geos.forEach(g => {
+      pos.set(g.attributes.position.array, off);
+      if (g.attributes.normal) nor.set(g.attributes.normal.array, off);
+      uv.set(g.attributes.uv.array, offUv);
+      off += g.attributes.position.count * 3;
+      offUv += g.attributes.position.count * 2;
+      g.dispose();
+    });
+    const merged = new THREE.BufferGeometry();
+    merged.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    merged.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    merged.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    const m = new THREE.Mesh(merged, mat);
+    m.frustumCulled = false;
+    group.add(m);
+    made++;
+  });
+  return made;
 };
