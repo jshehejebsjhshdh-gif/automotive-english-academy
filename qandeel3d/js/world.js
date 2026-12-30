@@ -174,6 +174,14 @@ Q.tex = {};
       gr.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
     }
+    // الحواف تختفي عشان مفيش خط حاد في السما
+    g.globalCompositeOperation = 'destination-in';
+    const fade = g.createRadialGradient(s/2, s/2, s*0.12, s/2, s/2, s*0.5);
+    fade.addColorStop(0, 'rgba(0,0,0,1)');
+    fade.addColorStop(0.72, 'rgba(0,0,0,.85)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = fade; g.fillRect(0, 0, s, s);
+    g.globalCompositeOperation = 'source-over';
   }, 1, 1);
 
   // بقعة ضوء ناعمة (للجزيئات)
@@ -350,7 +358,9 @@ Q.makeSky = function(scene){
   });
   const sky = new THREE.Mesh(geo, mat);
   sky.frustumCulled = false;
-  scene.add(sky);
+  const group = new THREE.Group();
+  scene.add(group);
+  group.add(sky);
 
   // نجوم
   const N = 420;
@@ -372,15 +382,15 @@ Q.makeSky = function(scene){
   });
   const stars = new THREE.Points(g, starMat);
   stars.frustumCulled = false;
-  scene.add(stars);
+  group.add(stars);
 
   // قرص القمر/الشمس
   const disc = new THREE.Mesh(new THREE.CircleGeometry(7, 24), Q.mat.basic(0xfff0cf, { opacity: 0.9, map: Q.tex.glow }));
   disc.frustumCulled = false;
-  scene.add(disc);
+  group.add(disc);
   const moon = new THREE.Mesh(new THREE.CircleGeometry(5.2, 24), Q.mat.basic(0xdfe8ff, { opacity: 0.85, map: Q.tex.glow }));
   moon.frustumCulled = false;
-  scene.add(moon);
+  group.add(moon);
 
   // سحاب: طبقتين بتلفّوا ببطء
   const cloudMat1 = new THREE.MeshBasicMaterial({
@@ -389,15 +399,15 @@ Q.makeSky = function(scene){
   });
   const cloudMat2 = cloudMat1.clone();
   cloudMat2.opacity = 0.32;
-  const cg = new THREE.SphereGeometry(168, 24, 10, 0, Math.PI*2, 0, Math.PI*0.40);
+  const cg = new THREE.SphereGeometry(168, 24, 12, 0, Math.PI*2, 0, Math.PI*0.56);
   const clouds1 = new THREE.Mesh(cg, cloudMat1);
   const clouds2 = new THREE.Mesh(cg, cloudMat2);
   clouds2.scale.setScalar(0.92);
   clouds2.position.y = 12;
   clouds1.frustumCulled = false; clouds2.frustumCulled = false;
-  scene.add(clouds1, clouds2);
+  group.add(clouds1, clouds2);
 
-  return { mesh: sky, mat, stars, starMat, disc, moon, clouds1, clouds2, cloudMat1, cloudMat2 };
+  return { group, mesh: sky, mat, stars, starMat, disc, moon, clouds1, clouds2, cloudMat1, cloudMat2 };
 };
 
 /* ---------- جدول الوقت والليل ---------- */

@@ -65,8 +65,10 @@ Q.lightable = function(o){
 
 Q.setLit = function(obj, on){
   if (!obj) return;
+  if (obj.lit === !!on && obj.flame) { if (Q.rebuildPools) Q.rebuildPools(); return; }
   obj.lit = !!on;
   obj.flame.visible = !!on;
+  if (Q.rebuildPools) Q.rebuildPools();
   if (obj.emitters) obj.emitters.forEach(m => {
     const mat = (m && m.material) ? m.material : m;
     if (mat && mat.emissiveIntensity !== undefined) mat.emissiveIntensity = on ? 1.0 : 0.0;

@@ -36,18 +36,24 @@ G.init = function(){
   G.sun = new THREE.DirectionalLight(0xffd9a0, 1.0);
   G.sun.position.set(20, 30, 12);
   scene.add(G.sun);
-  G.hemi = new THREE.HemisphereLight(0x9fc0e8, 0x4a5268, 0.85);
+  G.hemi = new THREE.HemisphereLight(0xa8c6ec, 0x5a6076, 1.0);
   scene.add(G.hemi);
   G.fill = new THREE.PointLight(0xcfe0ff, 0.6, 9, 2);
   scene.add(G.fill);
-  G.ambient = new THREE.AmbientLight(0x4a5e92, 0.38);
+  G.ambient = new THREE.AmbientLight(0x5a6c9c, 0.5);
   scene.add(G.ambient);
 
   // المكان
   Q.buildShell(scene);
   Q.buildProps(scene);
   Q.buildDetail(scene);
+  // الفسقية قليلة: مش بتحجب كاميرا الحوار
+  Q.colliders.forEach(c => {
+    if (Math.abs(c.minX + 2.7) < 0.01 && Math.abs(c.maxX - 2.7) < 0.01 &&
+        Math.abs(c.minZ + 2.7) < 0.01 && Math.abs(c.maxZ - 2.7) < 0.01) c.low = true;
+  });
   G.initLightPool();
+  Q.rebuildPools();
 
   // الشخصيات
   G.spawnCast();
@@ -89,7 +95,8 @@ G.resize = function(){
   G.renderer.setPixelRatio(pr);
   G.renderer.setSize(w, h, false);
   G.camera.aspect = w / h;
-  G.camera.fov = w / h < 0.62 ? 62 : 56;
+  G.baseFov = w / h < 0.62 ? 62 : 56;
+  G.camera.fov = G.baseFov * (1 - 0.16 * (G.cineT || 0));
   G.camera.updateProjectionMatrix();
   G.vw = w; G.vh = h;
 };
@@ -340,22 +347,18 @@ G.updateNpcs = function(dt){
     n.model.animate(dt, { speed: 0, talking, camDist: dist });
     if (talking) n.model.setMood(G.talkMood || 'neutral');
   }
+  // وقت الحوار اللاعب بيبص على اللي بيكلّمه
+  if (G.talkNpc && G.talkNpc.model){
+    const dx2 = G.talkNpc.pos.x - p.pos.x, dz2 = G.talkNpc.pos.z - p.pos.z;
+    const rel = Math.atan2(dx2, dz2) - G.player.yaw;
+    const look = Math.atan2(Math.sin(rel), Math.cos(rel));
+    G.hero.animate(dt, { speed: 0, talking: false, lookYaw: THREE.MathUtils.clamp(look, -0.7, 0.7), camDist: 4 });
+  }
 };
 
 /* ---------- الكاميرا ---------- */
 G.updateCamera = function(dt){
   const cam = G.camera, p = G.player;
-
-  if (G.cine && G.cine.active){
-    const c = G.cine;
-    c.t = Math.min(1, c.t + dt * 1.6);
-    const k = 1 - Math.pow(0.0001, dt * 2.2);
-    cam.position.lerp(c.pos, k);
-    G._lookAt.lerp(c.look, k);
-    cam.lookAt(G._lookAt);
-    return;
-  }
-
   const target = G._camTarget.set(p.pos.x, p.pos.y + 1.55, p.pos.z);
   const pitch = G.cam.pitch;
   const yaw = G.cam.yaw;
@@ -383,12 +386,29 @@ G.updateCamera = function(dt){
   }
   // هزة راس خفيفة مع المشي
   G.bobT = (G.bobT || 0) + dt * (2.2 + p.speed * 2.6);
-  const bobAmp = Math.min(1, p.speed / 2.6) * 0.035;
+  const bobAmp = Math.min(1, p.speed / 2.6) * 0.035 * (1 - (G.cineT || 0));
   finalPos.y += Math.sin(G.bobT) * bobAmp;
-  const smooth = 1 - Math.pow(0.00001, dt);
+
+  // كاميرا الحوار: بتدخل وبتطلع بنعومة من غير ما تلمس التحكم
+  if (G.cine && G.cine.pos) G.cineLast = G.cine;
+  const wantCine = (G.cine && G.cine.pos) ? 1 : 0;
+  G.cineT = (G.cineT || 0) + (wantCine - (G.cineT || 0)) * Math.min(1, dt * 3.6);
+  if (G.cineT < 0.004) G.cineT = wantCine ? G.cineT : 0;
+  const lookPos = G._camLook.copy(target);
+  if (G.cineT > 0.004 && G.cineLast){
+    const e = G.cineT * G.cineT * (3 - 2 * G.cineT);
+    finalPos.lerp(G.cineLast.pos, e);
+    lookPos.lerp(G.cineLast.look, e);
+  }
+  const smooth = G.cineT > 0.004 ? Math.min(1, dt * 16) : 1 - Math.pow(0.00001, dt);
   cam.position.lerp(finalPos, smooth);
-  G._lookAt.lerp(target, smooth * 1.1);
+  G._lookAt.lerp(lookPos, smooth);
   cam.lookAt(G._lookAt);
+  const wantFov = (G.baseFov || 56) * (1 - 0.17 * G.cineT);
+  if (Math.abs(cam.fov - wantFov) > 0.02){
+    cam.fov += (wantFov - cam.fov) * Math.min(1, dt * 6);
+    cam.updateProjectionMatrix();
+  }
   if (G.fill){
     G._v1.set(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(1.8);
     G.fill.position.copy(cam.position).add(G._v1);
@@ -428,6 +448,8 @@ G.rayDist = function(from, to){
 G._camTarget = new THREE.Vector3();
 G._camDesired = new THREE.Vector3();
 G._camFinal = new THREE.Vector3();
+G._camLook = new THREE.Vector3();
+G.cineT = 0;
 G._lookAt = new THREE.Vector3(0, 1, 0);
 
 /* ---------- الوقت والنور ---------- */
@@ -443,13 +465,13 @@ G.updateSky = function(dt){
   G.sun.intensity = s.sunI * 1.2;
   G.hemi.color.copy(s.hemiS);
   G.hemi.groundColor.copy(s.hemiG);
-  G.hemi.intensity = s.hemiI;
-  G.ambient.intensity = 0.3 + s.hemiI * 0.3;
+  G.hemi.intensity = s.hemiI * 1.35;
+  G.ambient.intensity = 0.42 + s.hemiI * 0.42;
   G.ambient.color.setHex(G.isInside() ? 0x3e4666 : 0x4a5e92);
   // ضوء تعبئة بارد بيمشي مع الكاميرا عشان الشخصية تبان في الضلمة
   if (G.fill){
     const night = THREE.MathUtils.clamp((0.95 - s.hemiI) / 0.45, 0, 1);
-    G.fill.intensity = 0.3 + night * 0.45;
+    G.fill.intensity = 1.6 + night * 3.4;
     G.fill.color.setHex(0xa8c8ff);
   }
   // تلوين الحجر: بارد بالليل، دافي بالنهار — من غير أي تكلفة
@@ -464,6 +486,7 @@ G.updateSky = function(dt){
     set(Q.M.ceil, Q.baseCol.ceil);
   }
 
+  if (G.sky.group) G.sky.group.position.copy(G.camera.position);
   G.sky.mat.uniforms.uTop.value.copy(s.top);
   G.sky.mat.uniforms.uHorizon.value.copy(s.hor);
   G.sky.mat.uniforms.uSunColor.value.copy(s.sun);
@@ -487,7 +510,7 @@ G.updateSky = function(dt){
     G.sky.cloudMat1.color.copy(cc);
     G.sky.cloudMat2.color.copy(s.top.clone().lerp(new THREE.Color(0xffffff), 0.35));
     const dayFade = 0.22 + (1 - s.star) * 0.5;
-    G.sky.cloudMat1.opacity = G.settings.quality === 'low' ? 0 : dayFade;
+    G.sky.cloudMat1.opacity = G.settings.quality === 'low' ? 0 : dayFade * 0.85;
     G.sky.cloudMat2.opacity = G.settings.quality === 'low' ? 0 : dayFade * 0.55;
   }
 
@@ -508,6 +531,7 @@ G.updateSky = function(dt){
 
   // الفوانيس: بور نواة صغير بيتوزّع على أقرب الفوانيس
   G.assignLights(s);
+  if (Q.poolMesh) Q.poolMesh.material.opacity = 0.30 + 0.45 * s.lamp;
 };
 
 G.isInside = function(){
@@ -612,7 +636,8 @@ G.assignLights = function(s){
     l.distance = o.distance || 9;
     const flick = 0.88 + Math.sin(t*0.004 + i*2.1) * 0.08 + Math.sin(t*0.011 + i*1.7) * 0.04;
     const boost = o.mother ? (G.motherBoost || 1) : 1;
-    l.intensity = o.intensity * boost * (0.42 + 0.6 * s.lamp) * flick;
+    l.intensity = o.intensity * boost * (0.42 + 0.6 * s.lamp) * flick * 7.5;
+    l.distance = (o.distance || 9) * 1.25;
   }
 };
 
@@ -634,6 +659,29 @@ G.applyQuality = function(){
   }
   if (Q.shadows) Q.shadows.forEach(m => { m.visible = q !== 'low'; });
   G.particles = q === 'low' ? 0.45 : q === 'high' ? 1.3 : 1;
+};
+
+Q.rebuildPools = function(){
+  if (!Q.poolMesh){
+    Q.poolMesh = new THREE.Mesh(new THREE.BufferGeometry(),
+      new THREE.MeshBasicMaterial({ map: Q.tex.glow, transparent: true, blending: THREE.AdditiveBlending,
+        depthWrite: false, opacity: 0.5, color: 0xffb45a, fog: true }));
+    Q.poolMesh.frustumCulled = false;
+    Q.poolMesh.renderOrder = 2;
+    G.scene.add(Q.poolMesh);
+  }
+  const list = [];
+  Q.items.forEach(o => {
+    if (o.kind !== 'light' || !o.lit) return;
+    const r = (o.distance || 9) * 0.62;
+    const g = new THREE.PlaneGeometry(r * 2, r * 2);
+    g.rotateX(-Math.PI / 2);
+    g.translate(o.pos.x, Q.groundAt(o.pos.x, o.pos.z) + 0.04, o.pos.z);
+    list.push({ geo: g });
+  });
+  if (Q.poolMesh.geometry) Q.poolMesh.geometry.dispose();
+  Q.poolMesh.geometry = list.length ? Q.mergeGeos(list) : new THREE.BufferGeometry();
+  Q.poolMesh.visible = list.length > 0;
 };
 
 G.nearestLit = function(){

@@ -137,6 +137,7 @@ G.dlg = { active: false, lines: [], i: 0, shown: 0, full: '', typing: false, who
 
 G.say = function(who, lines, onDone){
   if (!lines || !lines.length){ if (onDone) onDone(); return; }
+  if (G.npcs) for (const k in G.npcs){ const m = G.npcs[k].model; if (m && m.tag) m.tagHidden = true; }
   G.dlg.active = true;
   G.dlg.lines = lines.slice();
   G.dlg.i = 0;
@@ -214,31 +215,62 @@ G.endDialogue = function(){
   G.cine = null;
   G.state = 'play';
   G.talkNpc = null;
+  if (G.npcs) for (const k in G.npcs){ const m = G.npcs[k].model; if (m && m.tag) m.tagHidden = false; }
   if (done) done();
 };
 
 G.setDialogueCam = function(){
   const npc = G.talkNpc;
+  if (!npc || !npc.model){ G.cine = null; return; }
+  const hh = npc.model.cfg.height || 1;
+  const head = npc.model.head.getWorldPosition(new THREE.Vector3());
+  head.y += 0.10 * hh;
   const p = G.player.pos;
-  if (!npc) { G.cine = null; return; }
-  const a = new THREE.Vector3(p.x, p.y + 1.5, p.z);
-  const b = new THREE.Vector3(npc.pos.x, npc.pos.y + 1.5, npc.pos.z);
-  const mid = a.clone().lerp(b, 0.55);
-  const dir = b.clone().sub(a).setY(0).normalize();
-  const side = new THREE.Vector3(dir.z, 0, -dir.x);
-  // اختار الناحية اللي مفيهاش حيطة
-  let best = null;
-  [1, -1].forEach(sgn => {
-    const cand = mid.clone().add(side.clone().multiplyScalar(3.15 * sgn)).add(dir.clone().multiplyScalar(-0.9));
-    cand.y = mid.y + 0.5;
-    const blocked = G.blocked(cand.x, cand.z, 0.35);
-    if (!blocked && !best) best = cand;
-    else if (!best) best = cand;
+  const ph = new THREE.Vector3(p.x, p.y + 1.52, p.z);
+  const axis = new THREE.Vector3(head.x - p.x, 0, head.z - p.z);
+  if (axis.lengthSq() < 0.0001) axis.set(0, 0, 1);
+  axis.normalize();
+  const side = new THREE.Vector3(-axis.z, 0, axis.x);
+  const tall = (pos) => {
+    for (let i = 0; i < Q.colliders.length; i++){
+      const c = Q.colliders[i];
+      if (c.low) continue;
+      if (pos.x > c.minX - 0.26 && pos.x < c.maxX + 0.26 && pos.z > c.minZ - 0.26 && pos.z < c.maxZ + 0.26) return true;
+    }
+    return false;
+  };
+  // لازم الوش يبان: مفيش حيطة بين الكاميرا والراس
+  const clear = (pos) => {
+    if (tall(pos)) return false;
+    const d = Math.hypot(pos.x - head.x, pos.z - head.z);
+    return G.rayDist(pos, head) >= d - 0.08;
+  };
+  const flat = (pos) => { const q = pos.clone(); q.y = 0; return q; };
+  const cands = [];
+  [[40, 1.55], [-40, 1.55], [65, 1.45], [-65, 1.45], [40, 1.15], [-40, 1.15],
+   [20, 1.65], [-20, 1.65], [85, 1.2], [-85, 1.2]].forEach(t => {
+    const a = t[0] * Math.PI / 180, d = t[1];
+    const dir = axis.clone().multiplyScalar(-Math.cos(a)).add(side.clone().multiplyScalar(Math.sin(a)));
+    cands.push(head.clone().add(dir.multiplyScalar(d)));
   });
-  G.cine = { active: true, pos: best, look: mid, t: 0 };
-  G.camera.position.copy(best);
-  G._lookAt.copy(mid);
-  G.camera.lookAt(mid);
+  // برضه فوق كتف اللاعب
+  cands.push(ph.clone().add(side.clone().multiplyScalar(0.60)).add(axis.clone().multiplyScalar(-0.35)));
+  cands.push(ph.clone().add(side.clone().multiplyScalar(-0.60)).add(axis.clone().multiplyScalar(-0.35)));
+  let pos = null;
+  for (let i = 0; i < cands.length; i++){
+    const c = cands[i];
+    c.y = head.y + 0.14;
+    const gy = Q.groundAt(c.x, c.z);
+    if (c.y < gy + 0.90) c.y = gy + 0.90;
+    if (clear(c)){ pos = c; break; }
+  }
+  if (!pos){
+    pos = head.clone().add(axis.clone().multiplyScalar(-1.4));
+    pos.y = head.y + 0.16;
+  }
+  const look = head.clone();
+  look.y += 0.02;
+  G.cine = { pos: pos, look: look };
 };
 
 G.talk = function(npc){
@@ -247,6 +279,8 @@ G.talk = function(npc){
   // يبصّوا على بعض
   G.player.yaw = Math.atan2(npc.pos.x - G.player.pos.x, npc.pos.z - G.player.pos.z);
   G.hero.root.rotation.y = G.player.yaw;
+  npc.model.root.rotation.y = Math.atan2(G.player.pos.x - npc.pos.x, G.player.pos.z - npc.pos.z);
+  npc.baseYaw = npc.model.root.rotation.y;
   const lines = G.linesFor(npc.id);
   G.talkMood = lines.mood || 'neutral';
   G.say(npc.id, lines.text, () => { G.questEvent('talk:' + npc.id); });
