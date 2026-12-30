@@ -2,7 +2,7 @@
   "schema": 1,
   "app": "Automotive English Academy",
   "title": "Daily automotive English updates",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "days": [
     {
       "date": "2026-12-25",
@@ -101,19 +101,37 @@
       ],
       "sources": 4,
       "generator": "Automotive Daily Intelligence Engine"
+    },
+    {
+      "date": "2026-12-30",
+      "file": "updates/2026-12-30.json",
+      "items": 14,
+      "by_type": {
+        "term": 11,
+        "expression": 1,
+        "procedure": 2
+      },
+      "case": 1,
+      "reading": 1,
+      "quiz": 5,
+      "categories": [
+        "Chassis & Brakes"
+      ],
+      "sources": 5,
+      "generator": "Automotive Daily Intelligence Engine"
     }
   ],
   "totals": {
-    "days": 5,
-    "items": 75,
+    "days": 6,
+    "items": 89,
     "by_type": {
-      "term": 62,
-      "expression": 6,
-      "procedure": 7
+      "term": 73,
+      "expression": 7,
+      "procedure": 9
     },
-    "cases": 5,
-    "readings": 5,
-    "quiz_questions": 25
+    "cases": 6,
+    "readings": 6,
+    "quiz_questions": 30
   },
   "notes": [
     "2026-12-25: the app build shipped a seed daily.json with 10 entries dated the same day (diagnostic session control, negative response code, read data by identifier, security access, ECU Information, Active Test, connector code, splice point, ground point, and an actuation-test procedure). The 2026-12-25 file adds only entries that are in neither that seed nor the app vocabulary library.",
@@ -121,6 +139,7 @@
     "2026-12-26: EV and hybrid hardware, the language of OEM service documentation, and parts-catalogue terms.",
     "2026-12-27: engine management and ignition, from the module's signals to the coil primary waveform.",
     "2026-12-28: the CAN bus as a network, from terminating resistors and arbitration to the frames a scope decodes.",
-    "2026-12-29: the automatic transmission, from the converter and its lock-up clutch to the three pressure tests in the workshop manual. Each day's file is independent; the app merges by id."
+    "2026-12-29: the automatic transmission, from the converter and its lock-up clutch to the three pressure tests in the workshop manual.",
+    "2026-12-30: chassis and brakes, from the ABS initial check and its valves to wheel speed sensor types and pole count. Each day's file is independent; the app merges by id."
   ]
 }
