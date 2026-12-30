@@ -465,13 +465,13 @@ G.updateSky = function(dt){
   G.sun.intensity = s.sunI * 1.2;
   G.hemi.color.copy(s.hemiS);
   G.hemi.groundColor.copy(s.hemiG);
-  G.hemi.intensity = s.hemiI * 1.35;
-  G.ambient.intensity = 0.42 + s.hemiI * 0.42;
+  G.hemi.intensity = s.hemiI * 1.18;
+  G.ambient.intensity = 0.34 + s.hemiI * 0.32;
   G.ambient.color.setHex(G.isInside() ? 0x3e4666 : 0x4a5e92);
   // ضوء تعبئة بارد بيمشي مع الكاميرا عشان الشخصية تبان في الضلمة
   if (G.fill){
     const night = THREE.MathUtils.clamp((0.95 - s.hemiI) / 0.45, 0, 1);
-    G.fill.intensity = 1.6 + night * 3.4;
+    G.fill.intensity = 1.1 + night * 2.1;
     G.fill.color.setHex(0xa8c8ff);
   }
   // تلوين الحجر: بارد بالليل، دافي بالنهار — من غير أي تكلفة
@@ -531,7 +531,7 @@ G.updateSky = function(dt){
 
   // الفوانيس: بور نواة صغير بيتوزّع على أقرب الفوانيس
   G.assignLights(s);
-  if (Q.poolMesh) Q.poolMesh.material.opacity = 0.30 + 0.45 * s.lamp;
+  if (Q.poolMesh) Q.poolMesh.material.opacity = 0.16 + 0.24 * s.lamp;
 };
 
 G.isInside = function(){
@@ -636,7 +636,7 @@ G.assignLights = function(s){
     l.distance = o.distance || 9;
     const flick = 0.88 + Math.sin(t*0.004 + i*2.1) * 0.08 + Math.sin(t*0.011 + i*1.7) * 0.04;
     const boost = o.mother ? (G.motherBoost || 1) : 1;
-    l.intensity = o.intensity * boost * (0.42 + 0.6 * s.lamp) * flick * 7.5;
+    l.intensity = o.intensity * boost * (0.42 + 0.6 * s.lamp) * flick * 4.2;
     l.distance = (o.distance || 9) * 1.25;
   }
 };

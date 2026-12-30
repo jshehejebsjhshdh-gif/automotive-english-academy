@@ -318,11 +318,21 @@ Q.hairCapGeo = function(R, thetaLen){
       uvs.push(uv.getX(i+k), uv.getY(i+k));
     }
   }
+  // حدّ الشعر مكسر: نزّل/طلّع الريموت حسب الزاوية
+  const tmp = new THREE.Vector3();
+  for (let i = 0; i < pos.length; i += 3){
+    tmp.set(pos[i], pos[i+1], pos[i+2]);
+    const phi = Math.atan2(tmp.z, tmp.x);
+    const lower = 1 - Math.min(1, Math.max(0, (tmp.y / R + 0.15) / 0.9));
+    const wob = (Math.sin(phi * 6.0) * 0.030 + Math.sin(phi * 11.0 + 1.3) * 0.018) * R;
+    pos[i+1] += wob * lower;
+  }
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
   out.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   g.dispose();
+  out.computeVertexNormals();
   return out;
 };
 
@@ -389,18 +399,26 @@ Q.buildHair = function(B, bones, mats, c){
   }
   if (style === 'scarf'){
     // طرحة: غطا واسع + طرف على الكتف
-    B.add('head', new THREE.SphereGeometry(0.170, 13, 10, 0, Math.PI*2, 0, Math.PI*0.66), 'sash',
+    B.add('head', Q.hairCapGeo(0.168, Math.PI * 0.66), 'sash',
       Q.geo.m(0, CY + 0.006, -0.006, 0, 0, 0, 1.02, 1.0, 1.0));
     B.add('head', Q.geo.cyl(0.150, 0.120, 0.34, 10), 'sash',
       Q.geo.m(0, CY - 0.20, -0.040, 0.04, 0, 0, 1.06, 1, 0.62));
     B.add('head', Q.geo.strand(0.040, 0.020, 0.20, 5), 'sash',
       Q.geo.m(-0.130, CY - 0.13, 0.055, 0.05, -0.30, 0.05));
+    B.add('head', Q.geo.strand(0.030, 0.014, 0.16, 5), 'sash',
+      Q.geo.m(0.132, CY - 0.10, 0.050, 0.05, 0.30, -0.05));
   }
   if (style === 'turban'){
     B.add('head', Q.geo.ball(0.168, 12, 9), 'sash', Q.geo.m(0, CY + 0.085, -0.006, 0, 0, 0, 1.0, 0.72, 1.0));
     B.add('head', Q.geo.cyl(0.163, 0.160, 0.052, 12), 'sash', Q.geo.m(0, CY + 0.036, -0.006, 0, 0, 0, 1.0, 1, 1.0));
     B.add('head', Q.geo.strand(0.036, 0.016, 0.16, 5), 'sash',
       Q.geo.m(0.02, CY - 0.02, -0.150, -0.55, 0, 0.1));
+  }
+  if (style !== 'scarf' && style !== 'turban'){
+    [[-1, 0.10, 0.085], [-1, 0.02, 0.070], [1, 0.10, 0.085], [1, 0.02, 0.070]].forEach(t => {
+      B.add('head', Q.geo.strand(0.020, 0.007, t[2], 4), capMat,
+        Q.geo.m(t[0] * 0.126, CY + t[1] - t[2] * 0.5, 0.070, 0.10, t[0] * 0.55, t[0] * 0.22));
+    });
   }
   if (c.headband){
     B.add('head', new THREE.CylinderGeometry(0.158, 0.158, 0.030, 14, 1, true), 'sash',

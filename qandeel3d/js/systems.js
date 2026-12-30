@@ -240,15 +240,41 @@ G.setDialogueCam = function(){
     return false;
   };
   // لازم الوش يبان: مفيش حيطة بين الكاميرا والراس
+  // شعاع من الكاميرا للراس: بيرجع المسافة لحد أول حيطة (الفوانيس والأثاث القصير مش بتحجب)
+  const freeDist = (from, to) => {
+    const dx = to.x - from.x, dz = to.z - from.z;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.001) return len;
+    let best = 1;
+    for (let i = 0; i < Q.colliders.length; i++){
+      const c = Q.colliders[i];
+      if (c.low) continue;
+      let t0 = 0, t1 = 1, skip = false;
+      for (let ax = 0; ax < 2; ax++){
+        const o = ax === 0 ? from.x : from.z;
+        const d = ax === 0 ? dx : dz;
+        const mn = ax === 0 ? c.minX : c.minZ;
+        const mx = ax === 0 ? c.maxX : c.maxZ;
+        if (Math.abs(d) < 1e-6){ if (o < mn || o > mx){ skip = true; break; } }
+        else {
+          let ta = (mn - o) / d, tb = (mx - o) / d;
+          if (ta > tb){ const tmp = ta; ta = tb; tb = tmp; }
+          t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+        }
+      }
+      if (!skip && t0 <= t1 && t0 > 0.02 && t0 < best) best = t0;
+    }
+    return best * len;
+  };
   const clear = (pos) => {
     if (tall(pos)) return false;
     const d = Math.hypot(pos.x - head.x, pos.z - head.z);
-    return G.rayDist(pos, head) >= d - 0.08;
+    return freeDist(pos, head) >= d - 0.10;
   };
   const flat = (pos) => { const q = pos.clone(); q.y = 0; return q; };
   const cands = [];
-  [[40, 1.55], [-40, 1.55], [65, 1.45], [-65, 1.45], [40, 1.15], [-40, 1.15],
-   [20, 1.65], [-20, 1.65], [85, 1.2], [-85, 1.2]].forEach(t => {
+  [[34, 1.85], [-34, 1.85], [50, 1.95], [-50, 1.95], [64, 1.90], [-64, 1.90],
+   [34, 1.58], [-34, 1.58], [50, 1.62], [-50, 1.62], [20, 2.10], [-20, 2.10]].forEach(t => {
     const a = t[0] * Math.PI / 180, d = t[1];
     const dir = axis.clone().multiplyScalar(-Math.cos(a)).add(side.clone().multiplyScalar(Math.sin(a)));
     cands.push(head.clone().add(dir.multiplyScalar(d)));
@@ -259,17 +285,18 @@ G.setDialogueCam = function(){
   let pos = null;
   for (let i = 0; i < cands.length; i++){
     const c = cands[i];
-    c.y = head.y + 0.14;
+    c.y = head.y + 0.05;
     const gy = Q.groundAt(c.x, c.z);
-    if (c.y < gy + 0.90) c.y = gy + 0.90;
+    if (c.y < gy + 1.02) c.y = gy + 1.02;
     if (clear(c)){ pos = c; break; }
   }
   if (!pos){
     pos = head.clone().add(axis.clone().multiplyScalar(-1.4));
     pos.y = head.y + 0.16;
   }
+  // الراس فوق النص شوية: بنبص تحت الراس عشان يطلع في التلت العلوي
   const look = head.clone();
-  look.y += 0.02;
+  look.y -= 0.20;
   G.cine = { pos: pos, look: look };
 };
 

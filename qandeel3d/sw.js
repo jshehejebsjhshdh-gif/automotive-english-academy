@@ -1,5 +1,5 @@
 /* قنديل ٣D — service worker (مولّد تلقائيًا) */
-const V = 'qandeel3d-myahmjr8';
+const V = 'qandeel3d-myaikhkh';
 const ASSETS = [
   "css/style.css",
   "icons/apple-touch-icon.png",
