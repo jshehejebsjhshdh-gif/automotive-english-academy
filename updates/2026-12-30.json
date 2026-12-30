@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "generated": "2026-12-30",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-30-abs-ecu",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "ABS ECU",
+      "ar": "كنترول الفرامل المانعة للانغلاق",
+      "def": "The control unit that monitors the wheel speed inputs and the ABS output circuits, decides when to intervene, and drives the solenoid valves and the pump motor.",
+      "arExplain": "وحدة التحكم اللي بتراقب إشارات سرعة العجل ودواير الخرج، وتقرر امتى تتدخل، وبتشغل بلفات الملفات وموتور الطرمبة.",
+      "pron": "ay-bee-ess ee-see-yoo",
+      "cat": "Chassis & Brakes",
+      "lvl": "B2",
+      "ex": "The ABS ECU switches each holding and reduction valve in turn at ignition on, so a fault in a valve circuit is found before the car moves.",
+      "exAr": "كنترول الـ ABS بيشغّل كل بلف مسك وكل بلف تخفيض بالتتابع عند فتح الكونتاكت، فأي عيب في دايرة بلف بيتكشف قبل ما العربية تتحرك.",
+      "rel": [
+        "anti-lock braking system",
+        "initial check function",
+        "wheel speed sensor"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-initial-check",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "initial check function",
+      "ar": "وظيفة الفحص الابتدائي",
+      "def": "The ABS self-test that runs once each time the ignition is switched on: the control unit operates the solenoid valves and the pump motor in sequence to check each electrical circuit. The noise it makes is normal.",
+      "arExplain": "فحص ذاتي بيعمله الـ ABS مرة واحدة كل ما تفتح الكونتاكت: الكنترول بيشغّل البلفات وموتور الطرمبة بالتتابع عشان يفحص كل دايرة كهربائية. الصوت اللي بيطلع منه طبيعي مش عيب.",
+      "pron": "i-NISH-ul chek FUNK-shun",
+      "cat": "Chassis & Brakes",
+      "lvl": "C1",
+      "ex": "On some earlier models the initial check runs at about 4 mph with the brake light switch off, and the pump noise can be heard in the cabin.",
+      "exAr": "في بعض الموديلات القديمة الفحص الابتدائي بيشتغل على سرعة حوالي 4 ميل بالساعة ومفتاح الفرامل مقفول، وصوت الطرمبة بيتسمع جوه العربية.",
+      "rel": [
+        "ABS ECU",
+        "solenoid",
+        "pump motor"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-speed-sensor-rotor",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "speed sensor rotor",
+      "ar": "ترس حساس السرعة (روتور الحساس)",
+      "def": "The toothed or magnetic ring that turns with the hub or driveshaft and produces the pulses a wheel speed sensor reads. A damaged rotor gives an abnormal change in output voltage rather than a missing signal.",
+      "arExplain": "الحلقة المسننة أو الممغنطة اللي بتلف مع الهب أو عمود الحركة وبتطلع النبضات اللي حساس السرعة بيقراها. الروتور التعبان بيدي تغير غير طبيعي في جهد الخرج، مش إشارة غايبة.",
+      "pron": "speed SEN-ser ROH-ter",
+      "cat": "Chassis & Brakes",
+      "lvl": "B2",
+      "ex": "The speed sensor signal check listed the rear rotor as the suspect, and the ring had a damaged tooth.",
+      "exAr": "فحص إشارة الحساس حدد روتور الخلف كمتهم، والحلقة كان فيها سن متكسر.",
+      "rel": [
+        "wheel speed sensor",
+        "pole count",
+        "pulse wheel"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-holding-reduction-valve",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "pressure holding and pressure reduction valves",
+      "ar": "بلف حفظ الضغط وبلف تخفيض الضغط",
+      "def": "The two solenoid valves per wheel in an ABS hydraulic unit. The holding valve closes the path to the brake, and the reduction valve opens a path to the reservoir, so pressure at that wheel can be held or released while the driver keeps the pedal down.",
+      "arExplain": "بلفين لكل عجلة في وحدة هيدروليك الـ ABS. بلف المسك بيقفل الطريق للفرامل، وبلف التخفيض بيفتح طريق للخزان، فتقدر تمسك أو تسيب الضغط عند العجلة دي والسواق داس على الدواسة.",
+      "pron": "PRESH-ur HOHL-ding and ri-DUK-shun valves",
+      "cat": "Chassis & Brakes",
+      "lvl": "C1",
+      "ex": "The initial check listed the front right holding and reduction valves separately, which is how the control unit tests them.",
+      "exAr": "الفحص الابتدائي بيذكر بلف المسك وبلف التخفيض للعجلة الأمامية اليمين كل واحد لوحده، ودي طريقة الكنترول في فحصهم.",
+      "rel": [
+        "ABS ECU",
+        "hydraulic modulator",
+        "solenoid"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-deceleration-sensor",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "deceleration sensor",
+      "ar": "حساس التباطؤ",
+      "def": "A sensor that reports how hard the vehicle is slowing. The ABS uses it to judge the road surface and to set how much braking force the wheels can take, and it is checked statically and dynamically.",
+      "arExplain": "حساس بيقول العربية بتتباطأ قد إيه. الـ ABS بيستخدمه يحكم على سطح الطريق ويحدد قوة الفرملة اللي العجل يقدر يستحملها، وبيتفحص وهو واقف ووهو ماشي.",
+      "pron": "dee-sel-uh-RAY-shun SEN-ser",
+      "cat": "Chassis & Brakes",
+      "lvl": "B2",
+      "ex": "With the rear of the vehicle raised to the specified height the ABS light should blink four times a second; if it stays on, the sensor is checked or replaced.",
+      "exAr": "لما ترفع ضهر العربية للارتفاع المحدد، لمبة الـ ABS المفروض تبرق أربع مرات في الثانية؛ لو فضلت مولّعة، الحساس بيتفحص أو يتغير.",
+      "rel": [
+        "yaw rate sensor",
+        "ABS ECU",
+        "wheel speed sensor"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-pole-count",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "pole count",
+      "ar": "عدد الأقطاب (عدد الأسنان)",
+      "def": "The number of teeth or magnetic poles on a wheel speed pick-up ring. Every wheel on the car must report the same frequency for the same road speed, so a ring with the wrong pole count makes one wheel look faster or slower than the rest.",
+      "arExplain": "عدد الأسنان أو الأقطاب المغناطيسية على حلقة قراءة سرعة العجل. كل العجل لازم يدي نفس التردد على نفس سرعة الطريق، فحلقة بعدد أقطاب غلط بتخلي عجلة تبان أسرع أو أبطأ من الباقي.",
+      "pron": "pohl kownt",
+      "cat": "Chassis & Brakes",
+      "lvl": "C1",
+      "ex": "The rear hub assemblies had 44 poles against 48 on the front, so the control unit read the rear wheels as slower and intervened.",
+      "exAr": "مجموعات هب الخلف كان فيها 44 قطب مقابل 48 في الأمام، فالكنترول قرا العجل الخلفي أبطأ وتدخل.",
+      "rel": [
+        "speed sensor rotor",
+        "wheel speed sensor",
+        "wheel bearing"
+      ],
+      "source": {
+        "name": "Picoauto Library case study, Subaru Legacy SE incorrect ABS operation, Steve Smith, 7 Mar 2017",
+        "url": "https://www.picoauto.com/library/case-studies/subaru-with-incorrect-abs-operation"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-active-sensor",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "active wheel speed sensor",
+      "ar": "حساس سرعة عجل نشط",
+      "def": "A Hall effect or magnetoresistive wheel speed sensor that needs a supply voltage, usually 5 V, and returns a square wave. Active sensors must never be given a resistance test, because the test can destroy them.",
+      "arExplain": "حساس سرعة عجل بتقنية هول أو مقاومة مغناطيسية، بياخد تغذية عادة 5 فولت ويرجع موجة مربعة. ممنوع يتعمل له اختبار مقاومة، لأن الاختبار ممكن يبوّظه.",
+      "pron": "AK-tiv weel speed SEN-ser",
+      "cat": "Chassis & Brakes",
+      "lvl": "C1",
+      "ex": "Check for a supply voltage at one terminal before you assume the sensor is the passive type, or a resistance test will damage a good sensor.",
+      "exAr": "اتأكد من وجود تغذية على أحد الأطراف قبل ما تفترض إن الحساس من النوع السالب، وإلا اختبار المقاومة هيبوّظ حساس سليم.",
+      "rel": [
+        "wheel speed sensor",
+        "Hall effect sensor",
+        "multimeter"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-072, Wheel speed sensor (Hall effect)",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/sensors/wheel-speed/AGT-072-wheel-speed-sensor-hall-effect/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-passive-sensor",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "passive wheel speed sensor",
+      "ar": "حساس سرعة عجل سالب (حثي)",
+      "def": "An inductive wheel speed sensor with a coil around a magnet, which generates its own oscillating voltage as the pulse wheel turns. Amplitude and frequency both rise with wheel speed.",
+      "arExplain": "حساس حثي فيه ملف حوالين مغناطيس، بيولّد جهده المتذبذب بنفسه مع دوران عجلة النبضات. السعة والتردد الاتنين بيزيدوا مع سرعة العجل.",
+      "pron": "PAS-iv weel speed SEN-ser",
+      "cat": "Chassis & Brakes",
+      "lvl": "B2",
+      "ex": "Turning the raised wheel by hand is enough to make a good passive sensor produce an output on the scope.",
+      "exAr": "لف العجلة المرفوعة بالإيد كفاية عشان حساس سالب سليم يطلع إشارة على الأسكوب.",
+      "rel": [
+        "active wheel speed sensor",
+        "speed sensor rotor",
+        "oscilloscope"
+      ],
+      "source": {
+        "name": "PicoScope Automotive Guided Test AGT-003, Wheel speed sensor (inductive)",
+        "url": "https://www.picoauto.com/library/automotive-guided-tests/sensors/wheel-speed/AGT-003-wheel-speed-sensor-inductive/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-ventilated-rotor",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "ventilated disc rotor",
+      "ar": "قرص فرامل مهوّى",
+      "def": "A brake disc with internal vanes between two friction faces, so air passes through it. It cools faster than a solid disc, which keeps braking consistent and extends pad life.",
+      "arExplain": "قرص فرامل بين وشّيه فراغات داخلية بتخلي الهوا يعدي منه. بيبرد أسرع من القرص الصلب، فالأداء يفضل ثابت وعمر التيل يطول.",
+      "pron": "VEN-ti-lay-tid disk ROH-ter",
+      "cat": "Chassis & Brakes",
+      "lvl": "B1",
+      "ex": "Ventilated rotors are used on the front of these cars because the front does most of the braking work.",
+      "exAr": "الأقراص المهوّاة بتستخدم في أمام العربيات دي لأن الأمام بيشيل أكتر شغل في الفرملة.",
+      "rel": [
+        "brake fade",
+        "brake disc",
+        "brake pad"
+      ],
+      "source": {
+        "name": "Toyota Technical Training, Brakes, Disc Brakes",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2004%20Disc%20Brakes.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-brake-fade",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "brake fade",
+      "ar": "هبوط الفرامل (فيد)",
+      "def": "The loss of braking force when the pads and disc get too hot to keep their friction. Better heat dissipation in the disc is what keeps fade away.",
+      "arExplain": "نقص قوة الفرملة لما التيل والقرص يسخنوا أكتر من اللازم فيقل الاحتكاك. تبديد الحرارة الأحسن في القرص هو اللي بيمنع الهبوط ده.",
+      "pron": "brayk fayd",
+      "cat": "Chassis & Brakes",
+      "lvl": "B2",
+      "ex": "The driver described the pedal going long after repeated hard stops from speed, which is the classic sign of brake fade.",
+      "exAr": "السواق وصف إن الدواسة بقت تنزل لتحت بعد فرملة قوية متكررة من سرعة عالية، ودي العلامة المعروفة لهبوط الفرامل.",
+      "rel": [
+        "ventilated disc rotor",
+        "brake fluid",
+        "brake pad"
+      ],
+      "source": {
+        "name": "Toyota Technical Training, Brakes, Disc Brakes",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2004%20Disc%20Brakes.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-floating-caliper",
+      "date": "2026-12-30",
+      "type": "term",
+      "term": "floating caliper",
+      "ar": "كالبر عائم",
+      "def": "A caliper with pistons on one side only, mounted so it can slide. Hydraulic pressure pushes the inner pad onto the disc and the reaction slides the caliper so the outer pad touches too.",
+      "arExplain": "كالبر فيه مكابس في ناحية واحدة بس ومركّب بحيث يزحلق. الضغط الهيدروليكي بيزق التيل الداخلي على القرص، ورد الفعل بيزحلق الكالبر فيلمس التيل الخارجي كمان.",
+      "pron": "FLOH-ting KAL-uh-per",
+      "cat": "Chassis & Brakes",
+      "lvl": "B2",
+      "ex": "A floating caliper that cannot slide drags one pad and pulls the car to one side under braking.",
+      "exAr": "الكالبر العائم اللي مش قادر يزحلق بيسحب تيل واحد وبيشد العربية ناحية واحدة وقت الفرملة.",
+      "rel": [
+        "brake caliper",
+        "brake pad",
+        "brake disc"
+      ],
+      "source": {
+        "name": "Toyota Technical Training, Brakes, Disc Brakes",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2004%20Disc%20Brakes.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-cycle-ignition",
+      "date": "2026-12-30",
+      "type": "expression",
+      "term": "cycle the ignition",
+      "ar": "اقفل وافتح الكونتاكت",
+      "def": "Switch the ignition off and then on again, so a control unit restarts and re-runs its checks. Workshop manuals use the phrase when a procedure has to be repeated from a fresh state.",
+      "arExplain": "اقفل الكونتاكت وبعدين افتحه تاني، عشان الكنترول يرست ويرجع يعمل فحوصاته. الكتالوجات بتستخدم التعبير ده لما الإجراء لازم يتكرر من الأول.",
+      "pron": "SY-kul the IG-nish-un",
+      "cat": "Chassis & Brakes",
+      "lvl": "B1",
+      "context": "workshop manual instructions",
+      "ex": "If the code does not clear, cycle the ignition off and on before pressing the brake pedal eight times in three seconds.",
+      "exAr": "لو الكود ما اتمسحش، اقفل الكونتاكت وافتحه قبل ما تدوس الفرامل تمان مرات في تلات ثواني.",
+      "rel": [
+        "ABS ECU",
+        "diagnostic trouble code",
+        "initial check function"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-signal-check",
+      "date": "2026-12-30",
+      "type": "procedure",
+      "term": "speed sensor signal check",
+      "ar": "فحص إشارة حساس السرعة",
+      "def": "The ABS diagnostic mode that reports on each wheel speed sensor and its rotor, with separate codes for low output voltage and for an abnormal change in output voltage.",
+      "arExplain": "وضع تشخيصي في الـ ABS بيدي تقرير عن كل حساس سرعة عجل وروتوره، بأكواد منفصلة لانخفاض جهد الخرج وللتغير غير الطبيعي في جهد الخرج.",
+      "pron": "speed SEN-ser SIG-nul chek",
+      "cat": "Chassis & Brakes",
+      "lvl": "C1",
+      "steps": [
+        "Connect terminals Tc and E1 at the diagnostic connector before driving, as the repair manual shows for the model.",
+        "Connect Ts and E1 as well to read the speed sensor codes.",
+        "Drive the vehicle straight ahead, because the check needs equal wheel speeds.",
+        "Read the codes 71 to 78 and note which wheel is named.",
+        "Distinguish a low output voltage code, which points at the sensor, from an abnormal change code, which points at the rotor."
+      ],
+      "ex": "The signal check gave the rear right wheel an abnormal change code, so the rotor was inspected before the sensor was touched.",
+      "exAr": "فحص الإشارة طلع كود تغير غير طبيعي للعجلة الخلفية اليمين، فالروتور اتفحص قبل ما الحساس يتلمس.",
+      "rel": [
+        "wheel speed sensor",
+        "speed sensor rotor",
+        "diagnostic trouble code"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-30-clear-codes-pedal",
+      "date": "2026-12-30",
+      "type": "procedure",
+      "term": "clearing ABS codes with the brake pedal",
+      "ar": "مسح أكواد الـ ABS بدواسة الفرامل",
+      "def": "The manual method for clearing stored ABS codes on models without a scan tool: jumper the diagnostic terminals, then press the brake pedal repeatedly inside a fixed time window.",
+      "arExplain": "طريقة يدوية لمسح أكواد الـ ABS في الموديلات اللي من غير جهاز فحص: توصّل أطراف التشخيص، وبعدين تدوس الفرامل عدة مرات في وقت محدد.",
+      "pron": "KLEER-ing ay-bee-ess kohdz",
+      "cat": "Chassis & Brakes",
+      "lvl": "C1",
+      "steps": [
+        "Jumper terminals Tc and E1 of the diagnostic connector and remove the short pin from DLC1 on the models that have one.",
+        "Turn the ignition on.",
+        "Depress the brake pedal eight or more times within three seconds, letting it return fully each time so the brake light switch opens and closes.",
+        "Check that the warning light shows the normal code.",
+        "Remove the jumper wire and reinstall the short pin.",
+        "If the code does not clear, cycle the ignition off and on and repeat."
+      ],
+      "ex": "After the repair the codes were cleared with the pedal method, then the car was driven to confirm the light stayed off.",
+      "exAr": "بعد الإصلاح الأكواد اتمسحت بطريقة الدواسة، وبعدين العربية اتساقت للتأكد إن اللمبة فضلت مطفية.",
+      "rel": [
+        "ABS ECU",
+        "diagnostic trouble code",
+        "service wire"
+      ],
+      "source": {
+        "name": "Lexus/Toyota Technical Training, Brakes, ABS Diagnosis",
+        "url": "https://gt4.mwp.id.au/Toyota%20Manuals/Mechanics%20Training/Toyota%20-%20Brakes%20-%2010%20ABS%20Diagnosis.pdf"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-30-case-subaru-poles",
+    "date": "2026-12-30",
+    "title": "The Subaru whose rear wheels were the wrong shape",
+    "arTitle": "السوبارو اللي عجلها الخلفي كان بعدد أسنان غلط",
+    "symptom": "A Subaru Legacy made a noise from under the bonnet at 5 to 10 mph over speed humps, with the ABS light on and a pulsation in the pedal. The ABS pump was running whenever the rear wheels crossed a hump.",
+    "arSymptom": "سوبارو ليجاسي كانت بتطلع صوت من تحت الكبوت على سرعة 5 لـ 10 ميل فوق المطبات، مع لمبة ABS مولّعة ونبض في الدواسة. طرمبة الـ ABS كانت بتشتغل كل ما العجل الخلفي يعدي مطب.",
+    "text": "The scan gave one vague code, C0115, wheel speed sensor. Live data showed the rear wheels reporting a lower speed than the front, but the tool could not say whether that was real or just slow updating. The scope settled it: the rear sensors were producing a lower frequency for the same road speed. The customer had replaced both rear wheel bearing and hub assemblies with parts bought online, and the new hubs carried 44 poles where the originals and the front hubs had 48. A magnetic field finder confirmed the pole count without disturbing anything. Correct 48-pole rear hub assemblies went on, and the front and rear speeds then matched.",
+    "arText": "الفحص طلع كود واحد مبهم، C0115، حساس سرعة عجل. البيانات الحية ورّت العجل الخلفي بيقول سرعة أقل من الأمام، بس الجهاز ما كانش يقدر يقول ده حقيقي ولا مجرد تحديث بطيء. الأسكوب حسم الموضوع: حساسات الخلف كانت بتطلع تردد أقل على نفس سرعة الطريق. العميل كان مغير مجموعتَي هب وبلية خلفية بقطع اتجابت أونلاين، والهب الجديد فيه 44 قطب بينما الأصلي والأمامي 48. جهاز كشف المجال المغناطيسي أكد عدد الأقطاب من غير ما يفك حاجة. مجموعات هب خلفية صح بـ 48 قطب اتركبت، وسرعة الأمام والخلف بقت متطابقة.",
+    "cause": "The replacement rear hub assemblies had the wrong pole count, 44 instead of 48, so the ABS control unit read the rear wheels as turning slower than they were and triggered the pump at low speed.",
+    "arCause": "مجموعات الهب الخلفية البديلة كان عدد أقطابها غلط، 44 بدل 48، فكنترول الـ ABS قرا العجل الخلفي أبطأ من حقيقته وشغّل الطرمبة على السرعات القليلة.",
+    "fix": "The rear wheel bearing and hub assemblies were replaced again with the correct 48-pole parts, checked with a magnetic field finder before fitting, and the fault and the light went away.",
+    "arFix": "مجموعات الهب والبلية الخلفية اتغيرت تاني بقطع صح بـ 48 قطب، واتأكد منها بجهاز كشف المجال قبل التركيب، والعيب واللمبة اختفوا.",
+    "source": {
+      "name": "Picoauto Library case study, Subaru Legacy SE incorrect ABS operation, Steve Smith, 7 Mar 2017",
+      "url": "https://www.picoauto.com/library/case-studies/subaru-with-incorrect-abs-operation"
+    }
+  },
+  "reading": {
+    "id": "2026-12-30-reading-abs",
+    "date": "2026-12-30",
+    "title": "What the ABS does with four wheel speeds",
+    "arTitle": "الـ ABS بيعمل إيه بأربع سرعات عجل",
+    "text": "The control unit does not measure speed once; it compares four wheels against each other, many times a second. It looks at how quickly each wheel is accelerating and decelerating, and when one is slowing much faster than the others it assumes that wheel is about to lock. Then it works that wheel alone: the holding valve closes the path to the brake so pressure stops rising, and if the wheel is still locking the reduction valve opens a path to the reservoir so pressure falls. As the wheel speeds up again the pump returns fluid and the valves reverse the sequence, over and over, until the driver releases the pedal. All of this depends on four signals that agree. A tyre with the wrong circumference, a rotor with the wrong tooth count or a sensor reading the wrong ring will make one wheel look different from the rest, and the control unit will believe the signal rather than the road.",
+    "arText": "الكنترول مش بيقيس السرعة مرة واحدة؛ بيقارن أربع عجل ببعض، عشرات المرات في الثانية. بيبص على كل عجلة بتتسارع وبتتباطأ قد إيه، ولما عجلة تتباطأ أسرع بكتير من الباقي بيفترض إنها على وشك الانغلاق. بعد كده بيشتغل عليها لوحدها: بلف المسك بيقفل الطريق للفرامل فالضغط يوقف عن الزيادة، ولو العجلة لسه بتقفل بلف التخفيض بيفتح طريق للخزان فالضغط يقل. مع رجوع سرعة العجلة الطرمبة بترجع السائل والبلفات تعكس الترتيب، مراراً وتكراراً، لحد ما السواق يسيب الدواسة. كل ده معتمد على أربع إشارات متوافقة. كاوتش بمحيط غلط، أو روتور بعدد أسنان غلط، أو حساس بيقرا حلقة غلط، بيخلي عجلة تبان مختلفة عن الباقي، والكنترول هيصدّق الإشارة مش الطريق.",
+    "source": {
+      "name": "Picoauto Library case study, Subaru Legacy SE incorrect ABS operation, Steve Smith, 7 Mar 2017",
+      "url": "https://www.picoauto.com/library/case-studies/subaru-with-incorrect-abs-operation"
+    }
+  },
+  "quiz": [
+    {
+      "q": "When does the ABS initial check function run?",
+      "opts": [
+        "Every time the brake pedal is pressed",
+        "Once each time the ignition is switched on",
+        "Only above 30 mph",
+        "Only when a fault is stored"
+      ],
+      "a": 1,
+      "why": "The control unit operates the valves and pump motor in sequence once per ignition cycle, and the noise it makes is normal."
+    },
+    {
+      "q": "What does the pressure reduction valve do?",
+      "opts": [
+        "Raises pressure at the wheel",
+        "Opens a path so pressure at that wheel falls",
+        "Switches the pump off",
+        "Resets the control unit"
+      ],
+      "a": 1,
+      "why": "The holding valve stops pressure rising and the reduction valve lets pressure fall, so one wheel can be released while the driver keeps the pedal down."
+    },
+    {
+      "q": "Why must an active wheel speed sensor never be given a resistance test?",
+      "opts": [
+        "It reads wrong for a week",
+        "The test can destroy the sensor",
+        "It clears the codes",
+        "It resets the pole count"
+      ],
+      "a": 1,
+      "why": "The guidance is explicit: check for a supply voltage first, because a resistance test can damage an active sensor and leave you with two faults."
+    },
+    {
+      "q": "On the Subaru, what was wrong with the replacement rear hubs?",
+      "opts": [
+        "They were the wrong diameter",
+        "They had 44 poles instead of 48",
+        "They had no sensor ring",
+        "They were fitted on the wrong sides"
+      ],
+      "a": 1,
+      "why": "A lower pole count produced a lower frequency, so the control unit read the rear wheels as slower than the front."
+    },
+    {
+      "q": "In the speed sensor signal check, what does an abnormal change in output voltage point to?",
+      "opts": [
+        "The sensor",
+        "The rotor",
+        "The ABS ECU",
+        "The wiring harness"
+      ],
+      "a": 1,
+      "why": "A low output voltage code points at the sensor, while an abnormal change in output voltage points at the speed sensor rotor."
+    }
+  ]
+}
