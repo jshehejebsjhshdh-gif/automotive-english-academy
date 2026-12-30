@@ -218,9 +218,9 @@ Q.mat = {
       depthWrite: opts.depthWrite !== false
     });
     m.onBeforeCompile = (shader) => {
-      shader.uniforms.uRimColor = Q.rim.uRimColor;
-      shader.uniforms.uRimPower = Q.rim.uRimPower;
-      shader.uniforms.uRimStrength = Q.rim.uRimStrength;
+      shader.uniforms.uRimColor = opts.rimColor != null ? { value: new THREE.Color(opts.rimColor) } : Q.rim.uRimColor;
+      shader.uniforms.uRimPower = opts.rimPower != null ? { value: opts.rimPower } : Q.rim.uRimPower;
+      shader.uniforms.uRimStrength = opts.rimStrength != null ? { value: opts.rimStrength } : Q.rim.uRimStrength;
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vRimN;\nvarying vec3 vRimV;')
         .replace('#include <project_vertex>', '#include <project_vertex>\n\tvRimV = -mvPosition.xyz;\n\tvRimN = normalize(transformedNormal);');
@@ -402,16 +402,16 @@ Q.makeSky = function(scene){
 
 /* ---------- جدول الوقت والليل ---------- */
 Q.skyKeys = [
-  { t: 0.0,  top:0x05080f, hor:0x0c1428, sun:0x9fb6d8, sunI:0.22, hemiS:0x18213c, hemiG:0x07090f, hemiI:0.34, lamp:1.00, star:1.00 },
-  { t: 4.6,  top:0x0a1024, hor:0x1b2340, sun:0xa9bede, sunI:0.24, hemiS:0x1c2542, hemiG:0x0a0c14, hemiI:0.36, lamp:1.00, star:0.95 },
-  { t: 6.1,  top:0x2b3155, hor:0xc07a4e, sun:0xffb070, sunI:0.55, hemiS:0x4a4460, hemiG:0x2a2118, hemiI:0.55, lamp:0.55, star:0.18 },
-  { t: 7.6,  top:0x6d8cbb, hor:0xe3c39a, sun:0xffd8a8, sunI:0.95, hemiS:0x9db6d8, hemiG:0x5a4a34, hemiI:0.80, lamp:0.08, star:0.00 },
-  { t: 11.5, top:0x6fa8dc, hor:0xe8f0f4, sun:0xfff4dc, sunI:1.15, hemiS:0xbcd2ea, hemiG:0x6a5b44, hemiI:0.95, lamp:0.00, star:0.00 },
-  { t: 15.5, top:0x8ab4dc, hor:0xf7d9a8, sun:0xffe6bc, sunI:1.15, hemiS:0xbcd4ec, hemiG:0x7a6448, hemiI:0.95, lamp:0.05, star:0.00 },
-  { t: 18.0, top:0x4a5a9a, hor:0xffb377, sun:0xffb06a, sunI:0.86, hemiS:0x7d8ab0, hemiG:0x4a3d34, hemiI:0.78, lamp:0.55, star:0.08 },
-  { t: 19.6, top:0x1c2a5e, hor:0x7a6288, sun:0xd9b090, sunI:0.34, hemiS:0x3a4a78, hemiG:0x1c1e2c, hemiI:0.5, lamp:0.95, star:0.6 },
-  { t: 22.0, top:0x070b18, hor:0x121a30, sun:0x9fb6d8, sunI:0.22, hemiS:0x18213c, hemiG:0x07090f, hemiI:0.34, lamp:1.00, star:1.00 },
-  { t: 24.0, top:0x05080f, hor:0x0c1428, sun:0x9fb6d8, sunI:0.22, hemiS:0x18213c, hemiG:0x07090f, hemiI:0.34, lamp:1.00, star:1.00 }
+  { t: 0.0,  top:0x121c40, hor:0x2b3d70, sun:0x9fb8e8, sunI:0.26, hemiS:0x3a5088, hemiG:0x232e4a, hemiI:0.55, lamp:1.00, star:1.00 },
+  { t: 4.6,  top:0x121c40, hor:0x2b3d70, sun:0x9fb8e8, sunI:0.26, hemiS:0x3a5088, hemiG:0x232e4a, hemiI:0.55, lamp:1.00, star:0.95 },
+  { t: 6.1,  top:0x2b3a6e, hor:0xd08a5e, sun:0xffb070, sunI:0.55, hemiS:0x54648f, hemiG:0x3a3038, hemiI:0.58, lamp:0.55, star:0.18 },
+  { t: 7.6,  top:0x5f8fc8, hor:0xe8cba4, sun:0xffd8a8, sunI:1.05, hemiS:0x9dc0e8, hemiG:0x6a5a46, hemiI:0.88, lamp:0.08, star:0.00 },
+  { t: 11.5, top:0x4f92d4, hor:0xdceaf2, sun:0xfff6e2, sunI:1.35, hemiS:0xbcd8f2, hemiG:0x7a6a50, hemiI:1.05, lamp:0.00, star:0.00 },
+  { t: 15.5, top:0x5f9ad0, hor:0xf0d2a4, sun:0xffe6bc, sunI:1.20, hemiS:0xc0d6ec, hemiG:0x7a6448, hemiI:0.95, lamp:0.05, star:0.00 },
+  { t: 18.0, top:0x3a4a8c, hor:0xffa765, sun:0xffab5c, sunI:0.90, hemiS:0x7a86b8, hemiG:0x4a3f4e, hemiI:0.72, lamp:0.60, star:0.10 },
+  { t: 19.6, top:0x1b2a5e, hor:0x7a5a7a, sun:0xd9a084, sunI:0.32, hemiS:0x3a4a7e, hemiG:0x222438, hemiI:0.50, lamp:0.95, star:0.62 },
+  { t: 22.0, top:0x121c40, hor:0x2a3c6e, sun:0x9fb8e8, sunI:0.26, hemiS:0x3a5088, hemiG:0x232e4a, hemiI:0.55, lamp:1.00, star:1.00 },
+  { t: 24.0, top:0x121c40, hor:0x2b3d70, sun:0x9fb8e8, sunI:0.26, hemiS:0x3a5088, hemiG:0x232e4a, hemiI:0.55, lamp:1.00, star:1.00 }
 ];
 
 Q.skyAt = function(t){

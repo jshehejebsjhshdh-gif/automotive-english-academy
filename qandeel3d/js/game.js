@@ -36,9 +36,11 @@ G.init = function(){
   G.sun = new THREE.DirectionalLight(0xffd9a0, 1.0);
   G.sun.position.set(20, 30, 12);
   scene.add(G.sun);
-  G.hemi = new THREE.HemisphereLight(0xa8c0e0, 0x7a6a80, 0.85);
+  G.hemi = new THREE.HemisphereLight(0x9fc0e8, 0x4a5268, 0.85);
   scene.add(G.hemi);
-  G.ambient = new THREE.AmbientLight(0x5a6ea0, 0.45);
+  G.fill = new THREE.PointLight(0xcfe0ff, 0.6, 9, 2);
+  scene.add(G.fill);
+  G.ambient = new THREE.AmbientLight(0x4a5e92, 0.38);
   scene.add(G.ambient);
 
   // المكان
@@ -387,6 +389,11 @@ G.updateCamera = function(dt){
   cam.position.lerp(finalPos, smooth);
   G._lookAt.lerp(target, smooth * 1.1);
   cam.lookAt(G._lookAt);
+  if (G.fill){
+    G._v1.set(0, 0, -1).applyQuaternion(cam.quaternion).multiplyScalar(1.8);
+    G.fill.position.copy(cam.position).add(G._v1);
+    G.fill.position.y += 0.5;
+  }
 };
 
 G.rayDist = function(from, to){
@@ -437,8 +444,25 @@ G.updateSky = function(dt){
   G.hemi.color.copy(s.hemiS);
   G.hemi.groundColor.copy(s.hemiG);
   G.hemi.intensity = s.hemiI;
-  G.ambient.intensity = 0.34 + s.hemiI * 0.28;
-  G.ambient.color.setHex(G.isInside() ? 0x4a3f52 : 0x4a5a86);
+  G.ambient.intensity = 0.3 + s.hemiI * 0.3;
+  G.ambient.color.setHex(G.isInside() ? 0x3e4666 : 0x4a5e92);
+  // ضوء تعبئة بارد بيمشي مع الكاميرا عشان الشخصية تبان في الضلمة
+  if (G.fill){
+    const night = THREE.MathUtils.clamp((0.95 - s.hemiI) / 0.45, 0, 1);
+    G.fill.intensity = 0.3 + night * 0.45;
+    G.fill.color.setHex(0xa8c8ff);
+  }
+  // تلوين الحجر: بارد بالليل، دافي بالنهار — من غير أي تكلفة
+  if (Q.baseCol && Q.M){
+    const n = THREE.MathUtils.clamp((0.95 - s.hemiI) / 0.45, 0, 1);
+    const cool = new THREE.Color(0x7f95c8);
+    const set = (mat, base) => { if (mat) mat.color.setHex(base).lerp(cool, n * 0.5); };
+    set(Q.M.stone, Q.baseCol.stone);
+    set(Q.M.stoneD, Q.baseCol.stoneD);
+    set(Q.M.plaster, Q.baseCol.plaster);
+    set(Q.M.plasterD, Q.baseCol.plasterD);
+    set(Q.M.ceil, Q.baseCol.ceil);
+  }
 
   G.sky.mat.uniforms.uTop.value.copy(s.top);
   G.sky.mat.uniforms.uHorizon.value.copy(s.hor);
@@ -588,7 +612,7 @@ G.assignLights = function(s){
     l.distance = o.distance || 9;
     const flick = 0.88 + Math.sin(t*0.004 + i*2.1) * 0.08 + Math.sin(t*0.011 + i*1.7) * 0.04;
     const boost = o.mother ? (G.motherBoost || 1) : 1;
-    l.intensity = o.intensity * boost * (0.42 + 0.58 * s.lamp) * flick;
+    l.intensity = o.intensity * boost * (0.42 + 0.6 * s.lamp) * flick;
   }
 };
 

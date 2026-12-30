@@ -16,6 +16,7 @@ Q.buildShell = function(scene){
   Q.M.rug     = Q.mat.toon(0xffffff, { map: Q.tex.rug });
   Q.M.ceil    = Q.mat.toon(0xa8946f);
   Q.M.stoneD  = Q.mat.toon(0xc0b3a0);
+  Q.baseCol = { stone:0xe0d6c6, plaster:0xf4e6ca, plasterD:0xd6c2a0, stoneD:0xc0b3a0, ceil:0xa8946f };
 
   function floor(x1, z1, x2, z2, mat, y){
     const w = x2 - x1, d = z2 - z1;

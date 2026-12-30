@@ -13,14 +13,19 @@ Q.makeHuman = function(cfg){
   const body = new THREE.Group();
   root.add(body);
 
-  const matRobe = Q.mat.toon(c.robe);
-  const matRobe2 = Q.mat.toon(c.robe2 != null ? c.robe2 : c.robe);
-  const matSash = Q.mat.toon(c.sash);
-  const matSkin = Q.mat.toon(c.skin);
-  const matHair = Q.mat.toon(c.hair);
-  const matTrim = Q.mat.toon(c.trim);
-  const matDark = Q.mat.toon(0x14121c);
-  const matWhite = Q.mat.toon(0xf6f1e4);
+  const RIM = { rimStrength: 1.25, rimPower: 1.9, rimColor: 0xffe0b8 };
+  const EM = c.emissive != null ? c.emissive : 0x1a1e30;
+  function cm(hex, extra){
+    return Q.mat.toon(hex, Object.assign({ emissive: EM, emissiveIntensity: 1 }, RIM, extra || {}));
+  }
+  const matRobe = cm(c.robe);
+  const matRobe2 = cm(c.robe2 != null ? c.robe2 : c.robe);
+  const matSash = cm(c.sash);
+  const matSkin = cm(c.skin, { emissive: 0x2a1f18, rimStrength: 1.1 });
+  const matHair = cm(c.hair, { emissive: 0x14101c });
+  const matTrim = cm(c.trim, { rimStrength: 1.4, rimColor: 0xffe9c4 });
+  const matDark = Q.mat.toon(0x1e1c2a, { emissive: 0x121420 });
+  const matWhite = Q.mat.toon(0xfffaf0, { emissive: 0x2a2a30 });
 
   const OL = Q.mat.outline(c.outline, 0.9);
   function part(geo, mat, x, y, z, ol){
@@ -113,26 +118,26 @@ Q.makeHuman = function(cfg){
   eyes.position.set(0, 0.028, 0.145);
   head.add(eyes);
   const matIris = Q.mat.toon(c.iris != null ? c.iris : 0x5a3a22);
-  const eyeL = new THREE.Mesh(new THREE.PlaneGeometry(0.088, 0.104), matWhite);
-  eyeL.position.set(-0.068, 0, 0.004);
-  const eyeR = eyeL.clone(); eyeR.position.x = 0.068;
+  const eyeL = new THREE.Mesh(new THREE.PlaneGeometry(0.112, 0.132), matWhite);
+  eyeL.position.set(-0.072, 0, 0.004);
+  const eyeR = eyeL.clone(); eyeR.position.x = 0.072;
   eyes.add(eyeL, eyeR);
-  const pupL = new THREE.Mesh(new THREE.PlaneGeometry(0.056, 0.074), matIris);
-  pupL.position.set(-0.068, -0.004, 0.008);
-  const pupR = pupL.clone(); pupR.position.x = 0.068;
+  const pupL = new THREE.Mesh(new THREE.PlaneGeometry(0.074, 0.098), matIris);
+  pupL.position.set(-0.072, -0.006, 0.008);
+  const pupR = pupL.clone(); pupR.position.x = 0.072;
   eyes.add(pupL, pupR);
-  const pup2L = new THREE.Mesh(new THREE.PlaneGeometry(0.028, 0.042), matDark);
-  pup2L.position.set(-0.068, -0.006, 0.011);
-  const pup2R = pup2L.clone(); pup2R.position.x = 0.068;
+  const pup2L = new THREE.Mesh(new THREE.PlaneGeometry(0.036, 0.054), matDark);
+  pup2L.position.set(-0.072, -0.008, 0.011);
+  const pup2R = pup2L.clone(); pup2R.position.x = 0.072;
   eyes.add(pup2L, pup2R);
-  const hiL = new THREE.Mesh(new THREE.PlaneGeometry(0.021, 0.026), matWhite);
-  hiL.position.set(-0.052, 0.021, 0.014);
-  const hiR = hiL.clone(); hiR.position.x = 0.084;
+  const hiL = new THREE.Mesh(new THREE.PlaneGeometry(0.032, 0.038), matWhite);
+  hiL.position.set(-0.052, 0.028, 0.014);
+  const hiR = hiL.clone(); hiR.position.x = 0.092;
   eyes.add(hiL, hiR);
   // رمش علوي
-  const lashL = new THREE.Mesh(new THREE.BoxGeometry(0.092, 0.012, 0.012), matHair);
-  lashL.position.set(-0.068, 0.056, 0.148);
-  const lashR = lashL.clone(); lashR.position.x = 0.068;
+  const lashL = new THREE.Mesh(new THREE.BoxGeometry(0.116, 0.014, 0.012), matHair);
+  lashL.position.set(-0.072, 0.072, 0.148);
+  const lashR = lashL.clone(); lashR.position.x = 0.072;
   head.add(lashL, lashR);
   // حواجب
   const browGeo = new THREE.BoxGeometry(0.075, 0.016, 0.016);
@@ -316,10 +321,10 @@ Q.makeHuman = function(cfg){
 
 /* ================= طاقم «قنديل» ================= */
 Q.castDefs = {
-  hero:  { robe: 0x3b4380, robe2: 0x323a6c, sash: 0xc99a4b, hair: 0x3b2f48, iris: 0x4a3420, skin: 0xd8a878, hairStyle: 'short', height: 1.0, build: 1.0 },
-  nour:  { robe: 0x2c7a70, robe2: 0x256861, sash: 0xd8b25e, hair: 0x3c2b3a, iris: 0x3a5a2a, skin: 0xd9ab84, hairStyle: 'long', height: 0.95, build: 0.92 },
-  seif:  { robe: 0x94683c, robe2: 0x7e5832, sash: 0x8a6a3a, hair: 0x30211a, skin: 0x8a5a3a, hairStyle: 'short', height: 1.05, build: 1.08 },
-  hosam: { robe: 0x8c3149, robe2: 0x74273b, sash: 0xd8b25e, hair: 0x2a1f2c, iris: 0x2a2a3a, skin: 0xd5a37c, hairStyle: 'short', height: 1.02, build: 1.04, trim: 0xe8bd72 },
-  hamed: { robe: 0xe6dcc4, robe2: 0xd8ccb0, sash: 0x7a5a2a, hair: 0xcfc7b8, iris: 0x4a4a3a, skin: 0xc99a72, hairStyle: 'short', height: 1.03, build: 1.05, beard: true },
-  hanem: { robe: 0x3d2a3c, robe2: 0x32202f, sash: 0xb8863a, hair: 0x2a1c1a, iris: 0x3a2a1a, skin: 0xc99a72, hairStyle: 'scarf', height: 0.88, build: 1.16, trim: 0x8a3a44 }
+  hero:  { robe: 0x4d5ac0, robe2: 0x3d489c, sash: 0xe0b05e, hair: 0x4a3a5e, iris: 0x4a3420, skin: 0xd8a878, hairStyle: 'short', height: 1.0, build: 1.0 },
+  nour:  { robe: 0x2f9c8c, robe2: 0x26847a, sash: 0xf0c86e, hair: 0x4a3346, iris: 0x3a5a2a, skin: 0xd9ab84, hairStyle: 'long', height: 0.95, build: 0.92 },
+  seif:  { robe: 0xb87a44, robe2: 0x9c6636, sash: 0x6a4a26, hair: 0x3a281c, skin: 0x8a5a3a, hairStyle: 'short', height: 1.05, build: 1.08 },
+  hosam: { robe: 0xb83a5c, robe2: 0x9a2e4c, sash: 0xf0c86e, hair: 0x33243a, iris: 0x2a2a3a, skin: 0xd5a37c, hairStyle: 'short', height: 1.02, build: 1.04, trim: 0xe8bd72 },
+  hamed: { robe: 0xf6efdc, robe2: 0xe8dcc2, sash: 0x8a6a34, hair: 0xe0d8c8, iris: 0x4a4a3a, skin: 0xc99a72, hairStyle: 'short', height: 1.03, build: 1.05, beard: true },
+  hanem: { robe: 0x6a3f66, robe2: 0x563352, sash: 0xd09a42, hair: 0x2e2020, iris: 0x3a2a1a, skin: 0xc99a72, hairStyle: 'scarf', height: 0.88, build: 1.16, trim: 0x8a3a44 }
 };

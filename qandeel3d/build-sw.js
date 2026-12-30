@@ -51,11 +51,14 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(V).then(c => c.put(req, copy));
-      return res;
-    }).catch(() => r))
+    // بندوّر في كاش اللعبة دي بس — مش في كل كاشات الدومين
+    caches.open(V).then(c => c.match(req, { ignoreSearch: true })).then(r =>
+      r || fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(V).then(c => c.put(req, copy));
+        return res;
+      })
+    )
   );
 });
 `;
