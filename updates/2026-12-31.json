@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "generated": "2026-12-31",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2026-12-31-j2534",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "J2534 pass-thru device",
+      "ar": "جهاز تمرير J2534",
+      "def": "An interface built to the SAE J2534 standard, which the US EPA requires manufacturers to support for reprogramming emission-related control units from model year 2004 onward. The OEM's own reprogramming software runs on a PC and talks to the car through this device.",
+      "arExplain": "وصلة اتصال مبنية على معيار SAE J2534، والـ EPA بيلزم الصانع يدعمها عشان الورش المستقلة تقدر تبرمج وحدات التحكم المتعلقة بالعادم من موديل 2004 وطالع. برنامج الصانع نفسه بيشتغل على لابتوب ويتكلم مع العربية عن طريقها.",
+      "pron": "jay-two-five-three-four pass-throo di-VYS",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "With a J2534 device and the manufacturer's application, an independent workshop can install the same calibration the dealer would.",
+      "exAr": "بوصلة J2534 وبرنامج الصانع، ورشة مستقلة تقدر تركّب نفس الكاليبريشن اللي الوكيل بيركبه.",
+      "rel": [
+        "reprogramming application",
+        "ECU calibration",
+        "flash the ECU"
+      ],
+      "source": {
+        "name": "Bosch Diagnostics, J2534 FAQs",
+        "url": "https://www.boschdiagnostics.com/j2534-faq"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-calibration",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "ECU calibration",
+      "ar": "معايرة (برنامج) وحدة التحكم",
+      "def": "The software and data file a manufacturer publishes for a control unit. Reprogramming means replacing the calibration in the unit with a newer or correct one.",
+      "arExplain": "ملف البرنامج والبيانات اللي الصانع بينشره لوحدة تحكم معينة. إعادة البرمجة معناها إنك تستبدل الكاليبريشن اللي جوه الوحدة بواحد أحدث أو صح.",
+      "pron": "ee-see-yoo kal-uh-BRAY-shun",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The manufacturer keeps the calibrations on its service information site, and a fee usually applies.",
+      "exAr": "الصانع بيحتفظ بالكاليبريشنات على موقع معلومات الصيانة بتاعه، وعادةً فيه رسوم.",
+      "rel": [
+        "reprogramming application",
+        "J2534 pass-thru device",
+        "flashing"
+      ],
+      "source": {
+        "name": "Bosch Diagnostics, J2534 FAQs",
+        "url": "https://www.boschdiagnostics.com/j2534-faq"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-reprogramming-app",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "reprogramming application",
+      "ar": "تطبيق إعادة البرمجة",
+      "def": "The manufacturer's own PC software that performs a control unit reprogramming, published on the OEM service information site so workshops outside the dealer network can use it.",
+      "arExplain": "برنامج الصانع نفسه اللي بيعمل إعادة برمجة لوحدة التحكم، ومنشور على موقع معلومات الصيانة بتاعه عشان الورش خارج شبكة الوكلاء تستخدمه.",
+      "pron": "ree-PROH-gram-ing ap-li-KAY-shun",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The application checks the vehicle, picks the correct calibration from the server, and writes it through the pass-thru device.",
+      "exAr": "التطبيق بيتأكد من العربية، ويختار الكاليبريشن الصح من السيرفر، ويكتبه عن طريق وصلة التمرير.",
+      "rel": [
+        "J2534 pass-thru device",
+        "ECU calibration",
+        "service information"
+      ],
+      "source": {
+        "name": "Bosch Diagnostics, J2534 FAQs",
+        "url": "https://www.boschdiagnostics.com/j2534-faq"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-flash-ecu",
+      "date": "2026-12-31",
+      "type": "expression",
+      "term": "flash the ECU",
+      "ar": "يعمل فلاش للكنترول",
+      "def": "Workshop shorthand for writing a new calibration into a control unit's flash memory. Manufacturers call the same job reprogramming or a software reinstall.",
+      "arExplain": "تعبير شائع في الورش معناه كتابة كاليبريشن جديد في ذاكرة الفلاش بتاعة الكنترول. الصانع بيسمي نفس الشغل إعادة برمجة أو إعادة تركيب سوفتوير.",
+      "pron": "flash thee ee-see-yoo",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "context": "workshop talk and OEM documentation",
+      "ex": "Only emission-related units that are flash reprogrammable can be done this way, and only if the dealer reprograms them too.",
+      "exAr": "الوحدات المتعلقة بالعادم بس واللي بتقبل إعادة برمجة بالفلاش هي اللي تتعمل بالطريقة دي، وبشرط إن الوكيل كمان بيعيد برمجتها.",
+      "rel": [
+        "ECU calibration",
+        "flashing",
+        "reprogramming application"
+      ],
+      "source": {
+        "name": "Bosch Diagnostics, J2534 FAQs",
+        "url": "https://www.boschdiagnostics.com/j2534-faq"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-component-protection",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "component protection",
+      "ar": "حماية المكونات",
+      "def": "A manufacturer's anti-theft lock that ties a control unit to one vehicle. A replacement module stays locked until the vehicle is put online with the maker's server and the part is married to the car.",
+      "arExplain": "قفل ضد السرقة من الصانع بيربط وحدة التحكم بعربية واحدة. الوحدة الجديدة تفضل مقفولة لحد ما العربية تتوصل أونلاين بسيرفر الصانع والقطعة تتربط بالعربية.",
+      "pron": "kum-POH-nunt pruh-TEK-shun",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The scan tool reported that the new module was in component protection lockdown until the server allowed it to be married to the vehicle.",
+      "exAr": "الجهاز قال إن الوحدة الجديدة مقفولة بحماية المكونات لحد ما السيرفر يسمح بربطها بالعربية.",
+      "rel": [
+        "software version management",
+        "immobilizer",
+        "security access"
+      ],
+      "source": {
+        "name": "Fender Bender, Properly program replacement components for optimum performance (John Anello, 3 Jul 2017)",
+        "url": "https://www.fenderbender.com/running-a-shop/operations/article/33028702/properly-program-replacement-components-for-optimum-performance"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-svm",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "software version management (SVM)",
+      "ar": "إدارة نسخ السوفتوير",
+      "def": "The manufacturer's online system that holds the programming files and checks the vehicle so the scan tool can fetch the right one for a control unit. Some modules need a special number from the parts catalogue before the system can find their file.",
+      "arExplain": "نظام الصانع الأونلاين اللي بيحتفظ بملفات البرمجة وبيتحقق من العربية عشان الجهاز يجيب الملف الصح للوحدة. بعض الوحدات محتاجة رقم خاص من كتالوج القطع قبل ما النظام يلاقي ملفها.",
+      "pron": "soft-ware VER-zhun MAN-ij-ment",
+      "cat": "Diagnostics",
+      "lvl": "C2",
+      "ex": "The system could not find the file until the parts counter supplied the special ten-digit number for the new module.",
+      "exAr": "النظام ما قدرش يلاقي الملف غير لما قسم القطع أدى الرقم الخاص المكوّن من عشر خانات للوحدة الجديدة.",
+      "rel": [
+        "component protection",
+        "ECU calibration",
+        "reprogramming application"
+      ],
+      "source": {
+        "name": "Fender Bender, Properly program replacement components for optimum performance (John Anello, 3 Jul 2017)",
+        "url": "https://www.fenderbender.com/running-a-shop/operations/article/33028702/properly-program-replacement-components-for-optimum-performance"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-locksmith-id",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "locksmith identification number",
+      "ar": "رقم تعريف فني الأقفال",
+      "def": "The number a security professional registers for with the National Automotive Service Task Force, and sends to a manufacturer so the factory tool will allow security functions such as unlocking a module.",
+      "arExplain": "رقم بيسجّل بيه الفني المعتمد في مجال الأمان مع هيئة خدمة السيارات الوطنية، وبيبعتوه للصانع عشان جهاز الوكيل يسمح بوظائف الأمان زي فتح قفل وحدة.",
+      "pron": "LOK-smith eye-den-ti-fi-KAY-shun NUM-ber",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "Without a registered locksmith identification number the tool will not unlock the module for the security step.",
+      "exAr": "من غير رقم تعريف مسجل، الجهاز مش هيفتح قفل الوحدة لخطوة الأمان.",
+      "rel": [
+        "component protection",
+        "security access",
+        "immobilizer"
+      ],
+      "source": {
+        "name": "Fender Bender, Properly program replacement components for optimum performance (John Anello, 3 Jul 2017)",
+        "url": "https://www.fenderbender.com/running-a-shop/operations/article/33028702/properly-program-replacement-components-for-optimum-performance"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-service-mode",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "Service Mode",
+      "ar": "وضع الصيانة",
+      "def": "A service menu built into the vehicle itself, separate from the normal driver menus, that gives access to test functions and procedures such as a software reinstall.",
+      "arExplain": "قائمة صيانة مبنية جوه العربية نفسها، منفصلة عن قوايم السواق، وبتفتح وظائف اختبار وإجراءات زي إعادة تركيب السوفتوير.",
+      "pron": "SER-vis mohd",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "ex": "Service Mode is enabled first, then the reinstall is started from the wrench icon on the touchscreen.",
+      "exAr": "وضع الصيانة بيتفتح الأول، وبعدين إعادة التركيب بتبدأ من أيقونة المفتاح على الشاشة.",
+      "rel": [
+        "software reinstall",
+        "LV maintainer",
+        "scan tool"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Software Reinstall - Touchscreen",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-A43B5B2D-4812-42DA-B7AC-8F9B71374C70.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-software-reinstall",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "software reinstall",
+      "ar": "إعادة تركيب السوفتوير",
+      "def": "Writing the software already installed on the vehicle back to all its control units from a package held on the car, without downloading a new version from the manufacturer's servers.",
+      "arExplain": "إنك تكتب السوفتوير الموجود أصلاً في العربية تاني على كل وحدات التحكم من حزمة محفوظة جوه العربية، من غير ما تنزّل نسخة جديدة من سيرفرات الصانع.",
+      "pron": "SOFT-ware ree-in-STAWL",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "ex": "A successful reinstall is confirmed by the release notes appearing on the touchscreen afterwards.",
+      "exAr": "نجاح إعادة التركيب بيتأكد بظهور ملاحظات الإصدار على الشاشة بعدها.",
+      "rel": [
+        "Service Mode",
+        "LV maintainer",
+        "ECU calibration"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Software Reinstall - Touchscreen",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-A43B5B2D-4812-42DA-B7AC-8F9B71374C70.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-lv-maintainer",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "LV maintainer",
+      "ar": "مغذي الجهد المنخفض (شاحن تثبيت)",
+      "def": "A power supply connected to the low-voltage battery during programming so the voltage cannot drop and interrupt the write. The manual also states the correct mode for the battery type fitted.",
+      "arExplain": "مصدر تغذية بيتوصل ببطارية الجهد المنخفض وقت البرمجة عشان الجهد ما يقعش ويقطع الكتابة. الكتالوج بيحدد كمان الوضع الصح حسب نوع البطارية المركبة.",
+      "pron": "el-vee mayn-TAY-ner",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "ex": "The manual warns that a 50 A or 80 A maintainer must be set to lead acid or half power, or the low-voltage battery can be damaged.",
+      "exAr": "الكتالوج بيحذر إن المغذي 50 أو 80 أمبير لازم يتظبط على وضع الرصاص أو نص القدرة، وإلا بطارية الجهد المنخفض ممكن تتلف.",
+      "rel": [
+        "software reinstall",
+        "Service Mode",
+        "battery"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Software Reinstall - Touchscreen",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-A43B5B2D-4812-42DA-B7AC-8F9B71374C70.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-injector-coding",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "injector coding",
+      "ar": "برمجة الرشاش",
+      "def": "Entering a replacement injector's own correction code into the control unit, so it knows how much fuel that particular injector flows. On many diesels the new injector will not meter correctly without it.",
+      "arExplain": "إنك تدخل كود التصحيح الخاص بالرشاش الجديد في الكنترول، عشان يعرف الرشاش ده بيرش كمية بنزين قد إيه بالظبط. في ديزل كتير الرشاش الجديد مش هيقيس صح من غير الخطوة دي.",
+      "pron": "in-JEK-ter KOH-ding",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "ex": "Every injector flows a slightly different amount, which is why the code from the injector body has to go into the module.",
+      "exAr": "كل رشاش بيرش كمية مختلفة شوية، وعشان كده الكود اللي على جسم الرشاش لازم يدخل الكنترول.",
+      "rel": [
+        "IQA code",
+        "coding",
+        "injector"
+      ],
+      "source": {
+        "name": "Snap-on Diagnostics, Quick Tip: Ford Diesel Injector Coding (26 Aug 2024)",
+        "url": "https://www.snapon.com/Diagnostics/US/KB/DQT-S4-SS-Ford-Diesel-Injector-Coding.htm"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-iqa",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "IQA code",
+      "ar": "كود ضبط كمية الرشاش",
+      "def": "The injector quantity adjustment code printed on a diesel injector. On the Ford procedure it is a ten-digit code that is typed into the module, and the codes already stored are recorded first.",
+      "arExplain": "كود ضبط كمية الرشاش المطبوع على الرشاش الديزل. في إجراء فورد بيكون عشرة خانات بتتكتب في الكنترول، وأكواد الرشاشات المخزنة بتتسجل الأول.",
+      "pron": "eye-kyoo-ay kohd",
+      "cat": "Diagnostics",
+      "lvl": "C2",
+      "ex": "Read the code carefully, because an eight and a B, or a D and a zero, are easy to confuse on the injector body.",
+      "exAr": "اقرا الكود بحرص، لأن التمانية و B، أو D والصفر، بيتلخبطوا بسهولة على جسم الرشاش.",
+      "rel": [
+        "injector coding",
+        "injection duration",
+        "coding"
+      ],
+      "source": {
+        "name": "Snap-on Diagnostics, Quick Tip: Ford Diesel Injector Coding (26 Aug 2024)",
+        "url": "https://www.snapon.com/Diagnostics/US/KB/DQT-S4-SS-Ford-Diesel-Injector-Coding.htm"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-battery-reset",
+      "date": "2026-12-31",
+      "type": "term",
+      "term": "battery reset",
+      "ar": "إعادة ضبط البطارية",
+      "def": "The function that tells the control unit a new battery has been fitted, so the charging strategy starts again. If the replacement differs in type or capacity, the battery type may also need to be reprogrammed.",
+      "arExplain": "وظيفة بتقول للكنترول إن بطارية جديدة اتركبت، عشان استراتيجية الشحن تبدأ من جديد. ولو البديلة مختلفة في النوع أو السعة، ممكن تحتاج كمان إعادة برمجة نوع البطارية.",
+      "pron": "BAT-uh-ree ree-SET",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "ex": "The manual notes that fitting an AGM battery in place of a lead acid one may require reprogramming the battery type as well as the reset.",
+      "exAr": "الكتالوج بيذكر إن تركيب بطارية AGM مكان واحدة رصاص ممكن يحتاج إعادة برمجة نوع البطارية بالإضافة لإعادة الضبط.",
+      "rel": [
+        "coding",
+        "battery",
+        "charging system"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-reinstall-procedure",
+      "date": "2026-12-31",
+      "type": "procedure",
+      "term": "reinstalling vehicle software from the touchscreen",
+      "ar": "إعادة تركيب سوفتوير العربية من الشاشة",
+      "def": "The manufacturer's procedure for writing the installed software back to the CAN control units from the car's own touchscreen, with the low-voltage supply held up throughout.",
+      "arExplain": "إجراء الصانع لإعادة كتابة السوفتوير المركب على وحدات التحكم من شاشة العربية نفسها، مع تثبيت تغذية الجهد المنخفض طول الوقت.",
+      "pron": "ree-in-STAWL-ing VEE-ickle SOFT-ware",
+      "cat": "Diagnostics",
+      "lvl": "C1",
+      "steps": [
+        "Remove the trim that gives access to the low-voltage battery.",
+        "Connect an LV maintainer so power is not lost during the reinstall, and set it for the battery type fitted.",
+        "Enable Service Mode from the vehicle menu.",
+        "Open the Service Mode menu from the wrench icon and start the software reinstall.",
+        "Wait for the process to finish and confirm that the release notes appear on the touchscreen.",
+        "Disconnect the maintainer, disable Service Mode and refit the trim."
+      ],
+      "ex": "The release notes on the screen are the confirmation that the reinstall completed.",
+      "exAr": "ملاحظات الإصدار على الشاشة هي التأكيد إن إعادة التركيب خلصت.",
+      "rel": [
+        "software reinstall",
+        "Service Mode",
+        "LV maintainer"
+      ],
+      "source": {
+        "name": "Tesla Model 3 service manual, Software Reinstall - Touchscreen",
+        "url": "https://service.tesla.com/docs/Model3/ServiceManual/en-us/GUID-A43B5B2D-4812-42DA-B7AC-8F9B71374C70.html"
+      },
+      "verified": true
+    },
+    {
+      "id": "2026-12-31-code-injector-procedure",
+      "date": "2026-12-31",
+      "type": "procedure",
+      "term": "coding a replacement diesel injector",
+      "ar": "برمجة رشاش ديزل جديد",
+      "def": "The scan tool procedure that writes a new injector's quantity code into the engine module, after recording the codes already stored.",
+      "arExplain": "إجراء في جهاز الفحص بيكتب كود كمية الرشاش الجديد في كنترول الموتور، بعد تسجيل الأكواد المخزنة أصلاً.",
+      "pron": "KOH-ding a ri-PLACE-ment DEE-zul in-JEK-ter",
+      "cat": "Diagnostics",
+      "lvl": "B2",
+      "steps": [
+        "Open the engine system and go into Functional Tests.",
+        "Select the fuel injector quantity adjustment function.",
+        "Read the ten-digit code from the top of the new injector, taking care not to confuse characters.",
+        "Record the codes already stored in the module before changing anything.",
+        "Select the injector to be programmed, edit its code and confirm the new identification.",
+        "Check that the tool reports the programming as successful, then continue."
+      ],
+      "ex": "The old code was all zeros because that injector had never been coded, and the new code was accepted on the first attempt.",
+      "exAr": "الكود القديم كان كله أصفار لأن الرشاش ده ما اتبرمجش قبل كده، والكود الجديد اتقبل من أول محاولة.",
+      "rel": [
+        "injector coding",
+        "IQA code",
+        "functional test"
+      ],
+      "source": {
+        "name": "Snap-on Diagnostics, Quick Tip: Ford Diesel Injector Coding (26 Aug 2024)",
+        "url": "https://www.snapon.com/Diagnostics/US/KB/DQT-S4-SS-Ford-Diesel-Injector-Coding.htm"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2026-12-31-case-rs7",
+    "date": "2026-12-31",
+    "title": "The Audi that would not accept its new airbag module",
+    "arTitle": "الأودي اللي رفضت تستقبل وحدة الوسائد الجديدة",
+    "symptom": "A 2014 Audi RS7 came in after a front-end crash with the airbags and seatbelts deployed. The crash list called for new front crash sensors, an airbag control module and a clockspring, and the new airbag module then had to be programmed.",
+    "arSymptom": "أودي RS7 موديل 2014 وصلت بعد حادث أمامي والوسائد والأحزمة اتفتحت. قائمة الإصلاح طلبت حساسات صدم أمامية جديدة ووحدة وسائد وكلوك سبرينج، والوحدة الجديدة كان لازم تبرمج.",
+    "text": "The factory tool was told to program the new module through the manufacturer's software version management system, and the server answered that it could not find the file. The parts counter supplied a special ten-digit number for that module, and with it the server produced the right file. The tool then reported the module was in component protection lockdown until the maker's server allowed it to be married to the car, which needed a registered locksmith identification and the vehicle key held at the key antenna. Once that was done the module finished installing, and the clockspring turned out to be part of a steering module that needed programming and a steering angle calibration too.",
+    "arText": "جهاز الوكيل اتطلب منه يبرمج الوحدة الجديدة عن طريق نظام إدارة نسخ السوفتوير بتاع الصانع، والسيرفر رد إنه مش لاقي الملف. قسم القطع أدى رقم خاص من عشر خانات للوحدة دي، وبيه السيرفر طلّع الملف الصح. بعدها الجهاز قال إن الوحدة مقفولة بحماية المكونات لحد ما سيرفر الصانع يسمح بربطها بالعربية، وده احتاج رقم تعريف فني أقفال مسجل والمفتاح يتحط جنب الإريل. بعد ما ده حصل الوحدة كملت تركيبها، والكلوك سبرينج طلع جزء من وحدة دركسيون محتاجة برمجة ومعايرة زاوية دركسيون كمان.",
+    "cause": "The new module could not be programmed automatically: its file needed a special number from the parts catalogue, and the module was held in component protection until the vehicle was validated online and the part married to the car.",
+    "arCause": "الوحدة الجديدة ما اتبرمجتش أوتوماتيك: ملفها كان محتاج رقم خاص من كتالوج القطع، والوحدة كانت مقفولة بحماية المكونات لحد ما العربية تتأكد أونلاين والقطعة تتربط بيها.",
+    "fix": "The special number was entered, the module was unlocked through the security process with the key at the antenna, the module was programmed and the codes cleared; the steering module and the seatbelt modules were programmed the same way, and the radar needed the manufacturer's target board for calibration.",
+    "arFix": "الرقم الخاص اتكتب، والوحدة اتفتح قفلها عن طريق خطوة الأمان والمفتاح جنب الإريل، والوحدة اتبرمجت والأكواد اتمسحت؛ ووحدة الدركسيون ووحدات الأحزمة اتبرمجوا بنفس الطريقة، والرادار احتاج لوحة معايرة الصانع.",
+    "source": {
+      "name": "Fender Bender, Properly program replacement components for optimum performance (John Anello, 3 Jul 2017)",
+      "url": "https://www.fenderbender.com/running-a-shop/operations/article/33028702/properly-program-replacement-components-for-optimum-performance"
+    }
+  },
+  "reading": {
+    "id": "2026-12-31-reading-programming",
+    "date": "2026-12-31",
+    "title": "A new module is not a new part until it is programmed",
+    "arTitle": "الوحدة الجديدة مش قطعة جاهزة غير لما تبرمج",
+    "text": "Replacing a control unit is no longer a plug-and-play job. A new module arrives empty of the vehicle's data, and sometimes locked to nothing at all. Three things usually have to happen before it works. First it needs a calibration, the software file the manufacturer publishes for that part number in that car, and that file comes from the maker's server through a factory tool or a pass-thru device. Second it may sit in component protection, a lock that ties it to one vehicle, which only the maker's server can release after the workshop proves who it is. Third come the post procedures: steering angle calibration, radar aiming with a target board, seat occupancy or battery type settings. Skip one and the car may still start, with a light on the dash or a window switch that works the wrong window.",
+    "arText": "تغيير وحدة تحكم مش بقى شغل فك وتركيب. الوحدة الجديدة بتوصل فاضية من بيانات العربية، وساعات مقفولة. عادةً تلات حاجات لازم تحصل قبل ما تشتغل. الأول كاليبريشن، وهو ملف السوفتوير اللي الصانع بينشره لرقم القطعة ده في العربية دي، والملف بييجي من سيرفر الصانع عن طريق جهاز وكيل أو وصلة تمرير. التاني إنها ممكن تكون مقفولة بحماية المكونات، وهو قفل بيربطها بعربية واحدة، وسيرفر الصانع بس هو اللي يفتحه بعد ما الورشة تثبت هويتها. التالت الإجراءات اللي بعد التركيب: معايرة زاوية الدركسيون، وضبط الرادار بلوحة المعايرة، وإعدادات حساس الكرسي أو نوع البطارية. لو فوّت واحدة، العربية ممكن تدور عادي، بس بلمبة على الطابلوه أو زرار شباك بيفتح الشباك الغلط.",
+    "source": {
+      "name": "Fender Bender, Properly program replacement components for optimum performance (John Anello, 3 Jul 2017)",
+      "url": "https://www.fenderbender.com/running-a-shop/operations/article/33028702/properly-program-replacement-components-for-optimum-performance"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What does SAE J2534 standardise?",
+      "opts": [
+        "The shape of the diagnostic connector",
+        "An interface that lets a PC run OEM reprogramming software on any compliant device",
+        "The CAN bus bit rate",
+        "The colour of high-voltage cables"
+      ],
+      "a": 1,
+      "why": "J2534 defines an API adopted across manufacturers so independent workshops can reprogram ECUs without a dealer-only tool."
+    },
+    {
+      "q": "From which model year does the US EPA require J2534 support for emission-related control units?",
+      "opts": [
+        "1996",
+        "2001",
+        "2004",
+        "2010"
+      ],
+      "a": 2,
+      "why": "The regulation mandates J2534 pass-through reprogramming from model year 2004 forward, with a possible one-year extension."
+    },
+    {
+      "q": "What is component protection?",
+      "opts": [
+        "A fuse that protects a module",
+        "A lock that ties a control unit to one vehicle until the maker's server releases it",
+        "A cover over the ECU",
+        "A warranty seal"
+      ],
+      "a": 1,
+      "why": "It is an anti-theft lock: a replacement module stays locked until the car is validated online and the part is married to it."
+    },
+    {
+      "q": "Why connect an LV maintainer before a software reinstall?",
+      "opts": [
+        "To charge the high-voltage battery",
+        "So the voltage cannot drop and interrupt the write",
+        "To clear the codes",
+        "To enable Service Mode"
+      ],
+      "a": 1,
+      "why": "The procedure requires a maintainer set for the battery type so power is not lost while the software is written."
+    },
+    {
+      "q": "Why does a replacement diesel injector need its code entered?",
+      "opts": [
+        "To set its firing order",
+        "Because each injector flows a slightly different amount of fuel",
+        "To lock it to the immobiliser",
+        "To reset the fuel pump"
+      ],
+      "a": 1,
+      "why": "Injector coding tells the module how much that particular injector flows, using the code printed on the injector body."
+    }
+  ]
+}
