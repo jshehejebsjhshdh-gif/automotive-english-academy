@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "generated": "2027-01-01",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2027-01-01-static-calibration",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "static calibration",
+      "ar": "معايرة ساكنة (في الورشة)",
+      "def": "ADAS calibration done with the vehicle parked, using a diagnostic tool together with the maker's targets and frame, aligned to the vehicle's driving axis, so the control unit learns the new reference points.",
+      "arExplain": "معايرة أنظمة المساعدة بتتعمل والعربية واقفة، بجهاز الفحص مع أهداف وإطار الصانع، وبيتظبطوا على محور سير العربية، عشان الكنترول يتعلم النقاط المرجعية الجديدة.",
+      "pron": "STAT-ik kal-uh-BRAY-shun",
+      "cat": "Safety & ADAS",
+      "lvl": "C1",
+      "ex": "A static calibration needs a level floor, a bright but sun-free area, and the maker's targets at the exact distance and height.",
+      "exAr": "المعايرة الساكنة محتاجة أرض مستوية ومكان منوّر بس من غير شمس مباشرة، وأهداف الصانع على المسافة والارتفاع بالظبط.",
+      "rel": [
+        "dynamic calibration",
+        "VM target",
+        "thrust line"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-dynamic-calibration",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "dynamic calibration",
+      "ar": "معايرة حركية (على الطريق)",
+      "def": "ADAS calibration carried out by driving the car on roads with clear lane markings for a set time inside a speed range, after the process is started with the diagnostic tool.",
+      "arExplain": "معايرة بتتعمل بسواقة العربية على طرق بخطوط حارة واضحة لمدة معينة وجوه نطاق سرعة محدد، بعد ما تبدأ العملية بجهاز الفحص.",
+      "pron": "dy-NAM-ik kal-uh-BRAY-shun",
+      "cat": "Safety & ADAS",
+      "lvl": "C1",
+      "ex": "Dynamic calibration is often the preferred method for cameras, and rain or snow that hides the lane markings will stop it completing.",
+      "exAr": "المعايرة الحركية غالباً هي الطريقة المفضلة للكاميرات، والمطر أو التلج اللي بيغطي خطوط الحارة بيوقف إتمامها.",
+      "rel": [
+        "static calibration",
+        "lane keeping assist",
+        "road test"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-thrust-line",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "thrust line",
+      "ar": "خط الدفع",
+      "def": "The line that bisects the rear toe, in other words the direction the rear wheels point. It sets the straight-ahead position of the front wheels and is the reference a static calibration is built on.",
+      "arExplain": "الخط اللي بينصّف زاوية ميل العجل الخلفي، يعني الاتجاه اللي العجل الخلفي بيشاور عليه. هو اللي بيحدد وضع الاستقامة للعجل الأمامي، وعليه بتتبني المعايرة الساكنة.",
+      "pron": "thrust lyn",
+      "cat": "Safety & ADAS",
+      "lvl": "C1",
+      "ex": "The calibration frame is aligned to the thrust line, and the thrust angle has to sit inside the maker's range.",
+      "exAr": "إطار المعايرة بيتظبط على خط الدفع، وزاوية الدفع لازم تكون جوه النطاق اللي حدده الصانع.",
+      "rel": [
+        "wheel alignment",
+        "static calibration",
+        "VM target"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-pre-scan",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "pre-scan",
+      "ar": "فحص ما قبل الإصلاح",
+      "def": "The full diagnostic scan taken before repairs begin, also called a health scan. It records the faults and the equipment fitted, so the repairer knows which systems and calibrations the job will involve.",
+      "arExplain": "فحص تشخيصي كامل بيتاخد قبل ما الإصلاح يبدأ، وبيتسمى كمان فحص الصحة. بيسجل الأعطال والتجهيزات اللي في العربية، عشان الصنايعي يعرف أنهي أنظمة ومعايرات الشغل هيتضمنها.",
+      "pron": "PREE skan",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "The pre-scan is not possible if the 12-volt system or the communication networks are down, so it is done as soon as the car can be powered safely.",
+      "exAr": "الفحص الأولي مش ممكن لو دايرة الـ 12 فولت أو شبكات الاتصال واقعة، فبيتعمل أول ما العربية تقدر تتغذى بأمان.",
+      "rel": [
+        "post-scan",
+        "diagnostic trouble code",
+        "ADAS"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-post-scan",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "post-scan",
+      "ar": "فحص ما بعد الإصلاح",
+      "def": "The full scan taken after the repair, to confirm that every fault, including the ones set during the repair, has been identified and cleared and that the modules communicate.",
+      "arExplain": "فحص كامل بيتاخد بعد الإصلاح، عشان يتأكد إن كل الأعطال، بما فيها اللي اتسجلت أثناء الشغل، اتحددت واتمسحت وإن الوحدات بتتكلم مع بعض.",
+      "pron": "POHST skan",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "Some codes only appear after a drive cycle, so the post-scan may need a road test before the codes are cleared.",
+      "exAr": "بعض الأكواد ما بتظهرش غير بعد دورة سواقة، فالفحص النهائي ممكن يحتاج تجربة طريق قبل مسح الأكواد.",
+      "rel": [
+        "pre-scan",
+        "road test",
+        "drive cycle"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-vm-target",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "VM target",
+      "ar": "هدف الصانع (لوحة المعايرة)",
+      "def": "The vehicle manufacturer's own calibration target: a specific pattern, size and design for each maker and model, which the camera or radar is aimed at during a static calibration.",
+      "arExplain": "لوحة المعايرة الخاصة بالصانع: شكل ومقاس وتصميم محددين لكل ماركة وموديل، والكاميرا أو الرادار بيتوجّه عليها في المعايرة الساكنة.",
+      "pron": "vee-em TAR-get",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "Using another maker's target, or the right target at the wrong height, will make the calibration fail.",
+      "exAr": "استخدام هدف ماركة تانية، أو الهدف الصح على ارتفاع غلط، بيخلي المعايرة تفشل.",
+      "rel": [
+        "static calibration",
+        "thrust line",
+        "calibration"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-load-conditioning",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "load conditioning",
+      "ar": "تهيئة الأحمال",
+      "def": "Preparing the vehicle's weight as the maker specifies before calibration: no heavy items in the car, a full fuel tank, the spare wheel and standard tools on board.",
+      "arExplain": "تجهيز وزن العربية زي ما الصانع بيحدد قبل المعايرة: مفيش حاجة تقيلة جوه، والتنك مليان، والاستبن والعدة القياسية موجودين.",
+      "pron": "lohd kun-DISH-un-ing",
+      "cat": "Safety & ADAS",
+      "lvl": "C1",
+      "ex": "Ride height and camera aim both depend on load, which is why load conditioning comes before the alignment check.",
+      "exAr": "ارتفاع العربية وتوجيه الكاميرا الاتنين بيتأثروا بالحمل، وعشان كده تهيئة الأحمال بتيجي قبل فحص الزوايا.",
+      "rel": [
+        "ride height",
+        "static calibration",
+        "wheel alignment"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-ride-height",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "ride height",
+      "ar": "ارتفاع تعليق العربية",
+      "def": "The height of the body above the wheels, which changes with springs, load and suspension work. It has to sit within specification before an ADAS sensor is calibrated, because the sensors are aimed against it.",
+      "arExplain": "ارتفاع جسم العربية عن العجل، وبيتغير حسب السوست والحمل وشغل العفشة. لازم يكون جوه المواصفة قبل معايرة حساسات المساعدة، لأن الحساسات بتتوجه على أساسه.",
+      "pron": "ryd hyt",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "After suspension repair the ride height has to be checked before any camera calibration is attempted.",
+      "exAr": "بعد إصلاح العفشة لازم ارتفاع العربية يتفحص قبل أي محاولة لمعايرة الكاميرا.",
+      "rel": [
+        "load conditioning",
+        "wheel alignment",
+        "suspension"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-azimuth-test",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "azimuth test",
+      "ar": "اختبار السمت (زاوية التوجيه)",
+      "def": "A test of the object detection sensors in a bumper, done by placing targets in set positions to check their sensitivity. It passes or fails, and usually names no code when it fails.",
+      "arExplain": "اختبار لحساسات كشف الأجسام اللي في الأكصدام، بيتعمل بتركيب أهداف في أماكن محددة عشان تتأكد من حساسيتها. نتيجته نجاح أو فشل، وعادةً مش بيطلع كود لما يفشل.",
+      "pron": "AZ-uh-muth test",
+      "cat": "Safety & ADAS",
+      "lvl": "C1",
+      "ex": "The azimuth test failed even though the post-scan showed no codes and every module was communicating.",
+      "exAr": "اختبار السمت فشل رغم إن الفحص النهائي ما طلعش أكواد وكل الوحدات كانت بتتكلم مع بعض.",
+      "rel": [
+        "calibration",
+        "blind spot monitoring",
+        "post-scan"
+      ],
+      "source": {
+        "name": "BodyShop Business, Why your recalibration of a vehicle's electronics failed (Mitch Becker, 10 Oct 2017)",
+        "url": "https://www.bodyshopbusiness.com/technical-recalibrations-fail/"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-avm",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "around view monitoring (AVM)",
+      "ar": "الرؤية المحيطة",
+      "def": "The camera system that builds a top-down view around the vehicle from several cameras, used for parking and low-speed manoeuvring. Its cameras need calibration after replacement or bodywork.",
+      "arExplain": "نظام كاميرات بيبني صورة من فوق للعربية من كذا كاميرا، وبيستخدم في الركن والمناورة على السرعات القليلة. كاميراته محتاجة معايرة بعد التغيير أو شغل السمكرة.",
+      "pron": "uh-ROUND vyoo MON-i-tor-ing",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "The calibration tool covered around view monitoring alongside blind spot detection on the same vehicle.",
+      "exAr": "جهاز المعايرة غطّى الرؤية المحيطة مع كشف النقطة العمياء على نفس العربية.",
+      "rel": [
+        "camera calibration",
+        "blind spot monitoring",
+        "calibration"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-nvs",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "night vision system (NVS)",
+      "ar": "نظام الرؤية الليلية",
+      "def": "A driver assistance system that shows objects ahead beyond the reach of the headlights, using an infrared camera, so the driver sees pedestrians or animals earlier in the dark.",
+      "arExplain": "نظام مساعدة للسواق بيعرض أجسام قدام العربية أبعد من مدى الفوانيس، بكاميرا تحت حمراء، عشان السواق يشوف المشاة أو الحيوانات بدري في الضلمة.",
+      "pron": "nyt VIZH-un SIS-tem",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "ex": "Night vision is calibrated like any other camera system when its sensor or its mounting is disturbed.",
+      "exAr": "الرؤية الليلية بتتعاير زي أي نظام كاميرا لما حساسها أو قاعدته يتلمسوا.",
+      "rel": [
+        "camera calibration",
+        "ADAS",
+        "heads-up display"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-hud",
+      "date": "2027-01-01",
+      "type": "term",
+      "term": "heads-up display (HUD)",
+      "ar": "شاشة العرض الأمامية",
+      "def": "A display that projects speed, warnings or navigation into the driver's line of sight on the windscreen, so the driver does not look down at the instrument panel.",
+      "arExplain": "شاشة بتعرض السرعة أو التحذيرات أو الملاحة في خط نظر السواق على الزجاج، عشان ما يبصش تحت على الطابلوه.",
+      "pron": "hedz-up DIS-play",
+      "cat": "Safety & ADAS",
+      "lvl": "B1",
+      "ex": "A windscreen change on a car with a heads-up display has to use glass made for the projection, or the image doubles.",
+      "exAr": "تغيير زجاج عربية فيها شاشة عرض أمامية لازم يكون بزجاج مخصص للإسقاط، وإلا الصورة تطلع مكررة.",
+      "rel": [
+        "night vision system",
+        "windscreen",
+        "ADAS"
+      ],
+      "source": {
+        "name": "Autel MaxiSys MS906 MAX user manual (Autel Intelligent Technology)",
+        "url": "https://www.autel.com/u/cms/www/202410/28110609yk2k.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-within-specifications",
+      "date": "2027-01-01",
+      "type": "expression",
+      "term": "within specifications",
+      "ar": "جوه المواصفات (في الحدود المسموحة)",
+      "def": "Inside the range the manufacturer states for a measurement. It is the phrase that turns a reading into a pass or a fail in a workshop report.",
+      "arExplain": "جوه النطاق اللي الصانع بيحدده للقياس. التعبير ده هو اللي بيحول القراية لنجاح أو فشل في تقرير الورشة.",
+      "pron": "with-IN spes-i-fi-KAY-shunz",
+      "cat": "Safety & ADAS",
+      "lvl": "B1",
+      "context": "workshop reports and calibration requirements",
+      "ex": "Ride height must be within specifications, tyre pressures at the maker's figures, and the fuel tank full before calibration.",
+      "exAr": "ارتفاع العربية لازم يكون جوه المواصفات، وضغط الكاوتش على أرقام الصانع، والتنك مليان قبل المعايرة.",
+      "rel": [
+        "tolerance",
+        "ride height",
+        "load conditioning"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-static-cal-procedure",
+      "date": "2027-01-01",
+      "type": "procedure",
+      "term": "performing a static calibration",
+      "ar": "تنفيذ معايرة ساكنة",
+      "def": "The workshop sequence for calibrating an ADAS sensor with the car parked, from the room conditions through the frame alignment to the test drive that confirms the result.",
+      "arExplain": "تسلسل الورشة لمعايرة حساس مساعدة والعربية واقفة، من ظروف المكان وضبط الإطار لحد تجربة الطريق اللي بتأكد النتيجة.",
+      "pron": "per-FOR-ming a STAT-ik kal-uh-BRAY-shun",
+      "cat": "Safety & ADAS",
+      "lvl": "C1",
+      "steps": [
+        "Choose an area that is lit but protected from direct sunlight, on a flat and level floor.",
+        "Set the tyres to the maker's pressures and check that they are in good condition.",
+        "Centre the steering and confirm that the steering angle reads zero on the diagnostic tool.",
+        "Clean the radar surface and the windscreen area in front of the camera.",
+        "Set the suspension to its driving level and confirm that the wheel alignment is correct.",
+        "Align the calibration frame to the thrust line with the kit's measuring tools.",
+        "Set the maker's targets at the specified distance and height, then start the process from the diagnostic tool.",
+        "Calibrate the radar inclination angles, then the camera, and finish with a test drive."
+      ],
+      "ex": "The calibration was completed only after the car was moved to a level bay and the steering angle was confirmed at zero.",
+      "exAr": "المعايرة ما كملتش غير بعد ما العربية اتنقلت لورشة مستوية واتأكد إن زاوية الدركسيون صفر.",
+      "rel": [
+        "static calibration",
+        "thrust line",
+        "VM target"
+      ],
+      "source": {
+        "name": "EGEA, ADAS Best Practice 2021 (European Garage Equipment Association)",
+        "url": "https://gea.co.uk/wp-content/uploads/2022/02/EGEA_ADAS-Best_practice_2021_Final.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-01-dynamic-cal-procedure",
+      "date": "2027-01-01",
+      "type": "procedure",
+      "term": "performing a dynamic calibration",
+      "ar": "تنفيذ معايرة حركية",
+      "def": "The road procedure for a camera system that learns its aim while the car is driven, under conditions where the lane markings can be seen clearly.",
+      "arExplain": "إجراء على الطريق لنظام كاميرا بيتعلم توجيهه والعربية ماشية، في ظروف تكون فيها خطوط الحارة واضحة.",
+      "pron": "per-FOR-ming a dy-NAM-ik kal-uh-BRAY-shun",
+      "cat": "Safety & ADAS",
+      "lvl": "B2",
+      "steps": [
+        "Clean the windscreen and check that the camera is properly clipped into its bracket.",
+        "Connect the diagnostic tool and start the calibration.",
+        "Drive on a road with well-defined lane markings on both sides, ideally a two-lane divided highway.",
+        "Hold a steady speed inside the maker's range, typically about 35 to 56 mph, and avoid lane changes.",
+        "Keep driving until the tool reports that the calibration is complete, then confirm the result with a scan.",
+        "Stop the attempt if rain, snow or low sun hides the markings, and repeat in better conditions."
+      ],
+      "ex": "The camera calibrated in about twenty minutes on a clear divided highway after a first attempt failed in traffic.",
+      "exAr": "الكاميرا اتعيرت في حوالي عشرين دقيقة على طريق سريع واضح بعد ما المحاولة الأولى فشلت وسط الزحمة.",
+      "rel": [
+        "dynamic calibration",
+        "lane keeping assist",
+        "road test"
+      ],
+      "source": {
+        "name": "BodyShop Business, Why your recalibration of a vehicle's electronics failed (Mitch Becker, 10 Oct 2017)",
+        "url": "https://www.bodyshopbusiness.com/technical-recalibrations-fail/"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2027-01-01-case-mustang-paint",
+    "date": "2027-01-01",
+    "title": "The sensor that could not see through a new coat of paint",
+    "arTitle": "الحساس اللي ما قدرش يشوف من ورا طبقة دهان جديدة",
+    "symptom": "On a Ford Mustang a quarter panel was replaced, and while the bumper was off for access the repairer was told to run an azimuth test to check the object detection sensors in the bumper. The post-scan was clean and every module communicated, but the sensitivity test failed.",
+    "arSymptom": "في موستانج فورد اترفع ربع خلفي، وأثناء فك الأكصدام للوصول اتطلب منه يعمل اختبار سمت للتحقق من حساسات كشف الأجسام في الأكصدام. الفحص النهائي كان نضيف وكل الوحدات بتتكلم، لكن اختبار الحساسية فشل.",
+    "text": "A failed azimuth test names no code, so the article's advice is to work by elimination: check the connections, ask what was replaced, ask what was added, and ask what could be interfering. The connections were fine and the bumper had only been off and refitted. What was added was finish. The bumper had been refinished, and the extra paint thickness over the sensor blocked its sensitivity. The rule the article draws from it is that these sensors can be painted but not refinished, and that sanding near them can damage them too. Plastic repair near a radar mounted in a quarter panel can stop blind spot detection in the same way.",
+    "arText": "اختبار السمت الفاشل ما بيطلعش كود، فالنصيحة في المقال إنك تشتغل بالاستبعاد: اتأكد من التوصيلات، واسأل إيه اللي اتغير، وإيه اللي اتضاف، وإيه اللي ممكن يعمل تشويش. التوصيلات كانت سليمة والأكصدام اتشال واترجع بس. اللي اتضاف هو الدهان. الأكصدام كان اتعمله دهان جديد، وزيادة سمك الدهان على الحساس حجبت حساسيته. القاعدة اللي المقال بيستخلصها إن الحساسات دي ممكن تتدها بالميت بس ما ينفعش يتعملهل إعادة دهان، والصنفرة جنبها ممكن تتلفها. وإصلاح البلاستيك جنب رادار متركب في الربع الخلفي ممكن يوقف كشف النقطة العمياء بنفس الطريقة.",
+    "cause": "Extra paint thickness from refinishing the bumper cover blocked the sensitivity of the object detection sensors, so the azimuth test failed with no fault code stored.",
+    "arCause": "زيادة سمك الدهان من إعادة دهان غطاء الأكصدام حجبت حساسية حساسات كشف الأجسام، فاختبار السمت فشل من غير ما يتخزن أي كود.",
+    "fix": "The finish over the sensor area had to be put right before the test would pass. The article's rule is that these sensors may be painted but not refinished, and that sanding or plastic repair near a radar can stop the system working.",
+    "arFix": "الدهان فوق منطقة الحساس كان لازم يتظبط قبل ما الاختبار يعدي. القاعدة في المقال إن الحساسات دي ممكن تتدها بالميت بس ما ينفعش إعادة دهان، وإن الصنفرة أو إصلاح البلاستيك جنب الرادار ممكن يوقف النظام.",
+    "source": {
+      "name": "BodyShop Business, Why your recalibration of a vehicle's electronics failed (Mitch Becker, 10 Oct 2017)",
+      "url": "https://www.bodyshopbusiness.com/technical-recalibrations-fail/"
+    }
+  },
+  "reading": {
+    "id": "2027-01-01-reading-adas",
+    "date": "2027-01-01",
+    "title": "A scan tells you the car is talking, not that it can see",
+    "arTitle": "الفحص بيقولك العربية بتتكلم، مش إنها شايفة",
+    "text": "A diagnostic scan and a calibration answer two different questions. The scan asks whether the modules are powered and communicating, and whether any of them has stored a fault. The calibration asks whether the sensor can actually see where it is supposed to, at the angle and distance the maker intended. That is why a car can pass a post-scan with no codes at all and still fail an azimuth test. It is also why a failed calibration rarely names a culprit: it is a pass or fail measurement, not a diagnosis. The work then becomes elimination. Were the connections disturbed? What was replaced, and what was added? Is the finish over a radar thicker than it was? Is the windscreen the maker's glass, with the right bracket and the right transmissivity? Is there a black and white pattern, a reflective surface or a person in the calibration area? Each of those can blind a sensor that is electrically perfect.",
+    "arText": "الفحص التشخيصي والمعايرة بيجاوبوا على سؤالين مختلفين. الفحص بيسأل إذا كانت الوحدات واخدة تغذية وبتتكلم مع بعض، وإذا كان فيه عطل مخزن. المعايرة بتسأل إذا كان الحساس فعلاً شايف المكان اللي المفروض يشوفه، بالزاوية والمسافة اللي الصانع قصدها. عشان كده عربية ممكن تعدي الفحص النهائي من غير أي كود وتفشل في اختبار السمت. وعشان كده كمان المعايرة الفاشلة نادراً ما بتسمي المتهم: هي قياس نجاح أو فشل، مش تشخيص. الشغل بعدها بيبقى استبعاد. التوصيلات اتلمست؟ إيه اللي اتغير، وإيه اللي اتضاف؟ الدهان فوق الرادار بقى أسمك؟ الزجاج زجاج الصانع بقاعدته وشفافيته الصح؟ فيه نمط أبيض وأسود أو سطح عاكس أو شخص في مكان المعايرة؟ كل واحد من دول ممكن يعمي حساس سليم كهربائياً.",
+    "source": {
+      "name": "BodyShop Business, Why your recalibration of a vehicle's electronics failed (Mitch Becker, 10 Oct 2017)",
+      "url": "https://www.bodyshopbusiness.com/technical-recalibrations-fail/"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What is the difference between a scan and a calibration?",
+      "opts": [
+        "There is none",
+        "A scan checks communication and faults; a calibration checks that the sensor can see correctly",
+        "A calibration checks the battery",
+        "A scan checks the alignment"
+      ],
+      "a": 1,
+      "why": "A post-scan can be clean while a calibration still fails, because they answer different questions."
+    },
+    {
+      "q": "What is the thrust line used for in a static calibration?",
+      "opts": [
+        "Setting tyre pressure",
+        "Aligning the calibration frame to the vehicle's driving axis",
+        "Measuring fuel level",
+        "Checking the radar frequency"
+      ],
+      "a": 1,
+      "why": "The thrust line bisects the rear toe and defines straight ahead, so the frame and targets are set against it."
+    },
+    {
+      "q": "Why must load conditioning be done before a calibration?",
+      "opts": [
+        "To check the suspension",
+        "Because ride height and sensor aim depend on the load in the car",
+        "To warm the engine",
+        "To charge the battery"
+      ],
+      "a": 1,
+      "why": "The maker specifies load, fuel level and contents so ride height and aim are right when the sensor is calibrated."
+    },
+    {
+      "q": "Why did the Mustang's azimuth test fail?",
+      "opts": [
+        "A sensor was unplugged",
+        "Extra paint thickness from refinishing the bumper blocked the sensors",
+        "The battery was low",
+        "The target was the wrong type"
+      ],
+      "a": 1,
+      "why": "The connections were sound and the post-scan was clean; the added finish over the sensors blocked their sensitivity."
+    },
+    {
+      "q": "Which conditions will stop a dynamic camera calibration from completing?",
+      "opts": [
+        "Heavy traffic only",
+        "Rain, snow or missing lane markings",
+        "A full fuel tank",
+        "Cold tyres"
+      ],
+      "a": 1,
+      "why": "The process needs visible lane markings inside a speed range; weather that hides them prevents completion."
+    }
+  ]
+}
