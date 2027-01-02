@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "generated": "2027-01-02",
+  "generator": "Automotive Daily Intelligence Engine",
+  "items": [
+    {
+      "id": "2027-01-02-ac-amplifier",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "A/C amplifier",
+      "ar": "وحدة تحكم التكييف (أمبليفاير)",
+      "def": "The air conditioning control unit, sometimes called the A/C ECU. It takes the sensor inputs and controls the compressor clutch and the air mix doors. Makers also name it the A/C control assembly.",
+      "arExplain": "وحدة تحكم التكييف، وبتتسمى كمان كنترول التكييف. بتاخد إشارات الحساسات وبتتحكم في كلتش الكمبروسر وبوابات خلط الهوا. الصانع بيسميها كمان مجموعة تحكم التكييف.",
+      "pron": "ay-see AM-pli-fy-er",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "ex": "The amplifier disengages the compressor clutch when the evaporator thermistor reports a temperature near freezing.",
+      "exAr": "الوحدة بتفصل كلتش الكمبروسر لما حساس الإيفابوريتور يقرا حرارة قريبة من التجمد.",
+      "rel": [
+        "evaporator thermistor",
+        "compressor clutch cycling",
+        "electronic control unit"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-evaporator-thermistor",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "evaporator thermistor",
+      "ar": "حساس حرارة المبخر (ثيرمستور)",
+      "def": "A temperature sensor whose resistance changes with heat, fitted to the evaporator. Its signal lets the control unit cycle the compressor clutch and stop the evaporator from icing.",
+      "arExplain": "حساس حرارة مقاومته بتتغير مع الحرارة، مركب على المبخر. إشارته بتخلي الوحدة تشغّل وتفصل كلتش الكمبروسر وتمنع تجمد المبخر.",
+      "pron": "ee-VAP-uh-ray-ter ther-MIS-ter",
+      "cat": "HVAC",
+      "lvl": "C1",
+      "ex": "Live data showed the evaporator thermistor reading close to ambient, which matched the complaint of no cold air.",
+      "exAr": "البيانات الحية ورّت حساس المبخر بيقرا قريب من حرارة الجو، وده كان متوافق مع شكوى إن مفيش هوا ساقع.",
+      "rel": [
+        "A/C amplifier",
+        "compressor clutch cycling",
+        "thermistor"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-clutch-cycling",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "compressor clutch cycling",
+      "ar": "تشغيل وفصل كلتش الكمبروسر",
+      "def": "The normal switching of the compressor clutch, which happens when the system is switched on or off, or when the evaporator gets close to freezing. Too frequent cycling points at a low refrigerant charge.",
+      "arExplain": "التشغيل والفصل الطبيعي لكلتش الكمبروسر، وبيحصل لما النظام يتفتح أو يتقفل، أو لما المبخر يقرب من التجمد. التكرار الزيادة بيدل على شحنة فريون قليلة.",
+      "pron": "kum-PRES-er kluch SY-kling",
+      "cat": "HVAC",
+      "lvl": "C1",
+      "ex": "Overly frequent clutch cycling is one of the first signs that the system is short of refrigerant.",
+      "exAr": "التشغيل والفصل المتكرر زيادة من أول العلامات إن الفريون في النظام قليل.",
+      "rel": [
+        "evaporator thermistor",
+        "refrigerant charge",
+        "A/C amplifier"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-ambient-sensor",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "ambient temperature sensor",
+      "ar": "حساس حرارة الجو الخارجي",
+      "def": "An NTC thermistor that reports the outside air temperature to the air conditioning control unit, which uses it to set the cooling output and also shows it on the display.",
+      "arExplain": "حساس من نوع NTC بيبلغ وحدة تحكم التكييف بحرارة الهوا بره العربية، والوحدة بتستخدمها تحدد قوة التبريد وبتعرضها كمان على الشاشة.",
+      "pron": "AM-bee-unt TEM-pruh-cher SEN-ser",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "ex": "The ambient sensor resistance falls as the outside temperature rises, and the control unit reads that as the outside temperature.",
+      "exAr": "مقاومة حساس الجو بتقل لما الحرارة بره تعلى، والوحدة بتقرا ده كحرارة الجو الخارجي.",
+      "rel": [
+        "evaporator thermistor",
+        "A/C amplifier",
+        "thermistor"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-receiver-drier",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "receiver-drier",
+      "ar": "المجفف (رسيفر دراير)",
+      "def": "The canister that holds the desiccant and removes moisture from the refrigerant. It should be replaced whenever the system is opened to the atmosphere.",
+      "arExplain": "العلبة اللي فيها مادة التجفيف وبتشيل الرطوبة من الفريون. المفروض تتغير كل مرة النظام يتفتح على الجو.",
+      "pron": "ri-SEE-ver DRY-er",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "ex": "Moisture that the desiccant has absorbed cannot be pulled out by evacuation, which is why the drier is renewed.",
+      "exAr": "الرطوبة اللي مادة التجفيف شربتها ما بتتشالش بالسحب بالتفريغ، وعشان كده المجفف بيتغير.",
+      "rel": [
+        "desiccant",
+        "evacuation",
+        "condenser"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-desiccant",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "desiccant",
+      "ar": "مادة التجفيف",
+      "def": "The material inside the receiver-drier that bonds with water molecules and keeps moisture out of the refrigerant circuit.",
+      "arExplain": "المادة اللي جوه المجفف وبتترابط مع جزيئات المية وتمنع الرطوبة تدخل دايرة الفريون.",
+      "pron": "DES-i-kunt",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "ex": "Once the desiccant is saturated the moisture travels with the refrigerant and can freeze at the expansion valve.",
+      "exAr": "لما مادة التجفيف تتشبع، الرطوبة بتسافر مع الفريون وممكن تتجمد عند بلف التمدد.",
+      "rel": [
+        "receiver-drier",
+        "evacuation",
+        "expansion valve"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-evacuation",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "evacuation",
+      "ar": "التفريغ (سحب الهوا والرطوبة)",
+      "def": "Removing all the gases from a closed system with a vacuum pump, which also pulls out moisture before the system is charged.",
+      "arExplain": "سحب كل الغازات من النظام المقفول بمضخة تفريغ، وبيشيل الرطوبة كمان قبل شحن النظام.",
+      "pron": "i-vak-yoo-AY-shun",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "ex": "Evacuation comes after recovery and before charging, never instead of either of them.",
+      "exAr": "التفريغ بييجي بعد السحب وقبل الشحن، ومش بديل عن أي واحد فيهم.",
+      "rel": [
+        "receiver-drier",
+        "recovery-recycling-recharging station",
+        "refrigerant charge"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-cross-contamination",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "cross-contamination",
+      "ar": "التلوث المتبادل للفريون",
+      "def": "Mixing refrigerants, or adding a replacement gas other than the one specified. A refrigerant identifier is used on every vehicle before recovery so the workshop's equipment is not contaminated.",
+      "arExplain": "خلط أنواع فريون مختلفة، أو إضافة غاز بديل غير المحدد. بيتستخدم جهاز تعريف الفريون على كل عربية قبل السحب عشان معدات الورشة ما تتلوثش.",
+      "pron": "kros kun-tam-i-NAY-shun",
+      "cat": "HVAC",
+      "lvl": "C1",
+      "ex": "The identifier has to confirm the gas is the specified refrigerant before anything is recovered from the car.",
+      "exAr": "جهاز التعريف لازم يأكد إن الغاز هو الفريون المحدد قبل ما يتسحب أي حاجة من العربية.",
+      "rel": [
+        "recovery-recycling-recharging station",
+        "refrigerant",
+        "charge"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-manifold-gauge-set",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "manifold gauge set",
+      "ar": "طقم عدادات الضغط (مانيفولد)",
+      "def": "The two gauges and hoses used to read low-side and high-side pressure: blue for the low side, red for the high side, with a centre hose for charging or evacuating.",
+      "arExplain": "عدادين وخراطيم لقراءة ضغط الناحية الواطية والعالي: الأزرق للواطي والأحمر للعالي، وفي خرطوم في النص للشحن أو التفريغ.",
+      "pron": "MAN-i-fohld gayj set",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "ex": "The blue gauge read low side pressure and the red read high side, and the centre hose went to the vacuum pump.",
+      "exAr": "العداد الأزرق قرا ضغط الناحية الواطية والأحمر قرا العالي، والخرطوم اللي في النص كان رايح لمضخة التفريغ.",
+      "rel": [
+        "recovery-recycling-recharging station",
+        "evacuation",
+        "refrigerant charge"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Diagnosis and Repair",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch04.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-recovery-station",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "recovery-recycling-recharging station",
+      "ar": "محطة سحب وإعادة تدوير وشحن الفريون",
+      "def": "A self-contained machine that connects to the A/C system and recovers, recycles, evacuates and recharges it with the correct amount of refrigerant, while monitoring the pressures.",
+      "arExplain": "ماكينة مستقلة بتتوصل بنظام التكييف وبتسحب الفريون وتعيد تدويره وتفرّغ وتشحن الكمية الصح، وتراقب الضغوط في نفس الوقت.",
+      "pron": "ri-KUV-uh-ree ree-SY-kling ree-CHAR-jing STAY-shun",
+      "cat": "HVAC",
+      "lvl": "C1",
+      "ex": "The station must be set for the refrigerant the vehicle uses before it is connected.",
+      "exAr": "المحطة لازم تتظبط على نوع الفريون اللي العربية بتستخدمه قبل ما تتوصل.",
+      "rel": [
+        "manifold gauge set",
+        "evacuation",
+        "cross-contamination"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Diagnosis and Repair",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch04.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-refrigerant-charge",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "refrigerant charge",
+      "ar": "شحنة الفريون",
+      "def": "The quantity of refrigerant the system needs for efficient heat transfer. Too little gives weak cooling and frequent clutch cycling; the charge is weighed in, not guessed.",
+      "arExplain": "كمية الفريون اللي النظام محتاجها عشان ينقل الحرارة بكفاءة. القليل بيدي تبريد ضعيف وتشغيل وفصل متكرر للكلتش، والشحنة بتتقاس بالوزن مش بالتخمين.",
+      "pron": "ri-FRIJ-uh-runt charj",
+      "cat": "HVAC",
+      "lvl": "B1",
+      "ex": "The label gives the refrigerant and oil charge, so both are set by weight when the system is refilled.",
+      "exAr": "الملصق بيدي كمية الفريون والزيت، فالاتنين بيتحددوا بالوزن لما النظام يتملى.",
+      "rel": [
+        "cross-contamination",
+        "compressor clutch cycling",
+        "evacuation"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-equalization",
+      "date": "2027-01-02",
+      "type": "term",
+      "term": "equalization of pressures",
+      "ar": "تعادل الضغوط",
+      "def": "The way the high and low sides balance after the system switches off. Leak testing with a halogen detector is done with the A/C off and the pressures equalized.",
+      "arExplain": "اتزان ناحية الضغط العالي والواطي بعد ما النظام يقف. اختبار التسريب بجهاز الهالوجين بيتعمل والتكييف مقفول والضغوط متعادلة.",
+      "pron": "ee-kwuh-li-ZAY-shun of PRESH-urz",
+      "cat": "HVAC",
+      "lvl": "C1",
+      "ex": "The two sides do not equalize immediately, because of the restriction at the expansion valve and the compressor's reed valves.",
+      "exAr": "الناحيتين ما بيتعادلوش فوراً، بسبب الاختناق عند بلف التمدد وصمامات الكمبروسر.",
+      "rel": [
+        "manifold gauge set",
+        "expansion valve",
+        "leak detection"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-no-cold-air",
+      "date": "2027-01-02",
+      "type": "expression",
+      "term": "no cold air",
+      "ar": "مفيش هوا ساقع",
+      "def": "The way a customer usually describes an air conditioning fault: the blower runs, but the air coming out is not cold. It is a complaint, not a diagnosis, and it can come from a low charge, a fan fault, a restriction or a control problem.",
+      "arExplain": "طريقة العميل في وصف عطل التكييف: المروحة شغالة بس الهوا الخارج مش ساقع. دي شكوى مش تشخيص، وممكن تكون من شحنة قليلة أو عيب مروحة أو انسداد أو مشكلة تحكم.",
+      "pron": "noh kohld air",
+      "cat": "HVAC",
+      "lvl": "B1",
+      "context": "customer complaint at the service desk",
+      "ex": "The complaint was no cold air from the vents, and the scan showed no stored code at all.",
+      "exAr": "الشكوى كانت مفيش هوا ساقع من الفتحات، والفحص ما طلعش أي كود مخزن.",
+      "rel": [
+        "refrigerant charge",
+        "evaporator thermistor",
+        "customer complaint"
+      ],
+      "source": {
+        "name": "Picoauto Library guest case study, Aircon malfunction, no cold air, no DTC (23 Feb 2018)",
+        "url": "https://www.picoauto.com/library/case-studies/aircon-malfunction-no-cold-air-no-dtc"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-leak-test",
+      "date": "2027-01-02",
+      "type": "procedure",
+      "term": "leak testing with an electronic leak detector",
+      "ar": "اختبار التسريب بجهاز كشف إلكتروني",
+      "def": "The procedure for finding where refrigerant is escaping when the gauges show low pressure but do not say where the leak is.",
+      "arExplain": "الإجراء اللي بتلاقي بيه مكان تسريب الفريون لما العدادات تبان ضغط واطي بس ما تقولكش فين التسريب.",
+      "pron": "leek TEST-ing",
+      "cat": "HVAC",
+      "lvl": "C1",
+      "steps": [
+        "Look for oil stains first, especially around system fittings, which are the most likely leak points.",
+        "Check that the high side is above about 60 psig so there is enough refrigerant to find.",
+        "If the pressure is lower, add no more than one pound of refrigerant before testing.",
+        "Move the electronic detector slowly around each joint and component and follow the signal it gives.",
+        "After testing, recover the refrigerant with the station before opening the system for repair."
+      ],
+      "ex": "The leak detector found the joint in a couple of minutes, and the station recovered the gas before the pipe was opened.",
+      "exAr": "جهاز الكشف لاقى الوصلة في كام دقيقة، والمحطة سحبت الغاز قبل ما الماسورة تتفتح.",
+      "rel": [
+        "manifold gauge set",
+        "recovery-recycling-recharging station",
+        "refrigerant charge"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Diagnosis and Repair",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch04.pdf"
+      },
+      "verified": true
+    },
+    {
+      "id": "2027-01-02-evac-recharge",
+      "date": "2027-01-02",
+      "type": "procedure",
+      "term": "evacuating and recharging the system",
+      "ar": "تفريغ النظام وإعادة شحنه",
+      "def": "The service sequence that removes the refrigerant, pulls a vacuum to take out moisture, and puts back the specified amount of refrigerant and oil.",
+      "arExplain": "تسلسل الخدمة اللي بيسحب الفريون، وبيعمل تفريغ لسحب الرطوبة، وبيرجع الكمية المحددة من الفريون والزيت.",
+      "pron": "i-VAK-yoo-ay-ting and ree-CHAR-jing",
+      "cat": "HVAC",
+      "lvl": "B2",
+      "steps": [
+        "Connect the recovery station to the service ports and recover the refrigerant.",
+        "Evacuate the system with the vacuum pump through the station.",
+        "Confirm the refrigerant and oil quantities from the vehicle label.",
+        "Charge the specified amount, and only through the low pressure suction side.",
+        "Run the system and compare the gauge readings and the vent temperature with the specification."
+      ],
+      "ex": "After the repair the system was evacuated and recharged by weight, and the vent temperature came down to the specification.",
+      "exAr": "بعد الإصلاح النظام اتفضّى واتشحن بالوزن، وحرارة الهوا من الفتحات نزلت للمواصفة.",
+      "rel": [
+        "evacuation",
+        "refrigerant charge",
+        "recovery-recycling-recharging station"
+      ],
+      "source": {
+        "name": "Toyota Course 752, Air Conditioning and Climate Control, Diagnosis and Repair",
+        "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch04.pdf"
+      },
+      "verified": true
+    }
+  ],
+  "case": {
+    "id": "2027-01-02-case-ac-ground",
+    "date": "2027-01-02",
+    "title": "No cold air, and the fault was a painted ground point",
+    "arTitle": "مفيش هوا ساقع، والعيب كان نقطة أرضي مرشوشة دهان",
+    "symptom": "A car came in with no cold air from the vents. The scan stored no codes, the evaporator thermistor read close to ambient, and the pressures were 7 bar at rest and 23 bar with the A/C on at idle, so the compressor was working. The radiator fan was not running.",
+    "arSymptom": "عربية جت بشكوى مفيش هوا ساقع من الفتحات. الفحص ما خزّنش أكواد، وحساس المبخر كان بيقرا قريب من حرارة الجو، والضغوط كانت 7 بار والعربية واقفة و23 بار والتكييف شغال على السلانسيه، يعني الكمبروسر شغال. ومروحة الردياتير ما كانتش بتلف.",
+    "text": "With the fan connector left plugged in, all four wires were back-probed and watched on a scope while the engine ran and the A/C was switched on. The fan unit and the engine control unit both behaved correctly. What did not was the ground on pin one: it sat at about 8 V instead of near zero, and the voltage moved when the harness was wiggled. A voltage that high on a loaded earth is a resistance, not an open circuit, which is why a continuity test had passed. The ground point was cleaned back to bare metal, and the other ground points in the same area were cleaned at the same time.",
+    "arText": "وفيشة المروحة متروكة متوصلة، الأربع أسلاك اتقاست من ورا والقراية اتفرج عليها على أسكوب والموتور شغال والتكييف مفتوح. وحدة المروحة وكنترول الموتور الاتنين شغالين صح. اللي مش صح هو الأرضي على الطرف واحد: كان واقف على حوالي 8 فولت بدل ما يقرب من الصفر، والجهد كان بيتحرك لما الضفيرة تتلعب. جهد عالي كده على أرضي محمّل معناه مقاومة مش قطع، وعشان كده اختبار الاستمرارية كان بيعدي. نقطة الأرضي اتنضفت لحد المعدن، ونقاط الأرضي التانية في نفس المنطقة اتنضفت في نفس الوقت.",
+    "cause": "The radiator fan's ground point was coated in paint, so the ground sat at about 8 V under load. Continuity tested fine, which is exactly why the fault was easy to misread as a failed fan.",
+    "arCause": "نقطة أرضي مروحة الردياتير كانت مرشوشة دهان، فالأرضي كان واقف على حوالي 8 فولت تحت الحمل. الاستمرارية كانت بتعدي، وده بالظبط اللي بيخلي العيب يتحسب غلط إن المروحة بايظة.",
+    "fix": "The ground point was cleaned down to bare metal, along with the other ground points in that area, and the fan ran and the cooling came back.",
+    "arFix": "نقطة الأرضي اتنضفت لحد المعدن، مع نقاط الأرضي التانية في المنطقة دي، والمروحة اشتغلت والتبريد رجع.",
+    "source": {
+      "name": "Picoauto Library guest case study, Aircon malfunction, no cold air, no DTC (23 Feb 2018)",
+      "url": "https://www.picoauto.com/library/case-studies/aircon-malfunction-no-cold-air-no-dtc"
+    }
+  },
+  "reading": {
+    "id": "2027-01-02-reading-ac",
+    "date": "2027-01-02",
+    "title": "An air conditioning system moves heat, it does not make cold",
+    "arTitle": "التكييف بينقل الحرارة، مش بيصنع برودة",
+    "text": "The compressor raises the pressure of the refrigerant gas and pushes it to the condenser, a heat exchanger at the front of the car where air passing through takes the heat out and the gas turns into a hot liquid. That liquid is stored and dried in the receiver-drier, then metered through the expansion valve into the evaporator as a spray. In the evaporator the pressure drops, the liquid turns back into a gas and pulls heat out of the air that the blower pushes into the cabin. The ideal evaporator temperature is close to freezing but never below it, so a thermistor reports to the control unit and the compressor clutch is cycled to protect it. Every one of those steps depends on a pressure and a temperature, which is why the gauges and a vent thermometer tell you where the problem is before you touch a part.",
+    "arText": "الكمبروسر بيرفع ضغط غاز الفريون ويدفعه للمكثف، وهو مبادل حراري في مقدمة العربية الهوا اللي بيعدي عليه بياخد الحرارة والغاز يتحول لسائل سخن. السائل ده بيتخزن ويتجفف في المجفف، وبعدين بيتمرشق عن طريق بلف التمدد للمبخر. في المبخر الضغط بيقل والسائل يرجع غاز ويسحب الحرارة من الهوا اللي المروحة بتدفعه للكابينة. حرارة المبخر المثالية قريبة من التجمد بس مش أقل منه، فحساس الثيرمستور بيبلغ الوحدة وكلتش الكمبروسر بيتشغل ويفصل عشان يحميه. كل خطوة من دول معتمدة على ضغط وحرارة، وعشان كده العدادات وترمومتر الفتحات بيقولولك فين المشكلة قبل ما تلمس أي قطعة.",
+    "source": {
+      "name": "Toyota Course 752, Air Conditioning and Climate Control, Glossary of Terms",
+      "url": "https://www.alflash.com.ua/avtovideo/752/camry/ch09.pdf"
+    }
+  },
+  "quiz": [
+    {
+      "q": "What does the receiver-drier do?",
+      "opts": [
+        "It compresses the gas",
+        "It holds the desiccant and removes moisture from the refrigerant",
+        "It meters liquid into the evaporator",
+        "It cools the condenser"
+      ],
+      "a": 1,
+      "why": "It stores the liquid and holds the desiccant; the expansion valve does the metering."
+    },
+    {
+      "q": "Why is the receiver-drier replaced when the system is opened?",
+      "opts": [
+        "Because it is cheap",
+        "Because moisture the desiccant absorbed cannot be removed by evacuation",
+        "Because it holds the charge",
+        "Because it filters the oil"
+      ],
+      "a": 1,
+      "why": "Evacuation cannot pull that moisture back out, so the drier is renewed."
+    },
+    {
+      "q": "What should be done before recovering refrigerant from any vehicle?",
+      "opts": [
+        "Add oil",
+        "Identify the refrigerant to avoid cross-contamination",
+        "Replace the expansion valve",
+        "Run the compressor"
+      ],
+      "a": 1,
+      "why": "A refrigerant identifier confirms the gas so the workshop's equipment is not contaminated."
+    },
+    {
+      "q": "On a manifold gauge set, which side is blue and which is red?",
+      "opts": [
+        "Blue high, red low",
+        "Blue low, red high",
+        "Both blue",
+        "Colour does not matter"
+      ],
+      "a": 1,
+      "why": "Blue is the low pressure side and red is the high pressure side, and charging goes in on the low side only."
+    },
+    {
+      "q": "In the case study, what did the ~8 V on the fan ground prove?",
+      "opts": [
+        "The fan motor was failed",
+        "The earth path had resistance, not an open circuit",
+        "The control unit was faulty",
+        "The A/C pressure switch was open"
+      ],
+      "a": 1,
+      "why": "A continuity test passed, but the loaded earth was held high by resistance at a painted ground point."
+    }
+  ]
+}
