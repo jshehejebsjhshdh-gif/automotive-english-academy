@@ -2,7 +2,7 @@
   "schema": 1,
   "app": "Automotive English Academy",
   "title": "Daily automotive English updates",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "days": [
     {
       "date": "2026-12-25",
@@ -155,19 +155,37 @@
       ],
       "sources": 3,
       "generator": "Automotive Daily Intelligence Engine"
+    },
+    {
+      "date": "2027-01-02",
+      "file": "updates/2027-01-02.json",
+      "items": 15,
+      "by_type": {
+        "term": 12,
+        "expression": 1,
+        "procedure": 2
+      },
+      "case": 1,
+      "reading": 1,
+      "quiz": 5,
+      "categories": [
+        "HVAC"
+      ],
+      "sources": 3,
+      "generator": "Automotive Daily Intelligence Engine"
     }
   ],
   "totals": {
-    "days": 8,
-    "items": 119,
+    "days": 9,
+    "items": 134,
     "by_type": {
-      "term": 97,
-      "expression": 9,
-      "procedure": 13
+      "term": 109,
+      "expression": 10,
+      "procedure": 15
     },
-    "cases": 8,
-    "readings": 8,
-    "quiz_questions": 40
+    "cases": 9,
+    "readings": 9,
+    "quiz_questions": 45
   },
   "notes": [
     "2026-12-25: the app build shipped a seed daily.json with 10 entries dated the same day (diagnostic session control, negative response code, read data by identifier, security access, ECU Information, Active Test, connector code, splice point, ground point, and an actuation-test procedure). The 2026-12-25 file adds only entries that are in neither that seed nor the app vocabulary library.",
@@ -178,6 +196,7 @@
     "2026-12-29: the automatic transmission, from the converter and its lock-up clutch to the three pressure tests in the workshop manual.",
     "2026-12-30: chassis and brakes, from the ABS initial check and its valves to wheel speed sensor types and pole count.",
     "2026-12-31: ECU software, from J2534 pass-thru programming to component protection, injector coding and battery reset.",
-    "2027-01-01: driver assistance, from static and dynamic calibration to the conditions that make a calibration fail. Each day's file is independent; the app merges by id."
+    "2027-01-01: driver assistance, from static and dynamic calibration to the conditions that make a calibration fail.",
+    "2027-01-02: air conditioning, from the components and the glossary language to evacuation, charging and leak testing. Each day's file is independent; the app merges by id."
   ]
 }
